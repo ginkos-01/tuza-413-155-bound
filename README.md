@@ -3,7 +3,7 @@
 [![Verify Proof & Build Preprint](https://github.com/ginkos-01/tuza-413-155-bound/actions/workflows/verify.yml/badge.svg)](https://github.com/ginkos-01/tuza-413-155-bound/actions/workflows/verify.yml)
 **Author:** Chun Kwok (郭鎮 / Ginkos) · **License:** MIT (code) / CC-BY-4.0 (preprint)
 
-This repository accompanies the preprint [docs/tuza_413_155_preprint.tex](docs/tuza_413_155_preprint.tex) proving an **unconditional** sub-$8/3$ upper bound and cluster inequality for Tuza's conjecture across **all finite simple graphs $G$**, without introducing any new vertex-coloring rule templates:
+This repository accompanies the preprint [docs/tuza_413_155_preprint.pdf](docs/tuza_413_155_preprint.pdf) ([LaTeX source](docs/tuza_413_155_preprint.tex)) proving an **unconditional** sub-$8/3$ upper bound and cluster inequality for Tuza's conjecture across **all finite simple graphs $G$**, without introducing any new vertex-coloring rule templates:
 
 $$155\,\tau(G) + 6\,c_\Delta(G) \;\le\; 413\,\nu(G) \quad\Longrightarrow\quad \tau(G) \;\le\; \frac{413}{155}\,\nu(G) \;\approx\; 2.6645161290\,\nu(G) \;<\; \frac{8}{3}\,\nu(G)$$
 
@@ -82,6 +82,7 @@ python3 certs/verify_proof_independently.py
 
 ```text
 docs/
+  tuza_413_155_preprint.pdf         # Compiled preprint PDF (CI pdflatex, 2 passes)
   tuza_413_155_preprint.tex         # Publication-ready amsart LaTeX preprint
   TUZA_BELOW_8_3_PROOF.md           # Full proof write-up, Farkas tables, SHA-256 digests
   papers/                           # Archived primary sources & VERBATIM_LP_EXTRACTION.md
