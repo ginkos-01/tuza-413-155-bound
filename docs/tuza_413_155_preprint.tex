@@ -114,13 +114,13 @@ The baseline unmerged cover inequalities from Vuong and Song are:
   \Cres &: \quad \tau + p + 3\eta - h - y \le 3k, \\
   C_{\mathrm{res},1}^* &: \quad \tau + p + 3\eta - 2f_s - 3f_h \le 3k, \\
   C_{\mathrm{col}} &: \quad 8\tau + 8h + 9y + y_2 + \Dhinge - 12a - 12p - \Wp - \lambda - b - 2j \le 12k, \label{eq:Ccol-param} \\
-  \Creg_{b_2} &: \quad \tau + a + u + b_2 \le 3k, \\
-  \Creg_t &: \quad \tau + a + u + \tpair \le 3k, \\
+  C_{\mathrm{reg},b_2} &: \quad \tau + a + u + b_2 \le 3k, \\
+  C_{\mathrm{reg},t} &: \quad \tau + a + u + \tpair \le 3k, \\
   \Cpage &: \quad \tau + \lambda + h + b + 3\eta - j \le 3k, \\
   \Cmark &: \quad \tau + 2a + p + j + c_3 - 6\eta \le 4k, \\
   \Cmark''' &: \quad \tau - 9\eta + \cpair + f_s + f_h - \fpair \le 3k.
 \end{align}
-Here \eqref{eq:Ccol-param} combines Vuong Proposition~5.3 ($8|\Ccol| \le 4(3k+3a+p) + 8(p-s-h) + \Wp + \WT$) with Song eq.~(5) sharpened by Lemma~\ref{lem:D2}(1). In the baseline system, $\Wp \le 4\mu + 6u$ and $\Creg_\mu : \tau + a + u + \mu \le 3k$.
+Here \eqref{eq:Ccol-param} combines Vuong Proposition~5.3 ($8|\Ccol| \le 4(3k+3a+p) + 8(p-s-h) + \Wp + \WT$) with Song eq.~(5) sharpened by Lemma~\ref{lem:D2}(1). In the baseline system, $\Wp \le 4\mu + 6u$ and $C_{\mathrm{reg},\mu} : \tau + a + u + \mu \le 3k$.
 
 \section{Joint-K\"onig Matching Theorem (Eliminating the $2u$ Penalty)}
 
@@ -261,8 +261,8 @@ $\Cres$ & $51$ & $\Cmark'''$ & $1$ \\
 $C_{\mathrm{res},1}^*$ & $1$ & $\Cmark'''{}_{,U}$ (eq.~\eqref{eq:Cmark-U}) & $4$ \\
 $\Ccol$ (Joint-K\"onig + $\Dhinge$) & $6$ & $p_2 \le b_2 + a_2$ (Lemma~\ref{lem:D1}) & $5$ \\
 $\Creg^{\mathrm{joint}}$ (Theorem~\ref{thm:C1}) & $24$ & $\bpair \ge \fpair - f_s + b - f_h$ & $2$ \\
-$\Creg_{b_2}$ & $5$ & $\bpair \le 2\jpair + \Dhinge$ & $2$ \\
-$\Creg_t$ & $3$ & $b \le \lambda$ & $1$ \\
+$C_{\mathrm{reg},b_2}$ & $5$ & $\bpair \le 2\jpair + \Dhinge$ & $2$ \\
+$C_{\mathrm{reg},t}$ & $3$ & $b \le \lambda$ & $1$ \\
 $\Cpage$ & $3$ & $\lambda \le f_s$ & $1$ \\
 $\Cmark$ & $15$ & $\tpair \ge \fpair - u$ & $3$ \\
 \bottomrule
@@ -277,7 +277,7 @@ Retaining Song's $+1$ constant-coloring unit per triangle cluster inside the $6$
 \end{proof}
 
 \begin{remark}[Computational Verification and Independent Fallback Ladder]
-All five theorems in Table~\ref{tab:ladder} are certified over $\mathbb{Q}$ in \texttt{certs/unconditional\_below\_8\_3\_cert.json} (with SymPy exact expansion difference~$0$) and independently re-verified over \texttt{fractions.Fraction} by the zero-dependency standard-library script \texttt{certs/verify\_proof\_independently.py}. Both ablations---the unmodified baseline matrix and baseline~$+$~Lemmas~\ref{lem:D1}--\ref{lem:D2}~$+$~$\Creg_{b_2,\tpair}$ \emph{without} Lemmas~\ref{lem:B1}--\ref{lem:C1}---restore exact $8/3$. In addition, exhaustive checks confirm Lemma~\ref{lem:B1} over $\mathrm{Bell}(7) = 877$ partitions, $t \ge 4$ in Lemma~\ref{lem:B2} over $\mathrm{Bell}(8) = 4{,}140$ partitions, all invariants across $520$ randomized global lexicographically optimal graphs ($200$ verified over all $2^{|V|}$ colorings, $0$ violations), constructive joint $M_0 \sqcup M_1$ and separate $M_B$ simultaneous flips, all four Lemma~\ref{lem:C1} forbidden attachments, and constructive Lemma~\ref{lem:D2} gadgets ($\jpair = 1$ and $\Dhinge = 1$).
+All five theorems in Table~\ref{tab:ladder} are certified over $\mathbb{Q}$ in \texttt{certs/unconditional\_below\_8\_3\_cert.json} (with SymPy exact expansion difference~$0$) and independently re-verified over \texttt{fractions.Fraction} by the zero-dependency standard-library script \texttt{certs/verify\_proof\_independently.py}. Both ablations---the unmodified baseline matrix and baseline~$+$~Lemmas~\ref{lem:D1}--\ref{lem:D2}~$+$~$C_{\mathrm{reg},b_2,\tpair}$ \emph{without} Lemmas~\ref{lem:B1}--\ref{lem:C1}---restore exact $8/3$. In addition, exhaustive checks confirm Lemma~\ref{lem:B1} over $\mathrm{Bell}(7) = 877$ partitions, $t \ge 4$ in Lemma~\ref{lem:B2} over $\mathrm{Bell}(8) = 4{,}140$ partitions, all invariants across $520$ randomized global lexicographically optimal graphs ($200$ verified over all $2^{|V|}$ colorings, $0$ violations), constructive joint $M_0 \sqcup M_1$ and separate $M_B$ simultaneous flips, all four Lemma~\ref{lem:C1} forbidden attachments, and constructive Lemma~\ref{lem:D2} gadgets ($\jpair = 1$ and $\Dhinge = 1$).
 \end{remark}
 
 \begin{table}[htbp]
