@@ -1,0 +1,24 @@
+# Lean 4 build artifacts
+formal/tuza_lean4/.lake/
+formal/tuza_lean4/build/
+
+# Python caches
+**/__pycache__/
+*.pyc
+*.pyo
+
+# LaTeX build artifacts
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# OS / editor noise
+.DS_Store
+*.swp
+
+# Internal working notes (superseded by docs/TUZA_BELOW_8_3_PROOF.md & preprint)
+docs/report_tuza_8_3.md

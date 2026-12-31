@@ -1,0 +1,95 @@
+{
+  "lemma_b1": {
+    "bell_7_total_partitions": 877,
+    "orientations_checked": 33,
+    "total_survivors": 2,
+    "non_II_b_2_count": 0,
+    "non_II_b_2_examples": [],
+    "no_a1_only_killed_by_A1_count": 1,
+    "no_a1_only_killed_by_A1": [
+      {
+        "identifications": [
+          "x=v1"
+        ],
+        "f1_side": "bx",
+        "g_name": "by",
+        "other_f1_side_in_R1": true,
+        "nu_no_a1": 3,
+        "base_roots_cnt": 3
+      }
+    ],
+    "subcase_II_b_2_survivors_sample": [
+      {
+        "identifications": [
+          "w=v1"
+        ],
+        "f1_side": "bx",
+        "s2_idx": 0,
+        "g_name": "by",
+        "apex_is_y": true,
+        "other_f1_side_in_R1": false,
+        "is_subcase_II_b_2": true,
+        "surviving_spines": [
+          "zv1"
+        ],
+        "v1_eq_x": false,
+        "v1_eq_w": true,
+        "v1_eq_y": false,
+        "v1_eq_b": false
+      },
+      {
+        "identifications": [
+          "all_7_distinct"
+        ],
+        "f1_side": "bx",
+        "s2_idx": 0,
+        "g_name": "by",
+        "apex_is_y": true,
+        "other_f1_side_in_R1": false,
+        "is_subcase_II_b_2": true,
+        "surviving_spines": [
+          "av1",
+          "zv1"
+        ],
+        "v1_eq_x": false,
+        "v1_eq_w": false,
+        "v1_eq_y": false,
+        "v1_eq_b": false
+      }
+    ],
+    "all_survivors_are_II_b_2": true,
+    "note_unique_free_page": "In II-b-2, R2=(b,x,w) has spine bw, ab not in E(R2) (a not in {x,w}), so any free page abx' meeting R2 must contain bx (giving x'=x) or ax'=xw (giving a in {x,w}, contradiction). Hence |X(q1)| = 1 unconditionally."
+  },
+  "lemma_b2_t3": {
+    "bell_8_total_partitions": 4140,
+    "q2_candidates_checked": 4,
+    "valid_t3_topologies": 1,
+    "nu_histogram": {
+      "5": 1
+    },
+    "nu_le_4_count": 0,
+    "nu_le_4_examples": [],
+    "three_for_two_verified_count": 1,
+    "three_for_two_witness": [
+      {
+        "identifications": [
+          "u1=u2"
+        ],
+        "packing": [
+          "(a,b,u1)",
+          "(x,z,u1)",
+          "(b,z,y)"
+        ],
+        "replaces": [
+          "U1",
+          "U2"
+        ],
+        "q2_red": [
+          2,
+          3
+        ]
+      }
+    ],
+    "t3_impossible_by_E1": true
+  }
+}

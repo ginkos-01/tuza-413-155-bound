@@ -1,0 +1,35 @@
+{
+  "name": "Tuza 8/3 Calibrated Structural Surrogate LP (Report Sec. 4 Level B)",
+  "provenance": "CALIBRATED_SURROGATE",
+  "note": "Explicit surrogate model from Section 4 Level B of docs/report_tuza_8_3.md. NEVER cite optima from this matrix as unconditional theorems for all graphs.",
+  "variables": ["tau", "a", "p", "p_b", "eta", "u", "s_star", "b2_star"],
+  "objective": {"tau": "1"},
+  "sense": "max",
+  "eq_constraints": [
+    {"name": "pack_partition", "coeffs": {"a": "1", "p": "1", "p_b": "1", "eta": "1"}, "rhs": "1"}
+  ],
+  "ub_constraints": [
+    {"name": "C_res", "coeffs": {"tau": "1", "eta": "3", "p": "1"}, "rhs": "3"},
+    {"name": "C_reg", "coeffs": {"tau": "1", "a": "1", "u": "1", "b2_star": "1"}, "rhs": "3"},
+    {"name": "8C_col", "coeffs": {"tau": "8", "eta": "-12", "a": "-6", "u": "-6", "p": "-9", "p_b": "-4", "s_star": "-8"}, "rhs": "12"},
+    {"name": "C_page", "coeffs": {"tau": "1", "eta": "-3", "s_star": "1"}, "rhs": "3"},
+    {"name": "3C_mark", "coeffs": {"tau": "3", "p_b": "4", "s_star": "7"}, "rhs": "12"},
+    {"name": "u_le_a", "coeffs": {"u": "1", "a": "-1"}, "rhs": "0"},
+    {"name": "s_le_p", "coeffs": {"s_star": "1", "p": "-1"}, "rhs": "0"},
+    {"name": "s_le_pb", "coeffs": {"s_star": "1", "p_b": "-1"}, "rhs": "0"},
+    {"name": "b2_le_pb", "coeffs": {"b2_star": "1", "p_b": "-1"}, "rhs": "0"}
+  ],
+  "expected_targets": {
+    "baseline": "8/3",
+    "delta_u_1": "277/104",
+    "delta_u_3": "85/32",
+    "delta_w_1_2": "141/53",
+    "delta_w_2_3": "210/79"
+  },
+  "baseline_core_primal": {
+    "tau": "8/3", "a": "1/4", "u": "1/12", "p": "1/3", "p_b": "5/12", "s_star": "1/3", "eta": "0", "b2_star": "0"
+  },
+  "baseline_dual_rows": {
+    "C_res": "9/27", "C_reg": "6/27", "8C_col": "1/27", "C_page": "1/27", "3C_mark": "1/27"
+  }
+}

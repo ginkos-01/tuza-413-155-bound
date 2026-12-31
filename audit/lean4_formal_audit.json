@@ -1,0 +1,357 @@
+{
+  "status": "VERIFIED_OK",
+  "lean_version": "Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)",
+  "lake_version": "Lake version 5.0.0-src+6be762c (Lean version 4.37.1)",
+  "compiler_flags": [
+    "-DwarningAsError=true"
+  ],
+  "external_dependencies": [],
+  "forbidden_token_hits_in_code": 0,
+  "non_standard_axioms": [],
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "audited_theorem_count": 46,
+  "total_theorem_declarations_in_modules": 65,
+  "modules": {
+    "FarkasLadder.lean": {
+      "theorem_count": 25,
+      "def_structure_count": 11,
+      "theorems": [
+        "thm1_main_exact_slacks",
+        "thm1_main_413_155",
+        "gap_413_155_strictly_below_8_3",
+        "thm1b_exact_slacks",
+        "thm1b_485_182",
+        "gap_485_182_strictly_below_8_3",
+        "thm2_exact_slacks",
+        "thm2_845_317",
+        "gap_845_317_strictly_below_8_3",
+        "thm3_exact_slacks",
+        "thm3_3058_1147",
+        "gap_3058_1147_strictly_below_8_3",
+        "thm4_exact_slacks",
+        "thm4_2213_830",
+        "gap_2213_830_strictly_below_8_3",
+        "bonus_u0_610_229",
+        "cluster_summation_core",
+        "cluster_summation",
+        "tuza_413_155_cluster_theorem",
+        "tuza_485_182_cluster_theorem",
+        "tuza_845_317_cluster_theorem",
+        "tuza_3058_1147_cluster_theorem",
+        "tuza_2213_830_cluster_theorem",
+        "ablation_song_remark54_witness",
+        "thm1_primal_tightness_witness"
+      ]
+    },
+    "LemmaB0C1_JointKonig.lean": {
+      "theorem_count": 12,
+      "def_structure_count": 2,
+      "theorems": [
+        "thm_B0_no_two_paired_roots",
+        "thm_B0_no_cycle",
+        "thm_B0_paired_root_tree",
+        "lemma_C1_case1_unpaired_ne_paired",
+        "lemma_C1_no_U1_or_Uold",
+        "lemma_C1_case3a_no_diff_edge",
+        "lemma_C1_case3b_no_same_edge",
+        "lemma_C1_zero_collision",
+        "thm_C1_M0_distinct_unpaired_roots",
+        "thm_C1_switch_counts_and_weight",
+        "lemma_at_most_one_Fstar_per_c1_pair",
+        "lemma_tpair_ge_fpair_minus_u"
+      ]
+    },
+    "LemmaB1B2_Geometry.lean": {
+      "theorem_count": 14,
+      "def_structure_count": 16,
+      "theorems": [
+        "edgeEq_refl",
+        "edgeEq_symm_pair",
+        "edgeEq_symm",
+        "edgeEq_trans",
+        "edgeEq_mem_left",
+        "edgeEq_mem_right",
+        "lemma_B1_z_ne_w",
+        "lemma_B1_unique_geometry",
+        "lemma_B1_unique_free_page",
+        "lemma_B2_t3_impossible",
+        "weight3_case_i_valid",
+        "weight3_case_ii_valid",
+        "weight3_case_iii_valid",
+        "weight3_case_iv_valid"
+      ]
+    },
+    "LemmaD1_P2Matching.lean": {
+      "theorem_count": 5,
+      "def_structure_count": 5,
+      "theorems": [
+        "deg_filter_le",
+        "deg_cons_inc",
+        "deg_cons_not_inc",
+        "multigraph_maxdeg2_matching",
+        "lemma_D1_p2_le_b2_plus_a2"
+      ]
+    },
+    "LemmaD2_HingesAndMarks.lean": {
+      "theorem_count": 9,
+      "def_structure_count": 15,
+      "theorems": [
+        "hinge_weight_identity",
+        "lemma_D2_part1_sum",
+        "lemma_D2_D_le_b_minus_j",
+        "lemma_D2_jpair_le_j",
+        "lemma_D2_bpair_le_b",
+        "lemma_D2_bpair_le_2jpair_plus_D",
+        "lemma_D2_bpair_ge_fpair_minus_nonL",
+        "lemma_D2_part3_valid_marks",
+        "triangle_meets_tet_at_most_one_edge"
+      ]
+    }
+  },
+  "file_sha256": {
+    "formal/tuza_lean4/Tuza413.lean": {
+      "sha256": "30331f72655cba2bde52b3ef623d86c8075e6608697acb0fca0315cca235c9f4",
+      "lines": 5,
+      "bytes": 170
+    },
+    "formal/tuza_lean4/AxiomAudit.lean": {
+      "sha256": "78e061b7605a33ab332b596c79fb7749ede251eb082ac711f06bd916f1b564b7",
+      "lines": 57,
+      "bytes": 2416
+    },
+    "formal/tuza_lean4/Tuza413/FarkasLadder.lean": {
+      "sha256": "302f749eb8ef09f6182c8dbd1fbc8055de2a32d4ec1b56e1ce55d34c86d5055f",
+      "lines": 605,
+      "bytes": 26309
+    },
+    "formal/tuza_lean4/Tuza413/LemmaB0C1_JointKonig.lean": {
+      "sha256": "4163611c5f480ea17b057057e2848ea8831e9b813da9b0448f2ac2bd77fb6ec9",
+      "lines": 175,
+      "bytes": 8942
+    },
+    "formal/tuza_lean4/Tuza413/LemmaB1B2_Geometry.lean": {
+      "sha256": "32d13c2b9e81d3b8ae354b6df01022edad65df44d574d4ad42f162e5fe883b6f",
+      "lines": 634,
+      "bytes": 32748
+    },
+    "formal/tuza_lean4/Tuza413/LemmaD1_P2Matching.lean": {
+      "sha256": "206962dce480afbb24220166172d6e3be10012bff793d85e128e486a1913e1fe",
+      "lines": 275,
+      "bytes": 13051
+    },
+    "formal/tuza_lean4/Tuza413/LemmaD2_HingesAndMarks.lean": {
+      "sha256": "b6cf2dc5d215dd0e4cf4bb65bc41baed5266800dcee2326fb204f80adea9fc9c",
+      "lines": 263,
+      "bytes": 12017
+    }
+  },
+  "audited_theorems": {
+    "Tuza413.thm1_main_exact_slacks": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Tuza413.thm1_main_413_155": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Tuza413.gap_413_155_strictly_below_8_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Tuza413.thm1b_exact_slacks": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Tuza413.thm1b_485_182": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Tuza413.thm2_exact_slacks": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Tuza413.thm2_845_317": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Tuza413.thm3_exact_slacks": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Tuza413.thm3_3058_1147": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Tuza413.thm4_exact_slacks": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Tuza413.thm4_2213_830": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Tuza413.bonus_u0_610_229": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Tuza413.cluster_summation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Tuza413.tuza_413_155_cluster_theorem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Tuza413.tuza_485_182_cluster_theorem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Tuza413.tuza_845_317_cluster_theorem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Tuza413.tuza_3058_1147_cluster_theorem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Tuza413.tuza_2213_830_cluster_theorem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Tuza413.ablation_song_remark54_witness": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Tuza413.thm1_primal_tightness_witness": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Tuza413.lemma_B1_unique_geometry": [
+      "propext"
+    ],
+    "Tuza413.lemma_B1_unique_free_page": [],
+    "Tuza413.lemma_B2_t3_impossible": [],
+    "Tuza413.weight3_case_i_valid": [],
+    "Tuza413.weight3_case_ii_valid": [],
+    "Tuza413.weight3_case_iii_valid": [],
+    "Tuza413.weight3_case_iv_valid": [],
+    "Tuza413.multigraph_maxdeg2_matching": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Tuza413.lemma_D1_p2_le_b2_plus_a2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Tuza413.hinge_weight_identity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Tuza413.lemma_D2_part1_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Tuza413.lemma_D2_D_le_b_minus_j": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Tuza413.lemma_D2_jpair_le_j": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Tuza413.lemma_D2_bpair_le_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Tuza413.lemma_D2_bpair_le_2jpair_plus_D": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Tuza413.lemma_D2_bpair_ge_fpair_minus_nonL": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Tuza413.lemma_D2_part3_valid_marks": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Tuza413.triangle_meets_tet_at_most_one_edge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Tuza413.thm_B0_no_two_paired_roots": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Tuza413.thm_B0_no_cycle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Tuza413.thm_B0_paired_root_tree": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Tuza413.lemma_C1_zero_collision": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Tuza413.thm_C1_M0_distinct_unpaired_roots": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Tuza413.thm_C1_switch_counts_and_weight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Tuza413.lemma_at_most_one_Fstar_per_c1_pair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Tuza413.lemma_tpair_ge_fpair_minus_u": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

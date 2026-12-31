@@ -1,0 +1,205 @@
+{
+  "bell_8_total_partitions": 4140,
+  "case_counts": {
+    "Case I (xz1, xz2)": 3,
+    "Case II (xz1, zz2)": 5,
+    "Case III (yz1, zz2)": 4
+  },
+  "total_valid_topologies": 12,
+  "all_le_6_locked_b1_b2_yz": true,
+  "topologies": [
+    {
+      "case": "Case I (xz1, xz2)",
+      "identifications": [
+        "w2=z3"
+      ],
+      "n_verts": 7,
+      "n_edges_DR": 13,
+      "base_nu": 3,
+      "base_tau": 4,
+      "n_admissible_ext_red": 4,
+      "min_blue_cover_lock_b1_b2": 3,
+      "min_blue_cover_lock_b1_b2_yz": 3,
+      "min_anchored_blue_cover_lock_3": 7,
+      "min_anchored_DR_cover_lock_3": 7,
+      "savings_vs_9_blue": 6
+    },
+    {
+      "case": "Case I (xz1, xz2)",
+      "identifications": [
+        "w1=z3"
+      ],
+      "n_verts": 7,
+      "n_edges_DR": 13,
+      "base_nu": 3,
+      "base_tau": 4,
+      "n_admissible_ext_red": 4,
+      "min_blue_cover_lock_b1_b2": 3,
+      "min_blue_cover_lock_b1_b2_yz": 3,
+      "min_anchored_blue_cover_lock_3": 7,
+      "min_anchored_DR_cover_lock_3": 7,
+      "savings_vs_9_blue": 6
+    },
+    {
+      "case": "Case I (xz1, xz2)",
+      "identifications": [
+        "all_8_distinct"
+      ],
+      "n_verts": 8,
+      "n_edges_DR": 13,
+      "base_nu": 3,
+      "base_tau": 3,
+      "n_admissible_ext_red": 10,
+      "min_blue_cover_lock_b1_b2": 5,
+      "min_blue_cover_lock_b1_b2_yz": 5,
+      "min_anchored_blue_cover_lock_3": 7,
+      "min_anchored_DR_cover_lock_3": 7,
+      "savings_vs_9_blue": 4
+    },
+    {
+      "case": "Case II (xz1, zz2)",
+      "identifications": [
+        "w1=w2"
+      ],
+      "n_verts": 7,
+      "n_edges_DR": 13,
+      "base_nu": 3,
+      "base_tau": 4,
+      "n_admissible_ext_red": 4,
+      "min_blue_cover_lock_b1_b2": 4,
+      "min_blue_cover_lock_b1_b2_yz": 5,
+      "min_anchored_blue_cover_lock_3": 8,
+      "min_anchored_DR_cover_lock_3": 7,
+      "savings_vs_9_blue": 4
+    },
+    {
+      "case": "Case II (xz1, zz2)",
+      "identifications": [
+        "z1=w2",
+        "w1=z3"
+      ],
+      "n_verts": 6,
+      "n_edges_DR": 13,
+      "base_nu": 3,
+      "base_tau": 4,
+      "n_admissible_ext_red": 0,
+      "min_blue_cover_lock_b1_b2": 3,
+      "min_blue_cover_lock_b1_b2_yz": 3,
+      "min_anchored_blue_cover_lock_3": 5,
+      "min_anchored_DR_cover_lock_3": 5,
+      "savings_vs_9_blue": 6
+    },
+    {
+      "case": "Case II (xz1, zz2)",
+      "identifications": [
+        "w1=z3"
+      ],
+      "n_verts": 7,
+      "n_edges_DR": 13,
+      "base_nu": 3,
+      "base_tau": 4,
+      "n_admissible_ext_red": 5,
+      "min_blue_cover_lock_b1_b2": 3,
+      "min_blue_cover_lock_b1_b2_yz": 3,
+      "min_anchored_blue_cover_lock_3": 7,
+      "min_anchored_DR_cover_lock_3": 7,
+      "savings_vs_9_blue": 6
+    },
+    {
+      "case": "Case II (xz1, zz2)",
+      "identifications": [
+        "z1=w2"
+      ],
+      "n_verts": 7,
+      "n_edges_DR": 13,
+      "base_nu": 3,
+      "base_tau": 3,
+      "n_admissible_ext_red": 3,
+      "min_blue_cover_lock_b1_b2": 3,
+      "min_blue_cover_lock_b1_b2_yz": 3,
+      "min_anchored_blue_cover_lock_3": 5,
+      "min_anchored_DR_cover_lock_3": 5,
+      "savings_vs_9_blue": 6
+    },
+    {
+      "case": "Case II (xz1, zz2)",
+      "identifications": [
+        "all_8_distinct"
+      ],
+      "n_verts": 8,
+      "n_edges_DR": 13,
+      "base_nu": 3,
+      "base_tau": 3,
+      "n_admissible_ext_red": 11,
+      "min_blue_cover_lock_b1_b2": 5,
+      "min_blue_cover_lock_b1_b2_yz": 5,
+      "min_anchored_blue_cover_lock_3": 8,
+      "min_anchored_DR_cover_lock_3": 8,
+      "savings_vs_9_blue": 4
+    },
+    {
+      "case": "Case III (yz1, zz2)",
+      "identifications": [
+        "w1=z2"
+      ],
+      "n_verts": 7,
+      "n_edges_DR": 13,
+      "base_nu": 3,
+      "base_tau": 4,
+      "n_admissible_ext_red": 3,
+      "min_blue_cover_lock_b1_b2": 4,
+      "min_blue_cover_lock_b1_b2_yz": 5,
+      "min_anchored_blue_cover_lock_3": 7,
+      "min_anchored_DR_cover_lock_3": 7,
+      "savings_vs_9_blue": 4
+    },
+    {
+      "case": "Case III (yz1, zz2)",
+      "identifications": [
+        "w1=w2"
+      ],
+      "n_verts": 7,
+      "n_edges_DR": 13,
+      "base_nu": 3,
+      "base_tau": 3,
+      "n_admissible_ext_red": 5,
+      "min_blue_cover_lock_b1_b2": 4,
+      "min_blue_cover_lock_b1_b2_yz": 5,
+      "min_anchored_blue_cover_lock_3": 9,
+      "min_anchored_DR_cover_lock_3": 9,
+      "savings_vs_9_blue": 4
+    },
+    {
+      "case": "Case III (yz1, zz2)",
+      "identifications": [
+        "z1=w2"
+      ],
+      "n_verts": 7,
+      "n_edges_DR": 13,
+      "base_nu": 3,
+      "base_tau": 4,
+      "n_admissible_ext_red": 3,
+      "min_blue_cover_lock_b1_b2": 4,
+      "min_blue_cover_lock_b1_b2_yz": 5,
+      "min_anchored_blue_cover_lock_3": 7,
+      "min_anchored_DR_cover_lock_3": 7,
+      "savings_vs_9_blue": 4
+    },
+    {
+      "case": "Case III (yz1, zz2)",
+      "identifications": [
+        "all_8_distinct"
+      ],
+      "n_verts": 8,
+      "n_edges_DR": 13,
+      "base_nu": 3,
+      "base_tau": 3,
+      "n_admissible_ext_red": 12,
+      "min_blue_cover_lock_b1_b2": 4,
+      "min_blue_cover_lock_b1_b2_yz": 5,
+      "min_anchored_blue_cover_lock_3": 9,
+      "min_anchored_DR_cover_lock_3": 9,
+      "savings_vs_9_blue": 4
+    }
+  ]
+}

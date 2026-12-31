@@ -1,0 +1,246 @@
+{
+  "provenance": "CALIBRATED_SURROGATE",
+  "results": {
+    "baseline": {
+      "status": "PASS_NO_IMPROVEMENT",
+      "name": "Tuza 8/3 Calibrated Structural Surrogate LP (Report Sec. 4 Level B)",
+      "provenance": "CALIBRATED_SURROGATE",
+      "paper_sha256": {},
+      "regime": null,
+      "certification_method": "highs_hint_exact_check",
+      "exact_bound": "8/3",
+      "exact_bound_num": 8,
+      "exact_bound_den": 3,
+      "exact_bound_float": 2.6666666666666665,
+      "gap_below_8_3": "0",
+      "gap_below_8_3_num": 0,
+      "gap_below_8_3_den": 1,
+      "gap_below_8_3_float": 0.0,
+      "farkas_dual_verified_over_Q": true,
+      "strong_duality_primal_verified_over_Q": true,
+      "active_rows": [
+        "C_res",
+        "C_reg",
+        "8C_col",
+        "C_page",
+        "3C_mark",
+        "s_le_p"
+      ],
+      "exact_dual_multipliers": {
+        "ub": {
+          "C_res": "10/27",
+          "C_reg": "2/9",
+          "8C_col": "1/27",
+          "3C_mark": "1/27",
+          "s_le_p": "1/27"
+        },
+        "eq": {}
+      },
+      "exact_primal_witness": {
+        "tau": "8/3",
+        "a": "1/4",
+        "p": "1/3",
+        "p_b": "5/12",
+        "eta": "0",
+        "u": "1/12",
+        "s_star": "1/3",
+        "b2_star": "0"
+      },
+      "highs_float_opt": 2.6666666666666665,
+      "baseline_core_verified": true,
+      "baseline_ablation_passed": true
+    },
+    "delta_u_1": {
+      "status": "PASS_STRICT_BELOW_8_3",
+      "name": "Tuza 8/3 Calibrated Structural Surrogate LP (Report Sec. 4 Level B)",
+      "provenance": "CALIBRATED_SURROGATE",
+      "paper_sha256": {},
+      "regime": null,
+      "certification_method": "highs_hint_exact_check",
+      "exact_bound": "277/104",
+      "exact_bound_num": 277,
+      "exact_bound_den": 104,
+      "exact_bound_float": 2.6634615384615383,
+      "gap_below_8_3": "1/312",
+      "gap_below_8_3_num": 1,
+      "gap_below_8_3_den": 312,
+      "gap_below_8_3_float": 0.003205128205128205,
+      "farkas_dual_verified_over_Q": true,
+      "strong_duality_primal_verified_over_Q": true,
+      "active_rows": [
+        "C_res",
+        "C_reg",
+        "8C_col_du1",
+        "C_page",
+        "3C_mark",
+        "s_le_p"
+      ],
+      "exact_dual_multipliers": {
+        "ub": {
+          "C_res": "43/104",
+          "C_reg": "5/26",
+          "8C_col_du1": "1/26",
+          "3C_mark": "3/104",
+          "s_le_p": "11/104"
+        },
+        "eq": {
+          "pack_partition": "1/26"
+        }
+      },
+      "exact_primal_witness": {
+        "tau": "277/104",
+        "a": "1/4",
+        "p": "35/104",
+        "p_b": "43/104",
+        "eta": "0",
+        "u": "9/104",
+        "s_star": "35/104",
+        "b2_star": "0"
+      },
+      "highs_float_opt": 2.6634615384615383
+    },
+    "delta_u_3": {
+      "status": "PASS_STRICT_BELOW_8_3",
+      "name": "Tuza 8/3 Calibrated Structural Surrogate LP (Report Sec. 4 Level B)",
+      "provenance": "CALIBRATED_SURROGATE",
+      "paper_sha256": {},
+      "regime": null,
+      "certification_method": "highs_hint_exact_check",
+      "exact_bound": "85/32",
+      "exact_bound_num": 85,
+      "exact_bound_den": 32,
+      "exact_bound_float": 2.65625,
+      "gap_below_8_3": "1/96",
+      "gap_below_8_3_num": 1,
+      "gap_below_8_3_den": 96,
+      "gap_below_8_3_float": 0.010416666666666666,
+      "farkas_dual_verified_over_Q": true,
+      "strong_duality_primal_verified_over_Q": true,
+      "active_rows": [
+        "C_res",
+        "C_reg",
+        "8C_col_du3",
+        "C_page",
+        "3C_mark",
+        "s_le_p"
+      ],
+      "exact_dual_multipliers": {
+        "ub": {
+          "C_res": "49/96",
+          "C_reg": "1/8",
+          "8C_col_du3": "1/24",
+          "3C_mark": "1/96",
+          "s_le_p": "25/96"
+        },
+        "eq": {
+          "pack_partition": "1/8"
+        }
+      },
+      "exact_primal_witness": {
+        "tau": "85/32",
+        "a": "1/4",
+        "p": "11/32",
+        "p_b": "13/32",
+        "eta": "0",
+        "u": "3/32",
+        "s_star": "11/32",
+        "b2_star": "0"
+      },
+      "highs_float_opt": 2.65625
+    },
+    "delta_w_1_2": {
+      "status": "PASS_STRICT_BELOW_8_3",
+      "name": "Tuza 8/3 Calibrated Structural Surrogate LP (Report Sec. 4 Level B)",
+      "provenance": "CALIBRATED_SURROGATE",
+      "paper_sha256": {},
+      "regime": null,
+      "certification_method": "highs_hint_exact_check",
+      "exact_bound": "141/53",
+      "exact_bound_num": 141,
+      "exact_bound_den": 53,
+      "exact_bound_float": 2.660377358490566,
+      "gap_below_8_3": "1/159",
+      "gap_below_8_3_num": 1,
+      "gap_below_8_3_den": 159,
+      "gap_below_8_3_float": 0.006289308176100629,
+      "farkas_dual_verified_over_Q": true,
+      "strong_duality_primal_verified_over_Q": true,
+      "active_rows": [
+        "C_res",
+        "C_reg",
+        "8C_col_dw12",
+        "C_page",
+        "3C_mark",
+        "s_le_p"
+      ],
+      "exact_dual_multipliers": {
+        "ub": {
+          "C_res": "19/53",
+          "C_reg": "12/53",
+          "8C_col_dw12": "2/53",
+          "3C_mark": "2/53",
+          "s_le_p": "1/53"
+        },
+        "eq": {}
+      },
+      "exact_primal_witness": {
+        "tau": "141/53",
+        "a": "1/4",
+        "p": "18/53",
+        "p_b": "87/212",
+        "eta": "0",
+        "u": "19/212",
+        "s_star": "18/53",
+        "b2_star": "0"
+      },
+      "highs_float_opt": 2.660377358490566
+    },
+    "delta_w_2_3": {
+      "status": "PASS_STRICT_BELOW_8_3",
+      "name": "Tuza 8/3 Calibrated Structural Surrogate LP (Report Sec. 4 Level B)",
+      "provenance": "CALIBRATED_SURROGATE",
+      "paper_sha256": {},
+      "regime": null,
+      "certification_method": "highs_hint_exact_check",
+      "exact_bound": "210/79",
+      "exact_bound_num": 210,
+      "exact_bound_den": 79,
+      "exact_bound_float": 2.6582278481012658,
+      "gap_below_8_3": "2/237",
+      "gap_below_8_3_num": 2,
+      "gap_below_8_3_den": 237,
+      "gap_below_8_3_float": 0.008438818565400843,
+      "farkas_dual_verified_over_Q": true,
+      "strong_duality_primal_verified_over_Q": true,
+      "active_rows": [
+        "C_res",
+        "C_reg",
+        "8C_col_dw23",
+        "C_page",
+        "3C_mark",
+        "s_le_p"
+      ],
+      "exact_dual_multipliers": {
+        "ub": {
+          "C_res": "28/79",
+          "C_reg": "18/79",
+          "8C_col_dw23": "3/79",
+          "3C_mark": "3/79",
+          "s_le_p": "1/79"
+        },
+        "eq": {}
+      },
+      "exact_primal_witness": {
+        "tau": "210/79",
+        "a": "1/4",
+        "p": "27/79",
+        "p_b": "129/316",
+        "eta": "0",
+        "u": "29/316",
+        "s_star": "27/79",
+        "b2_star": "0"
+      },
+      "highs_float_opt": 2.6582278481012658
+    }
+  }
+}

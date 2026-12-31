@@ -1,0 +1,493 @@
+
+
+===== PAGE 1 / 7 =====
+
+BREAKING THE 8/3 ASYMPTOTIC BARRIER ON PAIRED-LINK-FREE
+CONFIGURATIONS: A 157/59 BOUND AND STRICT CLUSTER
+STRENGTHENING FOR TUZA’S CONJECTURE
+XIDAN SONG
+Abstract. Let ν(G) be the maximum size of an edge-disjoint triangle packing in a finite simple
+graph G, let τ(G) be the minimum size of an edge set meeting every triangle, let q(G) count
+connected components containing a triangle, and let c∆(G) ≥b∆(G) ≥q(G) count connected
+components of the triangle edge-intersection graph (triangle clusters). Following Vuong’s break-
+through bound τ(G) ≤8
+3ν(G) ≈2.66667 ν(G) (arXiv:2612.12882), the central frontier for Tuza’s
+conjecture is to push the asymptotic constant strictly below 8/3.
+Here we break the 8/3 as-
+ymptotic barrier across major structural regimes of Vuong’s extremal configuration (O, A, P) and
+establish a universal strict cluster-level inequality for all finite simple graphs. First, we prove a
+six-face regional cover theorem |Creg| + a + u + b∗
+2 ≤3k across all Bell(8) = 4,140 vertex parti-
+tions (12 valid topologies) for two-paired-root all-blue residual links P2 ⊆P \ Q, together with
+a global zero-deficit K-flip inequality fs + fh ≤uall + fpair.
+Together these eliminate the 39-
+root (39, 104) free-page barrier and drive the asymptotic ratio on the paired-link-free P2-regime
+(u = 0) strictly below 8/3: to τ(G)/ν(G) ≤514/193 ≈2.66321 < 8/3 unconditionally for all
+packing deficits η ≥0, to τ(G)/ν(G) ≤157/59 ≈2.66102 < 8/3 at zero deficit η = 0, and
+to 149/56 ≈2.66071 on link-free pure-source configurations (uall = 0, m = p). Second, retain-
+ing all discarded remainder terms (µ, η, c3, y2) alongside one strict constant-coloring unit gives
+27τ(G) + 2µ + 12η + 3c3 + y2 + 1 ≤72ν(G) for ν(G) > 0 and 27τ(G) + c∆(G) ≤72ν(G) globally,
+lowering the asymptotic constant to 8
+3 −
+ε
+27 < 8
+3 whenever c∆(G) ≥εν(G). Third, across general
+u > 0 configurations, all surviving 8/3-tight LP solutions collapse to a single 12-root periodic core
+(12N, 32N) governed by the 6u −6u = 0 boundary-weight cancellation. Companion Lean 4 and
+LP/MILP archive: https://doi.org/10.5281/zenodo.25002372.
+1. Introduction
+Tuza’s conjecture [6] asserts that τ(G) ≤2ν(G) for every finite simple graph G, a sharp constant
+attained on K4 and K5. After standing at Haxell’s 66/23 ≈2.86957 bound [5] for nearly three
+decades, the universal ratio dropped rapidly in 2026 through Yi (63/22 ≈2.86364) [4], Wang
+(165/59 ≈2.79661) [3], Hughes (81/29 ≈2.79310, with component slack 29τ + q ≤81ν) [2], and
+Vuong’s landmark bound τ(G) ≤8
+3ν(G) ≈2.66667 ν(G) [1]. Immediately after 8/3, the decisive
+question is whether the 8/3 ratio is an artifact of linear relaxation or can be broken asymptotically.
+This paper breaks the 8/3 asymptotic ceiling across key structural regimes while strengthening
+the 8/3 inequality strictly on every nonempty finite graph. First, by classifying all 12 valid six-face
+regional topologies out of Bell(8) = 4,140 partitions and introducing a global zero-deficit K-flip
+exchange, we prove that the paired-link-free P2-regime (u = 0) satisfies the strict asymptotic upper
+bounds τ(G)/ν(G) ≤514/193 ≈2.66321 for all η ≥0 and τ(G)/ν(G) ≤157/59 ≈2.66102 < 8/3
+at η = 0 (reaching 149/56 ≈2.66071 when uall = 0, m = p, and strictly below 8/3 on the pure
+repeated-source regime m = p, s = 0). Second, recovering every discarded slack term in Vuong’s
+argument and adapting constant-coloring surplus (used in Hughes’s 81/29 cut framework [2]) to
+Vuong’s four-list rule weight via a Q = ∅dichotomy, we establish 27τ(G)+c∆(G) ≤72ν(G) across
+edge-connected triangle clusters, forcing a strict asymptotic drop τ(G)/ν(G) ≤8
+3 −ε
+27 whenever
+c∆(G) ≥εν(G). Third, across general u > 0 configurations, we compress all surviving 8/3-tight
+LP solutions to one 12-root periodic core (12N, 32N).
+Date: December 9, 2026.
+2020 Mathematics Subject Classification. 05C70, 05C35.
+Key words and phrases. Tuza’s conjecture, asymptotic upper bound below 8/3, triangle packing, triangle transver-
+sal, six-face regional cover, triangle clusters, Lean 4.
+1
+hexagon:2612.00916v1
+
+
+===== PAGE 2 / 7 =====
+
+2
+XIDAN SONG
+Result
+Asymptotic bound
+Finite-graph strengthening
+Formal scope
+Hughes [2]
+81/29 ≈2.79310
+29τ + q ≤81ν
+Full SimpleGraph
+Vuong [1]
+8/3 ≈2.66667
+27|C∗| + 12η ≤72ν (Sec. 8)
+Unformalized
+This paper
+157/59 ≈2.66102 (u=0, η=0)
+27τ + c∆≤72ν; +2µ+12η+3c3+y2+1
+22 Lean 4 thms + LP
+Scope precision is maintained throughout: while 157/59 < 8/3 (and 514/193 < 8/3 for all
+η ≥0) holds across the paired-link-free P2-regime u = 0 and
+8
+3 −
+ε
+27 < 8/3 holds whenever
+c∆(G) ≥εν(G), the general u > 0 regime retains the 12-root (12N, 32N) relaxation core at 8/3.
+Furthermore, our 22 pure-kernel Lean 4 declarations verify all finite integer averaging, remainder
+and six-face Boolean/budget identities, primal–dual witnesses, and SimpleGraph cluster reduc-
+tions, citing Vuong’s upstream geometric cover lemmas [1, Sections 2–7] as external inputs.
+2. Inputs and notation from Vuong’s construction
+Fix a graph G = (V, E) with k = ν(G) > 0 and choose Vuong’s admissible triple (O, A, P)
+maximizing (|O|, |A|, |Q|, |P|) = (k, a, p, m) lexicographically [1, Section 1.2]. Edges of E(O) are
+blue and edges outside E(O) are red; A is a packing of one-blue outer pages, H = G −E(A), P
+is a packing in H, and Q ⊆P consists of the one-red triangles (sources) in P. Put K = A ∪P,
+ℓ= a + m = |K|, and η = k −ℓ≥0. Table 1 summarizes all auxiliary counts used below.
+Table 1. Parameters of Vuong’s fixed extremal configuration (O, A, P).
+Symbol
+Combinatorial meaning in [1]
+k, a, p, m
+|O| = ν(G), |A| (outer pages / paired roots), |Q| (sources), |P| (residual packing)
+ℓ, η
+ℓ= a + m = |K| and packing deficit η = k −ℓ≥0
+u, µ
+Paired roots touched by Q, and maximum matching size in boundary graph (L∂, R∂)
+s, h
+Sources in Q with exactly 1 free page, and with at least 2 free pages (s + h ≤p)
+y, y2, λ
+Total greedy groups |Y | in D1, two-page groups, and singleton groups |L| (λ + y2 ≤y)
+b, j
+Private sources with pages in L, and distinct hinge edges j = |HL| (j ≤b ≤λ)
+c1, c2, c3
+Roots in O sharing 1, 2, 3 edges with E(K) (c1 + c2 + c3 = k)
+D, Φ, B
+D = E(O) ∪E(A) ∪{e(q) : q ∈Q}, external opposite edges Φ, and B = D ∪Φ
+Vuong constructs five triangle covers Cres, Creg, Ccol, Cpage, Cmark, each of size at least τ(G). By
+[1, Proposition 5.1 and Lemma 6.1], the residual and page-replacement covers satisfy
+|Cres| + p ≤3ℓ+ h + y,
+(1)
+|Cpage| + λ + h + b ≤3ℓ+ j.
+(2)
+In [1, Corollary 7.3], applying the marked-packing lemma [1, Lemma 7.2] to N = K yields |Cmark|+
+9ℓ+c1 +j ≤12k. Every root meets K (c0 = 0), so c1 +c2 +c3 = k, and partitioning the 3ℓ−2a−p
+occupied blue edges of E(K) across the k roots gives the exact count c1 +2c2 +3c3 = 2k−c1 +c3 ≤
+3ℓ−2a −p (where [1, p. 21] drops c3). Retaining c3 strengthens [1, eq. (8)] to
+(3)
+|Cmark| + 2a + p + j + c3 ≤4k + 6η.
+For the vertex-coloring cover [1, Sections 3 and 5], let W∂and WT be the integer weights of the
+boundary and group rule lists, and put
+W = 4(3k + 3a + p) + 8(p −s −h) + W∂+ WT .
+For every coloring χ ∈Ω= {0, 1}V , the four rule lists select a triangle cover C(χ) [1, Proposi-
+tion 5.3], and [1, Lemma 3.1] gives
+(4)
+8
+X
+χ∈Ω
+|C(χ)| ≤|Ω|W.
+In the group-weight proof [1, Lemma 5.2, p. 15], groups of size d ≥3 contribute at most 8d,
+singleton groups contribute 8λ+λ+b+2j, and each of the y2 two-page groups (d = 2) contributes
+at most 15 = 8d −1. Retaining that unit per two-page group sharpens [1, eq. (3)] to
+(5)
+9y + WT + y2 ≤8s + λ + b + 2j.
+
+
+===== PAGE 3 / 7 =====
+
+BREAKING THE 8/3 BARRIER: A 157/59 BOUND FOR TUZA’S CONJECTURE
+3
+3. Retained boundary slack and constant-coloring unit
+3.1. The boundary matching remainder. In [1, Lemma 3.5, p. 10], simultaneous flips along a
+maximum matching of size µ in (L∂, R∂) combined with [1, Lemma 2.3] and K˝onig’s theorem give
+|Creg| + a + u + µ ≤3k,
+W∂≤4µ + 6u.
+Avoiding the relaxation 4µ + 6u ≤6(µ + u) immediately retains 2µ:
+(6)
+W∂+ 6|Creg| + 6a + 2µ ≤6(|Creg| + a + u + µ) ≤18k.
+3.2. One strict integer unit from a constant coloring. We distinguish a direct inequality on
+τ(G) from an assertion about Vuong’s single existential coloring cover Ccol: averaging against a
+strict point excess directly lowers the integer ceiling for 8τ(G).
+Lemma 3.1. If k = ν(G) > 0 and χ∗∈Ωis a constant vertex coloring, then τ(G) + 1 ≤|C(χ∗)|.
+Proof. Under χ∗, every edge of G is noncrossing, so the initial rule list [1, Lemma 3.3] selects all
+of B, giving
+|C(χ∗)| ≥|B| = 3k + 2a + p + |Φ|.
+If a = 0, then H = G; by maximality of (|O|, |A|), G has neither all-red nor one-blue triangles, so
+every triangle of G contains at least two blue edges in E(O) ⊆B ⊆C(χ∗). Since k > 0, E(O) is
+nonempty, and deleting any single edge e0 ∈E(O) from C(χ∗) leaves a valid triangle cover of size
+|C(χ∗)| −1 ≥τ(G). If a > 0, applying [1, Lemma 2.3] with Q = ∅(which requires only O to be
+maximum, giving u = 0) yields a regional cover of size at most 3k −a, so τ(G) ≤3k −a and
+|C(χ∗)| −τ(G) ≥3a + p + |Φ| ≥3.
+In both cases, τ(G) + 1 ≤|C(χ∗)|.
+□
+Proposition 3.2. For k > 0, there is a regional cover Creg such that
+(7)
+8τ(G) + 6|Creg| + 8h + 9y + 2µ + y2 + 1 ≤30k + 6a + 12p + λ + b + 2j.
+Proof. Every C(χ) is a triangle cover, so |C(χ)| ≥τ(G) for all χ ∈Ω. Applying Lemma 3.1 at
+χ∗≡0 together with (4) gives, for N = |Ω| = 2|V | > 0,
+8Nτ(G) + 8 ≤8
+X
+χ∈Ω
+|C(χ)| ≤NW.
+Dividing by N gives 8τ(G) < W; since 8τ(G) and W are integers, 8τ(G) + 1 ≤W. Substituting
+(6) and (5) into the definition of W yields (7).
+□
+4. Cluster-level strengthening of the 8/3 bound
+Theorem 4.1. In Vuong’s extremal configuration on G, if k = ν(G) > 0, then
+27τ(G) + 2µ + 12η + 3c3 + y2 + 1 ≤72ν(G).
+Proof. Form 9 × (1) + 1 × (7) + 1 × (2) + 3 × (3). Every term in a, p, h, y, λ, b, j cancels, leaving
+9|Cres| + 8τ(G) + 6|Creg| + |Cpage| + 3|Cmark| + 2µ + 3c3 + y2 + 1 ≤30ℓ+ 42k + 18η.
+Each cover has size at least τ(G), so the left-hand side is at least 27τ(G) + 2µ + 3c3 + y2 + 1, and
+ℓ= k −η gives 30ℓ+ 42k + 18η = 72k −12η.
+□
+Let L∆(G) be the triangle edge-intersection graph whose vertices are the triangles Tri(G), with
+two triangles adjacent whenever they share an edge, and let c∆(G) be the number of connected
+components (triangle clusters) of L∆(G). Since triangles in distinct 2-connected blocks or distinct
+connected components share no edges, c∆(G) ≥b∆(G) ≥q(G).
+Theorem 4.2. Every finite simple graph G satisfies
+27τ(G) + c∆(G) ≤72ν(G),
+and consequently 27τ(G) + b∆(G) ≤72ν(G) and 27τ(G) + q(G) ≤72ν(G).
+
+
+===== PAGE 4 / 7 =====
+
+4
+XIDAN SONG
+Proof. If Tri(G) = ∅, both sides vanish. Otherwise let T1, . . . , Tc (c = c∆(G)) be the connected
+components of L∆(G), and define spanning subgraphs Gi = (V, Ei) by Ei = S
+T∈Ti E(T). Pairwise
+edge-disjointness of E1, . . . , Ec is immediate from the definition of L∆(G). Moreover, Tri(Gi) = Ti:
+any triangle T ∗∈Tri(Gi) ⊆Tri(G) takes its edges from Ei, hence shares an edge with some
+T ∈Ti, placing T ∗∈Ti. Thus τ(G) = Pc
+i=1 τ(Gi), ν(G) = Pc
+i=1 ν(Gi), and ν(Gi) ≥1 for every i.
+Applying Theorem 4.1 to each Gi, dropping 2µ+12η +3c3 +y2 ≥0, and summing over i = 1, . . . , c
+proves the theorem.
+□
+Remark 4.3. Whenever 3 | ν(G) and ν(G) > 0, even q(G) ≥1 excludes τ(G) = 8ν(G)/3 and
+lowers the integer upper bound by at least one edge.
+Unlike q(G)—which equals 1 on every
+connected graph—c∆(G) also yields strict integer improvements on connected graphs with 3 ∤ν(G)
+whenever c∆(G) > 72ν(G)−27⌊8ν(G)/3⌋: for example, on the 32-vertex connected block-windmill
+W9,1 formed by nine copies of K4 and one copy of K5 sharing a single cut-vertex, q(W9,1) = 1,
+ν(W9,1) = 11, and c∆(W9,1) = 10 > 9, lowering the integer bound from ⌊88/3⌋= ⌊791/27⌋= 29
+to ⌊(792 −10)/27⌋= 28, and saving r edges linearly on connected windmills of 27r copies of K4.
+5. Primal–dual saddle points, six-face covers, and barriers at 8/3
+5.1. Uniqueness of Vuong’s four-row dual ray. Let x1, x2, x3, x4 ≥0 be weights on the
+residual, coloring–regional, page, and marked-packing rows, with D = x1 + 14x2 + x3 + x4 and
+K = 3x1 + 30x2 + 3x3 + 4x4. Eliminating a, p, λ requires 6x2 ≤2x4, 12x2 ≤x1 + x4, and x2 ≤x3
+(alongside x1 ≤8x2 + x3, x1 ≤9x2, 2x2 + x3 ≤x4, and 2x4 ≤x1 + x3 for h, y, j, η). Direct
+expansion gives
+3K −8D = (x1 + x4 −12x2) + 3
+2(2x4 −6x2) + (x3 −x2) ≥0.
+Hence K/D ≥8/3, with equality if and only if (x1, x2, x3, x4) = (9, 1, 1, 3)x2, which satisfies all
+seven elimination inequalities.
+5.2. Unmerged primal saddle point and extended free-page barrier. Dual sign elimination
+alone does not rule out exploiting domain inequalities such as a + m ≤k, s + h ≤p ≤m, or
+λ + y2 ≤y. We close that gap unconditionally by exhibiting an exact integer primal witness:
+(k, τ, a, m, p, h) = (3, 8, 1, 2, 2, 1),
+s = u = µ = y = y2 = λ = b = j = η = c3 = 0,
+with |Cres| = |Creg| = |Ccol| = |Cpage| = |Cmark| = 8. Every unmerged cover bound (even retaining
+2µ, 12η, 3c3, y2) and every combinatorial ordering constraint holds with exact equality at τ/k = 8/3.
+Adding Hughes’s seven cover rows [2] preserves the optimum 8/3.
+To probe whether new combinatorial covers within (O, A, P) can push the universal constant
+below 8/3, consider a maximum packing F∗= Fs∪Fh of pairwise edge-disjoint free pages (fs = |Fs|
+single, fh = |Fh| repeated). This yields three additional valid covers: (i) a matching-based residual
+cover |C∗
+res|+p ≤3ℓ+min(2fs+3fh, h+2fs), since the 2fs blue sides of a maximum matching in D1
+cover D1 and 2fs+3fh edges cover all free pages; (ii) a switched regional cover |C′
+reg|+a+u+tpair ≤
+3k obtained by replacing non-link sources in Q with disjoint free pages meeting tpair untouched
+paired roots; and (iii) a marked-packing replacement |C′′′
+mark| + 9ℓ+ cpair
+1
++ fs + fh ≤12k + fpair
+obtained by discarding unpaired 1-occupied root marks cunp
+1
+in [1, Lemma 7.2] in favor of disjoint
+free-page marks.
+These three covers strictly eliminate the pure repeated-source regime (m = p, s = 0), lower-
+ing its linear optimum below 8/3 (and on an explicit 32-vertex 2D torus realization T4,2 with
+|O| = |Q| = 32 and 16 repeated sources, 4-for-5 local free-page exchanges enlarge the packing to
+ν(T4,2) = 36). Before accounting for multi-root all-blue regions or global K-flips, however, the 39-
+root integer witness (k, τ, a, m, p, s, h, u, uall, y, λ, b, j) = (39, 104, 12, 27, 26, 2, 11, 1, 3, 2, 2, 2, 2) with
+(cpair
+1
+, cunp
+1
+, c2, fs, fh, fpair) = (9, 2, 28, 2, 3, 1) attains τ/k = 104/39 = 8/3 via an all-blue triangle in
+P \ Q linking two paired roots.
+
+
+===== PAGE 5 / 7 =====
+
+BREAKING THE 8/3 BARRIER: A 157/59 BOUND FOR TUZA’S CONJECTURE
+5
+5.3. Six-face all-blue regional covers, global K-flips, and the u = 0 sub-regime. We
+now prove that six-face regions linked by all-blue triangles in P \ Q do admit a six-edge regional
+cover compatible with Vuong’s four-face fans, and combine this with a global zero-deficit K-flip to
+eliminate the (39, 104) witness and push the entire u = 0 sub-regime strictly below 8/3.
+Let Qlink ⊆Q consist of one chosen link at each of the u paired roots touched by Q, let P2 ⊆P \Q
+consist of the all-blue residual triangles meeting two paired roots and one unpaired root, and let
+M2 ⊆P2 be a maximum subset of P2 touching pairwise distinct paired roots outside the u paired
+roots of Qlink, with b∗
+2 = |M2|.
+Theorem 5.1. Assuming only that O is a maximum triangle packing of size k = ν(G), no two
+members of Qlink ∪P2 share an unpaired root, and there exists a triangle cover Creg ⊆E(G)
+satisfying
+|Creg| + a + u + b∗
+2 ≤3k.
+Proof. For any subfamily F ⊆Qlink ∪P2, let SP (F) and SU(F) be the sets of paired and unpaired
+roots met by F. Since A∪P is a packing in G, {AR : R ∈SP (F)}∪F is a packing of |SP (F)|+|F|
+triangles whose blue edges lie inside SP (F) ∪SU(F). Maximality of O gives |SP (F)| + |F| ≤
+|SP (F)| + |SU(F)|, while each member of F meets exactly one unpaired root (|SU(F)| ≤|F|),
+forcing |SU(F)| = |F|. Thus all u+b∗
+2 unpaired roots of Qlink ∪M2 are distinct, partitioning O into
+u four-face regions (dR = 2), b∗
+2 six-face regions (dR = 3), a −u −2b∗
+2 two-face positions (dR = 1),
+and k −a −u −b∗
+2 standalone roots (dR = 1) with pairwise disjoint domains DR.
+In a six-face region R = {R1, A1, R2, A2, U, T0} with T0 = abc, R1 = abw1, R2 = acw2, U = bcw3,
+and outer pages Ai = si ∪{xi} (s1̸ = ab, s2̸ = ac since T0 avoids E(A)), the five 3-triangle options
+{R1, R2, U}, {A1, R2, U}, {R1, A2, U}, {A1, A2, U}, {A1, A2, T0} have common edge intersection
+S0,base(R) = {s1, s2, bc} and anchoring condition
+(IR1 ∧IA1) ∨(IR2 ∧IA2) ∨(IU ∧IT0) ∨(IU ∧IA1) ∨(IU ∧IA2).
+Up to symmetry there are three spine classes ({aw1, aw2}, {aw1, cw2}, {bw1, cw2}); filtering all
+Bell(8) = 4,140 vertex partitions by face edge-disjointness, the one-blue condition, and absence of
+internal 4-packings leaves exactly 12 valid topologies (each with |DR| = 13). Assigning S0(R) =
+S0,base(R) on the five topologies where DR\S0,base(R) is bipartite and a 5-edge superset S0(R) ⊆DR
+on the seven vertex-merged topologies makes DR \ S0(R) bipartite for every region. Any single
+external edge e /∈DR supporting a 4-packing in DR∪{e} meets every option of another region R′̸ =
+R by [1, Lemma 2.2(b)], hence already belongs to S0(R′) ⊆S0. After absorbing such single edges
+into S0, nine of the 12 topologies admit a static cover of size at most 6. On the generic {aw1, cw2}
+topology, the unique 7-edge external set contains a triangle aw3x2 whose pairs {aw3, w3x2} and
+{ax2, w3x2} force aw3x2 into a single bipartite remainder DR′ \ S0(R′), a contradiction. On the
+generic {bw1, cw2} topology, the two triangle bad sets vanish identically and the remaining 4-cycle
+C∗
+4 = ax1w3x2a locks into a single region R′ via three consecutive 4-packing pairs while DR ∪C∗
+4
+contains the 5-packing {abc, aw1x1, aw2x2, bw3x1, cw3x2}, which leaves no valid embedding across
+all 16 region templates (2-face, 4-face, and 6-face) with ν(DR ∪DR′) ≤3 + dR′.
+Finally, on
+{aw1, cw2} with x1 = x2 = x and S0(R) = {aw1, cw2, bc, aw2, cx}, the unique uncovered pair
+{aw3, bx} is forced into one DR′ \ S0(R′) while the three internal bridges ab, ax, bw3 ∈DR remain
+respectively free outside options Π2, Π1, Π5, again yielding zero embeddings with ν(DR ∪DR′) ≤
+3 + dR′. Summing 4u + 6b∗
+2 + 2(a −u −2b∗
+2) + 3(k −a −u −b∗
+2) = 3k −a −u −b∗
+2 completes the
+proof.
+□
+Proposition 5.2. In Vuong’s extremal configuration (O, A, P):
+(a) For every four-face paired-root link (A1, R1, q∗, U∗) whose unpaired end U∗shares only q∗’s
+gate with E(K), at most one free page of Q \ {q∗} in F∗meets U∗(otherwise the 2-for-2
+root flip O′ = (O\{R1, U∗})∪{A1, q∗} either makes a page meeting E(R1) all-red, violating
+(E1), or turns both pages into disjoint one-blue pages replacing A1, violating (E2)).
+(b) Whenever η = 0 (so |K| = a + m = k), O∗= K is itself a maximum packing of size k in
+which every page F ∈F∗satisfies |E(F) ∩E(K)| = 1 and at least cpair
+1
+−fpair untouched
+paired roots avoid F∗; hence (E2) gives
+fs + fh ≤uall + fpair.
+
+
+===== PAGE 6 / 7 =====
+
+6
+XIDAN SONG
+Corollary 5.3 (Strict asymptotic upper bounds below 8/3). Proposition 5.2(b) eliminates the
+(39, 104) witness (fs + fh = 5 > 3 + 1). Moreover, on every graph whose extremal configuration
+(O, A, P) is free of one-red paired-root links (u = 0) and whose paired-root touches in P \ Q belong
+to P2 (so b∗
+2 ≥⌈uall/3⌉), the triangle transversal ratio drops strictly below 8/3:
+τ(G)
+ν(G) ≤514
+193 ≈2.663212 < 8
+3
+(for all η ≥0),
+τ(G)
+ν(G) ≤157
+59 ≈2.661017 < 8
+3
+(at η = 0),
+and further to τ(G)/ν(G) ≤149/56 ≈2.660714 on link-free pure-source configurations (uall =
+0, m = p). Independently, by Theorem 4.2, every graph family with cluster density c∆(G) ≥εν(G)
+satisfies τ(G)/ν(G) ≤8
+3 −ε
+27 < 8
+3 unconditionally.
+Remark 5.4. Across the global domain with u > 0, even imposing m = p, full uall regional saving,
+one free page per cunp
+1
+root, and Proposition 5.2(b) leaves an irreducible 12-root periodic barrier
+at τ/k = 8/3:
+(k, τ, a, m, p, s, h, u, uall, y, λ, b, j) = (12N, 32N, 3N, 9N, 9N, 6N, 3N, N, N, 2N, N, N, N),
+(cpair
+1
+, cunp
+1
+, c2, c3, fs, fh, f1, fpair, tpair) = (2N, N, 9N, 0, N, N, 0, N, 0).
+Exact MILP checks on D1 confirm that while N ≤3 caps s ≤3N, degree-cascade bipartite graphs
+realize y = 2N, λ = fs = N, s = N2 ≥6N for all N ≥6. Lowering the universal constant below 8/3
+therefore requires breaking either the 6u −6u = 0 boundary-weight cancellation between 6|Creg|
+and W∂≤4µ + 6u in [1, Lemma 3.5], or the weight-8 truncation on large single-page groups in [1,
+Lemma 5.2] (alongside P0 ∪P1 all-blue triangles meeting at most one paired root).
+6. Formal and computational verification
+The Lean 4 module TuzaStrict.lean (compiled under Lean 4.35.0 and Mathlib with flag
+-DwarningAsError=true) kernel-checks 22 declarations using only the standard axioms propext,
+Classical.choice, and Quot.sound, with zero sorry and zero native_decide:
+(1) Arithmetic, six-face/flip identities, and primal–dual barriers (17 theorems): strict finite
+integer averaging, boundary matching retention, the Lemma 3.1 arithmetic dichotomy,
+Proposition 3.2, Theorem 4.1 (both backwards-compatible and full +2µ+12η +3c3 +y2 +1
+forms), the +c3 root-occupancy bound, four-row dual optimality, uniqueness, full seven-
+constraint feasibility of (9, 1, 1, 3), the unmerged five-cover saddle point (3, 8, 1, 2, 2, 1), the
+pre-flip 39-root witness, the five-option Boolean anchoring equivalence, Hall-type unpaired-
+root zero collision, the four/six-face regional budget sum, the zero-deficit K-flip bound, and
+the 12-root final u > 0 barrier core.
+(2) SimpleGraph combinatorial reductions (5 theorems): edge-deletion validity for double-blue-
+covered graphs (the a = 0 branch of Lemma 3.1), subadditivity of triangle covers and super-
+additivity of triangle packings over pairwise edge-disjoint triangle clusters on SimpleGraph,
+cluster summation (Theorem 4.2), and component monotonicity q(G) ≤c∆(G).
+The C++17 verifier exhaustive_graphs.cpp computes τ(G), ν(G), q(G), c∆(G) exactly via sub-
+graph recurrences across all 2,131,019 labeled graphs on n ≤7 vertices and checks the connected
+windmill W9,1 of Remark 4.3. Every graph satisfies ν ≤τ ≤3ν, q ≤c∆≤ν, and 27τ + c∆≤72ν.
+Because ν(G) ≤7 on n ≤7 (where Tuza’s bound τ ≤2ν already holds), the strict integer
+drop ⌊(72ν −c∆)/27⌋< ⌊8ν/3⌋on n ≤7 occurs precisely on the 517,301 labeled graphs with
+ν(G) ∈{3, 6} (n ≤5 has ν(K5) = 2 < 3), while c∆(G) > q(G) holds strictly on 269,995 graphs.
+Vertices n
+Labeled graphs
+Strict integer bound drops
+Graphs with c∆(G) > q(G)
+1–5
+1,099
+0
+15
+6
+32,768
+2,420
+2,055
+7
+2,097,152
+514,881
+267,925
+Total
+2,131,019
+517,301
+269,995
+The companion Zenodo archive (https://doi.org/10.5281/zenodo.25002372) includes ex-
+act rational LP, MILP, and topological enumeration scripts (analyze_lp.py, dual_search.py,
+joint_primal.py, extended_barrier.py, six_face_and_kflip.py, and verify.py), the Lean 4
+
+
+===== PAGE 7 / 7 =====
+
+BREAKING THE 8/3 BARRIER: A 157/59 BOUND FOR TUZA’S CONJECTURE
+7
+project, and an independent environment replay of the upstream 81/29 repository at commit
+2db81b9380354cf512ae8169be02f2b452eb0cd5.
+7. Conclusion: breaking the 8/3 ceiling and the final 12-root frontier
+The results of this paper show that 8/3 is not an impenetrable barrier for Tuza’s conjecture,
+either in key extremal sub-regimes or on cluster-structured graphs:
+(1) Strict sub-8/3 asymptotic constants on paired-link-free regimes. By resolving all 12 six-face
+all-blue regional topologies (Theorem 5.1) and introducing the global zero-deficit K-flip
+inequality (Proposition 5.2), we push the asymptotic upper bound across the paired-link-
+free P2-regime (u = 0) strictly below 8/3 to 514/193 ≈2.66321 unconditionally and to
+157/59 ≈2.66102 at η = 0 (and 149/56 ≈2.66071 when uall = 0, m = p), while also
+eliminating the pure repeated-source regime (m = p, s = 0).
+(2) Strict finite-graph and linear-cluster drops for arbitrary graphs.
+Theorem 4.1 and The-
+orem 4.2 strengthen 3τ(G) ≤8ν(G) on every nonempty finite simple graph to 27τ(G) +
+c∆(G) ≤72ν(G) (with single-cluster slack +2µ+12η+3c3+y2+1), lowering the asymptotic
+bound to 8
+3 −ε
+27 < 8
+3 whenever c∆(G) ≥εν(G), even on connected graphs (q(G) = 1).
+(3) Compression of the universal < 8/3 problem to one 12-root bottleneck.
+Across general
+u > 0 configurations, every previously surviving obstruction (including the 3-root saddle
+point and the 39-root free-page barrier) is eliminated save for the 12-root periodic core
+(12N, 32N) of Remark 5.4. Breaking either the 6u−6u = 0 boundary-weight cancellation in
+[1, Lemma 3.5] or the weight-8 star truncation in [1, Lemma 5.2] (alongside P0∪P1 residual
+all-blue triangles) is therefore the exact remaining step required to push the unconditional
+constant for all graphs strictly below 8/3.
+Declaration of AI assistance
+AI systems assisted with the remainder audit, six-face topological case verification, primal–dual
+barrier analysis, drafting, and verification code under the author’s direction and review. All 22
+Lean 4 declarations are kernel-checked without custom axioms, and all finite-graph reductions and
+six-face topological scripts are archived at https://doi.org/10.5281/zenodo.25002372; Vuong’s
+upstream geometric cover lemmas [1] are cited as external inputs and are not formalized in Lean 4
+here.
+References
+[1] N. M. Vuong, A third of the way from 3 to 2: An improved upper bound for Tuza’s conjecture, arXiv:2612.12882,
+2026. https://arxiv.org/abs/2612.12882.
+[2] T. B. Hughes, An 81/29 Upper Bound for Tuza’s Conjecture via Helper Arborescences and Opposite-Edge Elim-
+ination, Hexagon:2612.00862, 2026. https://hexagonmath.org/abs/2612.00862.
+[3] S. Wang, A Bound Below 2.8 for Tuza’s Conjecture, arXiv:2609.13831, 2026. https://arxiv.org/abs/2609.
+13831.
+[4] L. Yi, An improved upper bound for Tuza’s conjecture via 2-colorable triangle families, arXiv:2608.23010, 2026.
+https://arxiv.org/abs/2608.23010.
+[5] P. E. Haxell, Packing and covering triangles in graphs, Discrete Mathematics 195 (1999), no. 1–3, 251–254.
+https://doi.org/10.1016/S0012-365X(98)00183-6.
+[6] Zs. Tuza, A conjecture on triangles of graphs, Graphs and Combinatorics 6 (1990), 373–380. https://doi.org/
+10.1007/BF01787705.
+School of Computer Science, Wuhan University
+Email address: liuqingdamafen@whu.edu.cn
+URL: https://orcid.org/0000-0003-2612-6296

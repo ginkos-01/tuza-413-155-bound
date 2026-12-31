@@ -1,0 +1,112 @@
+# Unconditionally Breaking the $8/3$ Barrier for Tuza's Conjecture ($413/155$)
+
+This repository accompanies the preprint [docs/tuza_413_155_preprint.tex](docs/tuza_413_155_preprint.tex) proving an **unconditional** sub-$8/3$ upper bound and cluster inequality for Tuza's conjecture across **all finite simple graphs $G$**, without introducing any new vertex-coloring rule templates:
+
+$$155\,\tau(G) + 6\,c_\Delta(G) \;\le\; 413\,\nu(G) \quad\Longrightarrow\quad \tau(G) \;\le\; \frac{413}{155}\,\nu(G) \;\approx\; 2.6645161290\,\nu(G) \;<\; \frac{8}{3}\,\nu(G)$$
+
+with strict gap $8/3 - 413/155 = 1/465 \approx 2.1505 \times 10^{-3}$.
+
+Building on Vuong's breakthrough $\tau(G) \le \frac{8}{3}\nu(G)$ (`arXiv:2612.12882`) and Song's cluster strengthening $27\tau(G) + c_\Delta(G) \le 72\nu(G)$ (`hexagon:2612.00916v1`), the bound combines three structural results:
+1. **Joint-König Matching Theorem** (Lemma B1, Theorem B0, Lemma B2, Lemma C1, Theorem C1): reintegrates set-aside paired-root-link boundary triangles into Vuong's full bipartite graph $H_{\mathrm{all}}$, eliminating the $2u$ penalty ($W_\partial^{\mathrm{joint}} \le 4\mu_{\mathrm{all}} + 4u$) to reach `845/317`.
+2. **Lemma D1** ($p_2 \le b_2 + a_2$): exact matching bound on the loopless max-degree-$2$ multigraph $G_{P_2}$, tightening `845/317` to `485/182`.
+3. **Lemma D2** (hinge slack $D_{\mathrm{hinge}}$ and paired-root tetrahedral marks $\mathcal{U}_{\mathrm{pair}}$): sharpens Song eq. (5) and Vuong Definition 7.1 marks with zero coloring rule changes, reaching `413/155`.
+
+---
+
+## Certified Unconditional Ladder & Mandatory Ablations
+
+Every theorem below is verified over $\mathbb{Q}$ (exact integer Farkas multipliers, SymPy diff `0`), re-verified by a zero-dependency Python standard-library checker, and kernel-checked in Lean 4:
+
+| Theorem / Variant | Exact Bound | Decimal | Gap Below $8/3$ | Cluster Inequality |
+| :--- | :---: | :---: | :---: | :---: |
+| Ablation 1 (baseline unmodified) | `8/3` | `2.6666666667` | `0` | $27\tau + c_\Delta \le 72\nu$ |
+| Ablation 2 (baseline + D1 + D2 + `b2tpair`, no B1–C1) | `8/3` | `2.6666666667` | `0` | $27\tau + c_\Delta \le 72\nu$ |
+| Theorem 4 (Separate Pure-König, zero new rules) | `2213/830` | `2.6662650602` | `1/2490` | $830\tau + 31c_\Delta \le 2213\nu$ |
+| Theorem 3 (Separate Model B: $M_B$ + weight-3 rules) | `3058/1147` | `2.6660854403` | `2/3441` | $1147\tau + 43c_\Delta \le 3058\nu$ |
+| Theorem 2 (Joint-König only, Lemma C1) | `845/317` | `2.6656151420` | `1/951` | $317\tau + 12c_\Delta \le 845\nu$ |
+| Theorem 1b (Joint-König + Lemma D1) | `485/182` | `2.6648351648` | `1/546` | $182\tau + 7c_\Delta \le 485\nu$ |
+| **Theorem 1 (PRIMARY: Joint-König + D1 + D2)** | **`413/155`** | **`2.6645161290`** | **`1/465`** | **$155\tau + 6c_\Delta \le 413\nu$** |
+| Bonus corollary ($u = 0$ unrestricted + D1 + D2 + `b2tpair`) | `610/229` | `2.6637554585` | `2/687` | $229\tau + 9c_\Delta \le 610\nu$ |
+
+Note: the unproved inequality $y \le f_s$ is **strictly excluded** everywhere (false on general simple triangle-free $D_1$ graphs); only $\lambda \le f_s$ is used.
+
+---
+
+## Quick-Start Verification
+
+### 1. Lean 4 Formal Verification (zero Mathlib, seconds to build)
+
+Project located in [formal/tuza_lean4/](formal/tuza_lean4/), pinned to Lean `v4.37.1` / Lake `5.0.0`, built with `-DwarningAsError=true`. Contains **65 top-level theorems** across 5 modules (**46 major declarations** audited in `AxiomAudit.lean`: **6** depend on *no axioms at all*, all others only on subsets of `{propext, Classical.choice, Quot.sound}`), with **0** `sorry`, **0** `admit`, **0** `native_decide`, and **0** custom axioms:
+
+```bash
+cd formal/tuza_lean4
+lake build
+lake env lean AxiomAudit.lean
+```
+
+- `FarkasLadder.lean` (25 theorems): exact integer Farkas certificates for all 5 ladder theorems + `610/229`, cluster summation (Song Thm 4.2), Song Remark 5.4 `(12N, 32N)` ablation witness, and `k = 310, tau = 826` primal tightness witness.
+- `LemmaB1B2_Geometry.lean` (14 theorems): symbolic universal-type (`∀ V`) proofs of Lemma B1 (unique Subcase II-b-2 geometry and `x ≠ v₁`), `|X(q₁)| = 1`, and Lemma B2 `t = 3` impossibility, plus kernel-checked `decide` proofs of all 4 fallback weight-3 coloring rules for Theorem 3.
+- `LemmaD1_P2Matching.lean` (5 theorems): strong-induction proof of `|E(G)| ≤ |M| + v₂(G)` on loopless max-degree-$2$ multigraphs, yielding Lemma D1 (`p₂ ≤ b₂ + a₂`).
+- `LemmaD2_HingesAndMarks.lean` (9 theorems): exact hinge weight identity, summed bounds, faithful Vuong Definition 7.1 `ValidMarkSystem`, proof of Lemma D2(3), and the at-most-one-edge intersection corollary.
+- `LemmaB0C1_JointKonig.lean` (12 theorems): non-vacuous `E1Maximality`/`E2Maximality` predicates, Theorem B0, all 4 Lemma C1 exclusion clauses, Theorem C1 (including Vuong Lemma 3.3 distinct-`e_b` 4-for-3 exclusion and König boundary weight), and `t_pair ≥ f_pair - u`.
+
+Machine-readable audit record: [audit/lean4_formal_audit.json](audit/lean4_formal_audit.json) (SHA-256: `49737a51acec74e62dc1e46b5f91046156d0ac8807aad6323f26c099f5a96944`).
+
+> **Scope note:** Upstream results from Vuong (`arXiv:2612.12882`: Lemmas 2.3, 3.3, 5.2, 6.1, 7.2, Proposition 5.3, Corollary 7.3) and Song (`hexagon:2612.00916v1`: Lemma 3.1, Theorems 4.2 and 5.1, Section 5.2) are passed as explicit Lean `structure` hypotheses rather than global axioms, and are not re-formalized here.
+
+### 2. Zero-Dependency Exact Rational Certificate Checker (Python stdlib only)
+
+Verifies all 6 SHA-256 source/audit digests, byte-identity with `artifacts/certificates/`, both `8/3` ablations, and exact primal/dual feasibility over `fractions.Fraction` for all 5 theorems:
+
+```bash
+python3 certs/verify_proof_independently.py
+```
+
+### 3. Full 6-Stage Computational Audit & Re-Certification Suite
+
+```bash
+python3 -W error -u experiments/exp_01_lemma35_u_coupling/verify_uB_geometry_bell.py
+python3 -u audit/oap_counterexample_hunter.py
+python3 -u experiments/exp_01_lemma35_u_coupling/test_uB_simultaneous_flip.py
+python3 -u lp/master_system.py
+python3 -u lp/certify_unconditional_breakthrough.py
+python3 certs/verify_proof_independently.py
+```
+
+---
+
+## Repository Layout
+
+```text
+docs/
+  tuza_413_155_preprint.tex         # Publication-ready amsart LaTeX preprint
+  TUZA_BELOW_8_3_PROOF.md           # Full proof write-up, Farkas tables, SHA-256 digests
+  papers/                           # Archived primary sources & VERBATIM_LP_EXTRACTION.md
+formal/tuza_lean4/                  # Self-contained Lean 4.37.1 project (zero Mathlib)
+  Tuza413/                          # 5 proof modules (65 theorems, 0 sorry)
+  AxiomAudit.lean                   # #print axioms audit on 46 major declarations
+certs/
+  unconditional_below_8_3_cert.json # Signed exact rational & Farkas certificate
+  verify_proof_independently.py     # Zero-dependency Python stdlib verifier
+artifacts/certificates/             # Byte-identical mirror of certs/
+audit/
+  lean4_formal_audit.json           # Lean 4 build & axiom audit certificate
+  baseline_audit_report.json        # 520 global lex-max graphs (0 violations, 200 exact 2^|V|)
+  uB_flip_theorem_audit.json        # Constructive flips, C1 refutations & D2 gadgets
+  oap_core.py, oap_counterexample_hunter.py
+experiments/exp_01_lemma35_u_coupling/
+  verify_uB_geometry_bell.py        # Bell(7)=877 & Bell(8)=4,140 exhaustive checks
+  test_uB_simultaneous_flip.py      # Weight-3, M_B, joint M_0 ⊔ M_1, C1 & D2 audits
+lp/
+  master_system.py                  # Verbatim baseline & bridge LP verifier
+  certify_unconditional_breakthrough.py
+topologies/                         # Bell partition & exact triangle packing utilities
+data/                               # Certified LP matrices
+config/                             # Experiment configuration
+```
+
+---
+
+## Declaration of AI Assistance
+
+AI systems assisted with literature auditing, primal–dual LP certification, exhaustive combinatorial checks, drafting, and Lean 4 formalization. Every proof step, certificate, and verification script is deterministic, self-contained, and independently reproducible.

@@ -1,0 +1,55 @@
+{
+  "workspace_root": "/home/antigravity/ws-tuza-8-3",
+  "project": "Tuza Conjecture (Erdos #167) General-Graph < 8/3 Breakthrough",
+  "papers": {
+    "vuong_2612_12882": {
+      "arxiv_id": "2612.12882",
+      "title": "A third of the way from 3 to 2: An improved upper bound for Tuza's conjecture",
+      "author": "Nguyen Minh Vuong",
+      "eprint": "docs/papers/2612.12882.eprint",
+      "pdf": "docs/papers/2612.12882.pdf",
+      "unpacked_dir": "docs/papers/vuong_2612.12882"
+    },
+    "song_2612_00916v1": {
+      "hexagon_id": "2612.00916v1",
+      "title": "Breaking the 8/3 Asymptotic Barrier on Paired-Link-Free Configurations: A 157/59 Bound and Strict Cluster Strengthening for Tuza's Conjecture",
+      "author": "Xidan Song",
+      "pdf": "docs/papers/2612.00916v1.pdf",
+      "text": "docs/papers/2612.00916v1.txt"
+    },
+    "hughes_2612_00862v1": {
+      "hexagon_id": "2612.00862v1",
+      "pdf": "docs/papers/2612.00862v1.pdf"
+    },
+    "wang_2609_13831": {
+      "arxiv_id": "2609.13831",
+      "eprint": "docs/papers/2609.13831.eprint"
+    },
+    "yi_2608_23010": {
+      "arxiv_id": "2608.23010",
+      "eprint": "docs/papers/2608.23010.eprint"
+    }
+  },
+  "baseline_targets": {
+    "general": "8/3",
+    "u_zero": "514/193",
+    "u_zero_eta_zero": "157/59",
+    "pure_source_u_all_zero": "149/56"
+  },
+  "audit_thresholds": {
+    "min_random_graphs": 500,
+    "min_u_pos": 80,
+    "min_p2_pos": 15,
+    "max_packings_cap": 300,
+    "exact_coloring_max_n": 12,
+    "adversarial_budget_sec": 120
+  },
+  "paths": {
+    "calibrated_surrogate_matrix": "data/calibrated_surrogate_matrix.json",
+    "verified_vuong_song_matrix": "data/verified_vuong_song_matrix.json",
+    "verbatim_extraction_doc": "docs/papers/VERBATIM_LP_EXTRACTION.md",
+    "certs_dir": "certs",
+    "artifacts_certs_dir": "artifacts/certificates",
+    "counterexamples_dir": "audit/counterexamples"
+  }
+}

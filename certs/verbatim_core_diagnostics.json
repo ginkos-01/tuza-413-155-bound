@@ -1,0 +1,356 @@
+{
+  "provenance": "VERBATIM_VUONG_SONG_VERIFIED",
+  "remark_5_4_core_tight_ub_count": 17,
+  "remark_5_4_core_tight_ub": [
+    {
+      "name": "s_h_le_p",
+      "lhs": "0",
+      "rhs": "0",
+      "slack": "0"
+    },
+    {
+      "name": "b_le_lam",
+      "lhs": "0",
+      "rhs": "0",
+      "slack": "0"
+    },
+    {
+      "name": "j_le_b",
+      "lhs": "0",
+      "rhs": "0",
+      "slack": "0"
+    },
+    {
+      "name": "group_size_sum_le_s",
+      "lhs": "0",
+      "rhs": "0",
+      "slack": "0"
+    },
+    {
+      "name": "O_prime_flip",
+      "lhs": "0",
+      "rhs": "0",
+      "slack": "0"
+    },
+    {
+      "name": "b2_le_p2",
+      "lhs": "0",
+      "rhs": "0",
+      "slack": "0"
+    },
+    {
+      "name": "lam_le_fs",
+      "lhs": "0",
+      "rhs": "0",
+      "slack": "0"
+    },
+    {
+      "name": "tpair_ge_fpair_minus_u",
+      "lhs": "0",
+      "rhs": "0",
+      "slack": "0"
+    },
+    {
+      "name": "C_res",
+      "lhs": "3",
+      "rhs": "3",
+      "slack": "0"
+    },
+    {
+      "name": "C_res_star_2fs3fh",
+      "lhs": "3",
+      "rhs": "3",
+      "slack": "0"
+    },
+    {
+      "name": "C_res_star_h2fs",
+      "lhs": "3",
+      "rhs": "3",
+      "slack": "0"
+    },
+    {
+      "name": "C_col_unmerged",
+      "lhs": "12",
+      "rhs": "12",
+      "slack": "0"
+    },
+    {
+      "name": "C_reg_mu",
+      "lhs": "3",
+      "rhs": "3",
+      "slack": "0"
+    },
+    {
+      "name": "C_reg_b2",
+      "lhs": "3",
+      "rhs": "3",
+      "slack": "0"
+    },
+    {
+      "name": "C_reg_tpair",
+      "lhs": "3",
+      "rhs": "3",
+      "slack": "0"
+    },
+    {
+      "name": "C_page",
+      "lhs": "3",
+      "rhs": "3",
+      "slack": "0"
+    },
+    {
+      "name": "C_mark",
+      "lhs": "4",
+      "rhs": "4",
+      "slack": "0"
+    }
+  ],
+  "remark_5_4_core_slack_ub": [
+    {
+      "name": "y_le_s",
+      "lhs": "-1/3",
+      "rhs": "0",
+      "slack": "1/3"
+    },
+    {
+      "name": "u_le_p",
+      "lhs": "-2/3",
+      "rhs": "0",
+      "slack": "2/3"
+    },
+    {
+      "name": "p2_minus_u_le_3b2",
+      "lhs": "-1/12",
+      "rhs": "0",
+      "slack": "1/12"
+    },
+    {
+      "name": "two_b2_le_a_minus_u",
+      "lhs": "-1/6",
+      "rhs": "0",
+      "slack": "1/6"
+    },
+    {
+      "name": "fs_le_s",
+      "lhs": "-5/12",
+      "rhs": "0",
+      "slack": "5/12"
+    },
+    {
+      "name": "fh_le_h",
+      "lhs": "-1/6",
+      "rhs": "0",
+      "slack": "1/6"
+    },
+    {
+      "name": "fpair_le_c1_pair",
+      "lhs": "-1/12",
+      "rhs": "0",
+      "slack": "1/12"
+    },
+    {
+      "name": "fpair_le_fs_fh",
+      "lhs": "-1/12",
+      "rhs": "0",
+      "slack": "1/12"
+    },
+    {
+      "name": "tpair_le_fpair",
+      "lhs": "-1/12",
+      "rhs": "0",
+      "slack": "1/12"
+    },
+    {
+      "name": "tpair_le_c1_pair",
+      "lhs": "-1/6",
+      "rhs": "0",
+      "slack": "1/6"
+    },
+    {
+      "name": "C_mark_ppp",
+      "lhs": "35/12",
+      "rhs": "3",
+      "slack": "1/12"
+    }
+  ],
+  "delta_u_sensitivity": [
+    {
+      "delta_u": "1/8",
+      "exact_bound": "10925/4097",
+      "exact_bound_float": 2.6665853063216987,
+      "gap_below_8_3": "1/12291",
+      "gap_float": 8.136034496786266e-05,
+      "two_way_bridge_bound": "11789/4421",
+      "two_way_bridge_float": 2.666591268943678,
+      "primal_u": "72/4097",
+      "primal_p1": "215/4097",
+      "primal_p2": "72/4097"
+    },
+    {
+      "delta_u": "1/4",
+      "exact_bound": "5453/2045",
+      "exact_bound_float": 2.6665036674816625,
+      "gap_below_8_3": "1/6135",
+      "gap_float": 0.00016299918500407498,
+      "two_way_bridge_bound": "6317/2369",
+      "two_way_bridge_float": 2.6665259603208105,
+      "primal_u": "36/2045",
+      "primal_p1": "107/2045",
+      "primal_p2": "36/2045"
+    },
+    {
+      "delta_u": "1/2",
+      "exact_bound": "2717/1019",
+      "exact_bound_float": 2.6663395485770365,
+      "gap_below_8_3": "1/3057",
+      "gap_float": 0.00032711808963035657,
+      "two_way_bridge_bound": "3581/1343",
+      "two_way_bridge_float": 2.6664184661206254,
+      "primal_u": "18/1019",
+      "primal_p1": "53/1019",
+      "primal_p2": "18/1019"
+    },
+    {
+      "delta_u": "1",
+      "exact_bound": "1349/506",
+      "exact_bound_float": 2.66600790513834,
+      "gap_below_8_3": "1/1518",
+      "gap_float": 0.0006587615283267457,
+      "two_way_bridge_bound": "2213/830",
+      "two_way_bridge_float": 2.666265060240964,
+      "primal_u": "9/506",
+      "primal_p1": "13/253",
+      "primal_p2": "9/506"
+    },
+    {
+      "delta_u": "2",
+      "exact_bound": "845/317",
+      "exact_bound_float": 2.665615141955836,
+      "gap_below_8_3": "1/951",
+      "gap_float": 0.0010515247108307045,
+      "two_way_bridge_bound": "3058/1147",
+      "two_way_bridge_float": 2.6660854402789886,
+      "primal_u": "0",
+      "primal_p1": "8/317",
+      "primal_p2": "27/634"
+    },
+    {
+      "delta_u": "3",
+      "exact_bound": "845/317",
+      "exact_bound_float": 2.665615141955836,
+      "gap_below_8_3": "1/951",
+      "gap_float": 0.0010515247108307045,
+      "two_way_bridge_bound": "1301/488",
+      "two_way_bridge_float": 2.665983606557377,
+      "primal_u": "0",
+      "primal_p1": "8/317",
+      "primal_p2": "27/634"
+    }
+  ],
+  "extensions_sensitivity": [
+    {
+      "extensions": "none",
+      "delta_u": "0",
+      "exact_bound": "8/3",
+      "exact_bound_float": 2.6666666666666665,
+      "gap_below_8_3": "0"
+    },
+    {
+      "extensions": "none",
+      "delta_u": "1/2",
+      "exact_bound": "2717/1019",
+      "exact_bound_float": 2.6663395485770365,
+      "gap_below_8_3": "1/3057"
+    },
+    {
+      "extensions": "none",
+      "delta_u": "1",
+      "exact_bound": "1349/506",
+      "exact_bound_float": 2.66600790513834,
+      "gap_below_8_3": "1/1518"
+    },
+    {
+      "extensions": "cpage_m1",
+      "delta_u": "0",
+      "exact_bound": "8/3",
+      "exact_bound_float": 2.6666666666666665,
+      "gap_below_8_3": "0"
+    },
+    {
+      "extensions": "cpage_m1",
+      "delta_u": "1/2",
+      "exact_bound": "2717/1019",
+      "exact_bound_float": 2.6663395485770365,
+      "gap_below_8_3": "1/3057"
+    },
+    {
+      "extensions": "cpage_m1",
+      "delta_u": "1",
+      "exact_bound": "1349/506",
+      "exact_bound_float": 2.66600790513834,
+      "gap_below_8_3": "1/1518"
+    },
+    {
+      "extensions": "sharpened_lem52",
+      "delta_u": "0",
+      "exact_bound": "8/3",
+      "exact_bound_float": 2.6666666666666665,
+      "gap_below_8_3": "0"
+    },
+    {
+      "extensions": "sharpened_lem52",
+      "delta_u": "1/2",
+      "exact_bound": "2717/1019",
+      "exact_bound_float": 2.6663395485770365,
+      "gap_below_8_3": "1/3057"
+    },
+    {
+      "extensions": "sharpened_lem52",
+      "delta_u": "1",
+      "exact_bound": "1349/506",
+      "exact_bound_float": 2.66600790513834,
+      "gap_below_8_3": "1/1518"
+    },
+    {
+      "extensions": "both",
+      "delta_u": "0",
+      "exact_bound": "8/3",
+      "exact_bound_float": 2.6666666666666665,
+      "gap_below_8_3": "0"
+    },
+    {
+      "extensions": "both",
+      "delta_u": "1/2",
+      "exact_bound": "2717/1019",
+      "exact_bound_float": 2.6663395485770365,
+      "gap_below_8_3": "1/3057"
+    },
+    {
+      "extensions": "both",
+      "delta_u": "1",
+      "exact_bound": "1349/506",
+      "exact_bound_float": 2.66600790513834,
+      "gap_below_8_3": "1/1518"
+    }
+  ],
+  "uA_uB_split_sensitivity": [
+    {
+      "delta_B": "1/2",
+      "bound_with_W_le_4mu_4uA_6mduB": "2717/1019",
+      "bound_float": 2.6663395485770365,
+      "note": "Exact because 4 <= 6 - delta_B for delta_B <= 2, so adversary sets u_A = 0, u_B = u."
+    },
+    {
+      "delta_B": "1",
+      "bound_with_W_le_4mu_4uA_6mduB": "1349/506",
+      "bound_float": 2.66600790513834,
+      "note": "Exact because 4 <= 6 - delta_B for delta_B <= 2, so adversary sets u_A = 0, u_B = u."
+    },
+    {
+      "delta_B": "2",
+      "bound_with_W_le_4mu_4uA_6mduB": "845/317",
+      "bound_float": 2.665615141955836,
+      "note": "Exact because 4 <= 6 - delta_B for delta_B <= 2, so adversary sets u_A = 0, u_B = u."
+    }
+  ]
+}

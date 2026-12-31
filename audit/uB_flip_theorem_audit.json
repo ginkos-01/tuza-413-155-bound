@@ -1,0 +1,330 @@
+{
+  "status": "PASS_ZERO_VIOLATIONS",
+  "weight3_exact_2n_verification": {
+    "case_i_same_gate_same_end": {
+      "n_verts": 5,
+      "n_masks": 32,
+      "fire_count": 12,
+      "exact_weight": "3",
+      "missed": 0
+    },
+    "case_ii_same_gate_opp_end": {
+      "n_verts": 5,
+      "n_masks": 32,
+      "fire_count": 12,
+      "exact_weight": "3",
+      "missed": 0
+    },
+    "case_iii_both_gates_shared_xy": {
+      "n_verts": 4,
+      "n_masks": 16,
+      "fire_count": 6,
+      "exact_weight": "3",
+      "missed": 0
+    },
+    "case_iv_shared_red_r_both_orientations": {
+      "n_verts": 4,
+      "n_masks": 16,
+      "fire_count": 6,
+      "exact_weight": "3",
+      "missed": 0
+    }
+  },
+  "constructive_uB_flip_cases": [
+    {
+      "label": "single_c4_11v",
+      "ok": true,
+      "n": 11,
+      "k": 5,
+      "a": 2,
+      "p": 3,
+      "u": 1,
+      "mu": 0,
+      "u_A": 0,
+      "u_B": 1,
+      "mu_B": 1,
+      "m1": 1,
+      "m2": 0,
+      "m3": 0,
+      "W_partial_model_B_bound": 6,
+      "tree_theorem_verified": true,
+      "all_S_i_disjoint": true,
+      "all_T_i_disjoint": true,
+      "chain_lengths": [
+        4
+      ],
+      "C_reg_pp_size": 8,
+      "budget_3k": 15,
+      "regional_ineq_lhs": 12
+    },
+    {
+      "label": "single_c5_13v",
+      "ok": true,
+      "n": 13,
+      "k": 6,
+      "a": 2,
+      "p": 4,
+      "u": 1,
+      "mu": 0,
+      "u_A": 0,
+      "u_B": 1,
+      "mu_B": 1,
+      "m1": 1,
+      "m2": 0,
+      "m3": 0,
+      "W_partial_model_B_bound": 6,
+      "tree_theorem_verified": true,
+      "all_S_i_disjoint": true,
+      "all_T_i_disjoint": true,
+      "chain_lengths": [
+        5
+      ],
+      "C_reg_pp_size": 10,
+      "budget_3k": 18,
+      "regional_ineq_lhs": 14
+    },
+    {
+      "label": "disjoint_double_c4_22v",
+      "ok": true,
+      "n": 22,
+      "k": 10,
+      "a": 4,
+      "p": 6,
+      "u": 2,
+      "mu": 0,
+      "u_A": 0,
+      "u_B": 2,
+      "mu_B": 2,
+      "m1": 2,
+      "m2": 0,
+      "m3": 0,
+      "W_partial_model_B_bound": 12,
+      "tree_theorem_verified": true,
+      "all_S_i_disjoint": true,
+      "all_T_i_disjoint": true,
+      "chain_lengths": [
+        4,
+        4
+      ],
+      "C_reg_pp_size": 16,
+      "budget_3k": 30,
+      "regional_ineq_lhs": 24
+    },
+    {
+      "label": "mixed_c4_plus_c5_24v",
+      "ok": true,
+      "n": 24,
+      "k": 11,
+      "a": 4,
+      "p": 7,
+      "u": 2,
+      "mu": 0,
+      "u_A": 0,
+      "u_B": 2,
+      "mu_B": 2,
+      "m1": 2,
+      "m2": 0,
+      "m3": 0,
+      "W_partial_model_B_bound": 12,
+      "tree_theorem_verified": true,
+      "all_S_i_disjoint": true,
+      "all_T_i_disjoint": true,
+      "chain_lengths": [
+        4,
+        5
+      ],
+      "C_reg_pp_size": 18,
+      "budget_3k": 33,
+      "regional_ineq_lhs": 26
+    },
+    {
+      "label": "shared_red_r_d2_20v",
+      "ok": true,
+      "n": 20,
+      "k": 10,
+      "a": 4,
+      "p": 6,
+      "u": 2,
+      "mu": 0,
+      "u_A": 0,
+      "u_B": 2,
+      "mu_B": 1,
+      "m1": 0,
+      "m2": 1,
+      "m3": 0,
+      "W_partial_model_B_bound": 11,
+      "tree_theorem_verified": true,
+      "all_S_i_disjoint": true,
+      "all_T_i_disjoint": true,
+      "chain_lengths": [
+        4,
+        4
+      ],
+      "C_reg_pp_size": 17,
+      "budget_3k": 30,
+      "regional_ineq_lhs": 24
+    },
+    {
+      "label": "mixed_uB3_B2_2_Bh_1_31v",
+      "ok": true,
+      "n": 31,
+      "k": 15,
+      "a": 6,
+      "p": 9,
+      "u": 3,
+      "mu": 0,
+      "u_A": 0,
+      "u_B": 3,
+      "mu_B": 2,
+      "m1": 1,
+      "m2": 1,
+      "m3": 0,
+      "W_partial_model_B_bound": 17,
+      "tree_theorem_verified": true,
+      "all_S_i_disjoint": true,
+      "all_T_i_disjoint": true,
+      "chain_lengths": [
+        4,
+        4,
+        4
+      ],
+      "C_reg_pp_size": 25,
+      "budget_3k": 45,
+      "regional_ineq_lhs": 36
+    },
+    {
+      "label": "shared_red_r_d3_29v",
+      "ok": true,
+      "n": 29,
+      "k": 15,
+      "a": 6,
+      "p": 9,
+      "u": 3,
+      "mu": 0,
+      "u_A": 0,
+      "u_B": 3,
+      "mu_B": 1,
+      "m1": 0,
+      "m2": 0,
+      "m3": 1,
+      "W_partial_model_B_bound": 16,
+      "tree_theorem_verified": true,
+      "all_S_i_disjoint": true,
+      "all_T_i_disjoint": true,
+      "chain_lengths": [
+        4,
+        4,
+        4
+      ],
+      "C_reg_pp_size": 26,
+      "budget_3k": 45,
+      "regional_ineq_lhs": 36
+    }
+  ],
+  "joint_konig_M0_M1_case": {
+    "label": "joint_M0_1_M1_1_20v",
+    "ok": true,
+    "n": 20,
+    "k": 9,
+    "a": 3,
+    "p": 5,
+    "u": 1,
+    "mu_0": 1,
+    "mu_1": 1,
+    "mu_all": 2,
+    "W_partial_joint_bound": 12,
+    "lemma_c1_disjoint_verified": true,
+    "C_reg_joint_size": 16,
+    "regional_ineq_lhs": 22,
+    "budget_3k": 27
+  },
+  "lemma_c1_e1_refutations": [
+    {
+      "label": "q2_eb_on_U2",
+      "n": 15,
+      "attempted_O_size": 7,
+      "true_nu": 8,
+      "violates_E1": true
+    },
+    {
+      "label": "q2_eb_on_U3",
+      "n": 15,
+      "attempted_O_size": 7,
+      "true_nu": 8,
+      "violates_E1": true
+    },
+    {
+      "label": "q3_eb_on_U3",
+      "n": 15,
+      "attempted_O_size": 7,
+      "true_nu": 8,
+      "violates_E1": true
+    },
+    {
+      "label": "q3_eb_on_U1",
+      "n": 15,
+      "attempted_O_size": 7,
+      "true_nu": 8,
+      "violates_E1": true
+    }
+  ],
+  "lemma_d2_constructive_gadgets": {
+    "j_pair_gadget_11v": {
+      "n": 11,
+      "k": 5,
+      "tau": 5,
+      "b": 1,
+      "j": 1,
+      "fpair": 1,
+      "b_pair": 1,
+      "j_pair": 1,
+      "D_hinge": 0,
+      "lemma_d2_marks_valid": true,
+      "exact_2n_coloring_valid": true,
+      "invariants_passed": true
+    },
+    "D_hinge_gadget_20v": {
+      "n": 20,
+      "k": 12,
+      "b": 3,
+      "j": 1,
+      "D_hinge": 1,
+      "exact_hinge_weight_b_plus_2j_minus_D": 4,
+      "lemma_d2_marks_valid": true
+    }
+  },
+  "single_c4_11v_exact_2n_coloring": {
+    "n_verts": 11,
+    "n_masks": 2048,
+    "vuong_cover_valid": true,
+    "sharp_cover_valid": true,
+    "vuong_exact_8E": "114",
+    "W_partial_actual": 2,
+    "W_partial_model_B_bound": 6,
+    "within_model_B_bound": true
+  },
+  "e1_refutations_shared_R2_and_conflicts": [
+    {
+      "label": "shared_R2_d2_18v",
+      "n": 18,
+      "attempted_O_size": 9,
+      "true_nu": 10,
+      "violates_E1": true
+    },
+    {
+      "label": "conflict_ut1_eq_u1_19v",
+      "n": 19,
+      "attempted_O_size": 9,
+      "true_nu": 10,
+      "violates_E1": true
+    },
+    {
+      "label": "triple_conflict_chain_27v",
+      "n": 27,
+      "attempted_O_size": 13,
+      "true_nu": 14,
+      "violates_E1": true
+    }
+  ],
+  "single_c4_11v_explicit_is_global_lex_max": true
+}

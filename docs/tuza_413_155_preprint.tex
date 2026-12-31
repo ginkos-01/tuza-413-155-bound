@@ -1,0 +1,325 @@
+\documentclass[11pt]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\nuG}{\nu(G)}
+\newcommand{\tauG}{\tau(G)}
+\newcommand{\cD}{c_\Delta(G)}
+\newcommand{\cpair}{c_1^{\mathrm{pair}}}
+\newcommand{\cunp}{c_1^{\mathrm{unp}}}
+\newcommand{\fpair}{f_{\mathrm{pair}}}
+\newcommand{\tpair}{t_{\mathrm{pair}}}
+\newcommand{\bpair}{b_{\mathrm{pair}}}
+\newcommand{\jpair}{j_{\mathrm{pair}}}
+\newcommand{\Dhinge}{D_{\mathrm{hinge}}}
+\newcommand{\uall}{u_{\mathrm{all}}}
+\newcommand{\muall}{\mu_{\mathrm{all}}}
+\newcommand{\Qlink}{Q_{\mathrm{link}}}
+\newcommand{\Lpriv}{L_{\mathrm{priv}}}
+\newcommand{\Fpair}{F_{\mathrm{pair}}^*}
+\newcommand{\Fnonp}{F_{\mathrm{nonpair}}^*}
+\newcommand{\Creg}{C_{\mathrm{reg}}}
+\newcommand{\Ccol}{C_{\mathrm{col}}}
+\newcommand{\Cres}{C_{\mathrm{res}}}
+\newcommand{\Cpage}{C_{\mathrm{page}}}
+\newcommand{\Cmark}{C_{\mathrm{mark}}}
+\newcommand{\Wp}{W_\partial}
+\newcommand{\WT}{W_{\mathcal{T}}}
+
+\title[Unconditionally Breaking the $8/3$ Barrier for Tuza's Conjecture]{Unconditionally Breaking the $8/3$ Barrier for Tuza's Conjecture: A $413/155$ Upper Bound and Cluster Inequality}
+\author{Tuza $8/3$ Breakthrough Workspace}
+\date{December 31, 2026}
+
+\begin{document}
+
+\begin{abstract}
+Let $\nuG$ be the maximum size of an edge-disjoint triangle packing in a finite simple graph $G$, let $\tauG$ be the minimum size of an edge transversal meeting every triangle of $G$, and let $\cD \ge b_\Delta(G) \ge q(G)$ denote the number of connected components (triangle clusters) of the triangle edge-intersection graph $L_\Delta(G)$. Building on Vuong's breakthrough bound $\tauG \le \frac{8}{3}\nuG$ (\texttt{arXiv:2612.12882}) and Song's cluster strengthening $27\tauG + \cD \le 72\nuG$ (\texttt{hexagon:2612.00916v1}), we unconditionally break the $8/3$ asymptotic barrier for \emph{all} finite simple graphs $G$ without introducing any new vertex-coloring rule templates. Specifically, we prove
+\[
+  155\,\tauG + 6\,\cD \;\le\; 413\,\nuG,
+\]
+implying $\tauG \le \frac{413}{155}\,\nuG \approx 2.6645161290\,\nuG < \frac{8}{3}\,\nuG$ (gap $\frac{1}{465} \approx 2.1505 \times 10^{-3}$).
+
+The proof rests on three structural results: (i) a \emph{Joint-K\"onig matching theorem} (Lemma~\ref{lem:B1}, Theorem~\ref{thm:B0}, Lemma~\ref{lem:B2}, Lemma~\ref{lem:C1}, Theorem~\ref{thm:C1}) that reintegrates all set-aside paired-root-link boundary triangles into Vuong's full bipartite graph $H_{\mathrm{all}}$, eliminating the $2u$ boundary penalty ($\Wp^{\mathrm{joint}} \le 4\muall + 4u$) and yielding $\frac{845}{317}$; (ii) an exact $P_2$-matching bound $p_2 \le b_2 + a_2$ (Lemma~\ref{lem:D1}), improving $\frac{845}{317}$ to $\frac{485}{182}$; and (iii) an exact hinge-multiplicity identity $\Dhinge = \sum_{f \in \mathcal{H}_L} \max(0, n_f - 2)$ coupled with paired-root tetrahedral marks $\mathcal{U}_{\mathrm{pair}}$ compatible with Vuong's augmentation lemma (Lemma~\ref{lem:D2}), achieving $\frac{413}{155}$. We also record two independent fallback theorems ($\frac{3058}{1147}$ and $\frac{2213}{830}$) and verify every Farkas dual identity over $\mathbb{Q}$ via a zero-dependency standard-library Python certificate checker.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}
+
+Tuza's conjecture asserts that $\tauG \le 2\nuG$ for every finite simple graph $G$, attained sharply by $K_4$ and $K_5$. Following Haxell's $66/23$ bound (1999) and rapid 2026 progress by Yi ($63/22$), Wang ($165/59$), Hughes ($81/29$), and Vuong ($8/3$, \texttt{arXiv:2612.12882}), Song (\texttt{hexagon:2612.00916v1}) proved $27\tauG + \cD \le 72\nuG$ globally and obtained bounds strictly below $8/3$ on paired-link-free ($u = 0$) regimes, compressing the general $u > 0$ barrier to the $6u - 6u = 0$ boundary-weight cancellation in Vuong's Lemma~3.4 (\texttt{lem:boundarymatch}).
+
+\begin{theorem}[Main Theorem]\label{thm:main}
+Every finite simple graph $G$ satisfies
+\begin{equation}\label{eq:main}
+  155\,\tauG + 6\,\cD \;\le\; 413\,\nuG,
+\end{equation}
+and consequently $\tauG \le \frac{413}{155}\,\nuG \approx 2.6645161290\,\nuG < \frac{8}{3}\,\nuG$, with strict gap $\frac{8}{3} - \frac{413}{155} = \frac{1}{465}$.
+\end{theorem}
+
+The modular structure of the proof also yields a clean ladder of unconditional bounds (all certified over $\mathbb{Q}$):
+\begin{itemize}
+  \item \textbf{Theorem~\ref{thm:main} (Joint-K\"onig + Lemmas~\ref{lem:D1}--\ref{lem:D2}):} $155\tauG + 6\cD \le 413\nuG$ ($\approx 2.6645161290$).
+  \item \textbf{Theorem~1b (Joint-K\"onig + Lemma~\ref{lem:D1}):} $182\tauG + 7\cD \le 485\nuG$ ($\approx 2.6648351648$).
+  \item \textbf{Theorem~2 (Joint-K\"onig only, Lemma~\ref{lem:C1}):} $317\tauG + 12\cD \le 845\nuG$ ($\approx 2.6656151420$).
+  \item \textbf{Theorem~3 (Separate Model~B: $M_B$ + weight-$3$ rules):} $1147\tauG + 43\cD \le 3058\nuG$ ($\approx 2.6660854403$).
+  \item \textbf{Theorem~4 (Separate Pure-K\"onig):} $830\tauG + 31\cD \le 2213\nuG$ ($\approx 2.6662650602$).
+\end{itemize}
+
+\begin{remark}[Primary-source audit]\label{rem:audit}
+Vuong's boundary-matching lemma is Lemma~3.4 (\texttt{lem:boundarymatch}), cited by Song as Lemma~3.5. Vuong's weight-$8$ truncation is Lemma~5.2 (\texttt{lem:groups}) on greedy groups in the simple triangle-free graph $D_1$. We \emph{strictly exclude} the unproved inequality $y \le f_s$, which is false on general simple triangle-free graphs (e.g.\ the $3$-legged spider tree has greedy cover $y = 4$, $\lambda = 3$, $s = 6$, and maximum matching $f_s = 3$; Song's Remark~5.4 periodic core has $y = 2N > N = f_s$). Only the provably valid inequality $\lambda \le f_s$ is used.
+\end{remark}
+
+\section{Extremal Configuration and Baseline Inequalities}
+
+Fix a finite simple graph $G = (V, E)$ with $k = \nuG > 0$ (if $k = 0$, all inequalities reduce to $0 \le 0$). Choose Vuong's admissible triple $(O, A, P)$ maximizing $(|O|, |A|, |Q|, |P|) = (k, a, p, m)$ lexicographically, referred to as \textbf{(E1)}, \textbf{(E2)}, \textbf{(E3)}, and \textbf{(E4)}:
+\begin{itemize}
+  \item Edges in $E(O)$ are \emph{blue}; edges outside $E(O)$ are \emph{red}. $A$ is a packing of $a$ one-blue outer pages sharing distinct spines with $a$ \emph{paired roots} in $O$.
+  \item $H = G - E(A)$, $P$ is a packing of $m$ triangles in $H$, and $Q \subseteq P$ consists of the $p$ one-red triangles (\emph{sources}) in $P$; every member of $P \setminus Q$ is all-blue.
+  \item $K = A \cup P$, $\ell = a + m$, and deficit $\eta = k - \ell \ge 0$. Set $D = E(O) \cup E(A) \cup \{e(q) : q \in Q\}$, let $\Phi$ be the present opposite edges of paired positions outside $D$, and put $B = D \cup \Phi$.
+  \item A \emph{free page} of $q \in Q$ is a triangle $T(q, x)$ on the red base $e(q)$ whose two blue sides lie in $E(O) \setminus E(K)$; let $X(q)$ be its apex set. Sources with $|X(q)| = 1$ (resp.\ $\ge 2$) number $s$ (resp.\ $h$), with $s + h \le p$.
+  \item In $D_1$ (edges = single free pages, vertices = their blue sides), greedy maximum-degree vertex removal gives $y = \lambda + y_2 + y_3 + y_4 + y_5$ groups by size ($1, 2, 3, 4, \ge 5$). Singleton groups form a matching $L$ of size $\lambda$; $\Lpriv$ is the set of $b \le \lambda$ private sources with pages in $L$, and $\mathcal{H}_L$ is the set of their $j = |\mathcal{H}_L| \le b$ distinct unselected red hinge edges (which lie outside $E(K)$).
+  \item Fix an inclusion-maximal packing $F^* = F_s \cup F_h$ of pairwise edge-disjoint free pages extending $L$ ($L \subseteq F_s$), with $f_s = |F_s| \le s$ and $f_h = |F_h| \le h$.
+  \item $\Qlink \subseteq Q$ ($u = |\Qlink|$) consists of the sources meeting a paired root (one per touched paired root, and at most one paired root per source). Let $P_0, P_1, P_2$ ($p_i = |P_i|$) partition $P \setminus Q$ by number of paired roots met (at most $2$ by (E1)). Let $a_0 = \cpair, a_1, a_2$ count paired roots with $0, 1, 2$ wings in $E(P)$, and $\uall = a_1 + a_2$. Let $\cpair, \cunp, c_2, c_3$ count roots with $1$ (paired/unpaired), $2$, or $3$ edges in $E(K)$ ($c_0 = 0$).
+  \item $\Fpair \subseteq F^*$ ($\fpair = |\Fpair|$) consists of the pages of $F^*$ meeting a $\cpair$ root (a paired root untouched by all of $P$); $\tpair$ counts $\cpair$ roots met by non-link pages of $F^*$.
+  \item $b_2 = |M_2|$ is the maximum matching size in the loopless multigraph $G_{P_2}$ on the $a - u$ $Q$-untouched paired roots whose edges are the members of $P_2$ with both paired-root endpoints $Q$-untouched.
+\end{itemize}
+
+\subsection{Baseline equalities, auxiliary bounds, and unmerged cover rows}
+We have the eight exact identities:
+\begin{gather*}
+  a + m + \eta = k, \qquad \cpair + \cunp + c_2 + c_3 = k, \\
+  \cpair + \cunp + 2c_2 + 3c_3 + 2a + p + 3\eta = 3k, \qquad \cpair + \uall = a, \\
+  a_1 + a_2 = \uall, \qquad p + p_0 + p_1 + p_2 = m, \qquad a_1 + 2a_2 = u + p_1 + 2p_2, \\
+  \lambda + y_2 + y_3 + y_4 + y_5 = y,
+\end{gather*}
+together with the domain bounds $s + h \le p$, $b \le \lambda$, $j \le b$, $y \le s$, $\lambda + 2y_2 + 3y_3 + 4y_4 + 5y_5 \le s$, $u \le p$, $u + p_2 \le \uall$ (flipping all paired roots makes $A_0 \cup \Qlink \cup P_2$ a valid outer-page packing by Song Theorem~5.1 and (E2)), $f_s \le s$, $f_h \le h$, $\lambda \le f_s$, $\fpair \le \cpair$, $\fpair \le f_s + f_h$, $\tpair \le \fpair$, $\tpair \le \cpair$, $2b_2 \le a - u$, and $b_2 \le p_2$.
+
+Moreover, $\fpair - u \le \tpair$: every $\cpair$ root $R = uvz$ (outer page $uvx$) meets at most one page of $F^*$, since two disjoint pages $F_1, F_2 \in F^*$ meeting $uz, vz$ become disjoint one-blue pages replacing $uvx$ when $O' = (O \setminus \{R\}) \cup \{uvx\}$, contradicting (E2). Since each link in $\Qlink$ owns at most one page in $F^*$, at least $\fpair - u$ pages of $\Fpair$ belong to non-link sources, giving $\tpair \ge \fpair - u$.
+
+The baseline unmerged cover inequalities from Vuong and Song are:
+\begin{align}
+  \Cres &: \quad \tau + p + 3\eta - h - y \le 3k, \\
+  C_{\mathrm{res},1}^* &: \quad \tau + p + 3\eta - 2f_s - 3f_h \le 3k, \\
+  C_{\mathrm{col}} &: \quad 8\tau + 8h + 9y + y_2 + \Dhinge - 12a - 12p - \Wp - \lambda - b - 2j \le 12k, \label{eq:Ccol-param} \\
+  \Creg_{b_2} &: \quad \tau + a + u + b_2 \le 3k, \\
+  \Creg_t &: \quad \tau + a + u + \tpair \le 3k, \\
+  \Cpage &: \quad \tau + \lambda + h + b + 3\eta - j \le 3k, \\
+  \Cmark &: \quad \tau + 2a + p + j + c_3 - 6\eta \le 4k, \\
+  \Cmark''' &: \quad \tau - 9\eta + \cpair + f_s + f_h - \fpair \le 3k.
+\end{align}
+Here \eqref{eq:Ccol-param} combines Vuong Proposition~5.3 ($8|\Ccol| \le 4(3k+3a+p) + 8(p-s-h) + \Wp + \WT$) with Song eq.~(5) sharpened by Lemma~\ref{lem:D2}(1). In the baseline system, $\Wp \le 4\mu + 6u$ and $\Creg_\mu : \tau + a + u + \mu \le 3k$.
+
+\section{Joint-K\"onig Matching Theorem (Eliminating the $2u$ Penalty)}
+
+Let $U_B \subseteq \Qlink$ be the set of paired-root links $q_1$ serving as the donor $q(W^*)$ for some set-aside boundary triangle $W^*$ at an untouched paired root $R_2$. By Vuong's Lemma~3.3 (\texttt{lem:donor}), each link is donor for at most one such $W^*$.
+
+\begin{lemma}[Unique Geometry of $U_B$]\label{lem:B1}
+Let $q_1 = abz \in U_B$ link paired root $R_1 = azv_1$ (outer page $A_1$) to unpaired root $U_1 = bzu_1$ with red base $ab$, and let $W^* = bzy$ be its unique set-aside boundary triangle at untouched paired root $R_2$ (outer page $A_2$). Then for every free page $F_1 = abx \in X(q_1)$, there exist distinct vertices $w, y$ such that (Subcase~II-b-2)
+\[
+  R_2 = bxw, \quad \operatorname{spine}(A_2) = bw, \quad A_2 = bwy, \quad g(W^*) = by, \quad r(W^*) = zy \notin B,
+\]
+with $y \notin \{b, x, w\}$ and $ax \notin E(R_1)$. In particular, $|X(q_1)| = 1$ unconditionally and $|U_B| \le s$.
+\end{lemma}
+\begin{proof}
+By Vuong's Lemma~3.3, $e_{\mathrm{b}}(W^*) = bz$, $g(W^*) \in E(A_2) \setminus \{\operatorname{spine}(A_2)\}$, $r(W^*) \notin B$, and $F_1$ meets $R_2$ on a blue side $f_1 \in \{ax, bx\}$ other than $s_2 = \operatorname{spine}(A_2)$. Write $R_2 = (f_1, w)$ and $A_2 = (s_2, y')$. Note $ab, az, bz \notin E(R_2) \cup E(A_2)$ and the other blue side of $F_1$ avoids $E(R_2)$ (else $F_1 = R_2$).
+
+\emph{Case~1: $g(W^*) = zy$, $r(W^*) = by$.} Since $f_1 = (u_0, x)$ with $u_0 \in \{a, b\}$, having $z = w$ puts $u_0 z \in E(R_2) \cap \{az, bz\}$, impossible. Thus $z \notin V(R_2)$, so $y \in V(R_2)$ and $y' = z$. Neither $y = a$ ($r = ab \in B$) nor $y = x$ ($r = bx \in B$) is allowed, so $y = w$. If $f_1 = bx$, then $r = by \in E(R_2) \subseteq B$, impossible. If $f_1 = ax$, then $R_2 = axy$; $s_2 = ay$ puts $az \in E(A_2)$, so $s_2 = xy$ and $A_2 = xyz$. Then $\{aby, A_2\}$ are two edge-disjoint triangles replacing $R_2$, contradicting (E1).
+
+\emph{Case~2: $g(W^*) = by$, $r(W^*) = zy$.} If $b \notin V(R_2)$, then $f_1 = ax$ and $y \in V(R_2)$; $y = a$ gives $g = ab$ (red) and $y = x$ gives $g = bx$ (blue), so $y = w$, $y' = b$, and $s_2 \in \{aw, xw\}$ puts $ab$ or $bx$ in $E(A_2)$, impossible. Hence $b \in V(R_2)$, forcing $f_1 = bx$ and $R_2 = bxw$ (since $f_1 = ax, w = b$ puts $ab \in E(R_2)$). If $s_2 = xw$, then $y = w$ (since $y = x$ gives $g = bx$ blue) and $y' = b$, putting $bx \in E(A_2)$, impossible. Therefore $s_2 = bw$, $y \neq w$ (as $g \neq s_2$), $y \notin \{b, x, w\}$, and $A_2 = bwy$. If $ax \in E(R_1)$, then $x = v_1$, $R_1 = azx$, and $\operatorname{spine}(A_1) = zx$ (since $az \in E(q_1)$ and $F_1 \in H$ avoids $E(A_1)$); then $\{A_1, A_2, F_1\}$ replaces $\{R_1, R_2\}$ ($3$ for $2$), contradicting (E1). Hence $ax \notin E(R_1)$.
+
+Finally, any second free page $F_1' = abx' \in X(q_1)$ ($x' \neq x$) must meet $R_2 = bxw$ on $\{bx, xw\}$: using $bx$ forces $x' = x$ (since $a \neq x$ as $ab \notin E(R_2)$), while using $xw$ forces $a \in \{x, w\}$ (as $b \notin \{x, w\}$), putting $ab \in \{bx, bw\} \subseteq E(R_2)$, contradiction. Thus $|X(q_1)| = 1$.
+\end{proof}
+
+\begin{theorem}[Paired-Root Tree Theorem]\label{thm:B0}
+In the multigraph $G_{OQ} = (O, Q)$ (vertices = roots in $O$, edges = sources in $Q$ joining the two distinct roots containing their blue edges), every connected component $C(R)$ containing a paired root $R$ is a simple tree containing no other paired root.
+\end{theorem}
+\begin{proof}
+$G_{OQ}$ is loopless (two edges of one root determine that root). Let $C$ contain paired root $R$ (outer page $A_R$). If $C$ contained another paired root $R' \neq R$, a path $\mathcal{P}$ joining $R$ to $R'$ yields $\{A_R, A_{R'}\} \cup E(\mathcal{P})$, replacing $|V(\mathcal{P})|$ roots by $|V(\mathcal{P})| + 1$ edge-disjoint triangles in $A \cup Q$, contradicting (E1). If $C$ contained a cycle $K$ (including a $2$-cycle), let $\mathcal{P}$ be a shortest path from $R$ to $V(K)$ (length $0$ if $R \in V(K)$) and $H = \mathcal{P} \cup K$; then $|E(H)| = |V(H)|$, so $\{A_R\} \cup E(H)$ replaces $|V(H)|$ roots by $|V(H)| + 1$ triangles, contradicting (E1).
+\end{proof}
+
+\begin{lemma}[Unique Unbranched $Q$-Path and $t \ge 4$]\label{lem:B2}
+For every $q_1 \in U_B$ with Subcase~II-b-2 geometry from Lemma~\ref{lem:B1}, let $U_2 \in O$ be the root containing $ax$. Then $U_2$ is distinct from $R_1, U_1, R_2$ and unpaired, and there is a unique simple unbranched sequence of distinct unpaired roots $U_2, \dots, U_{t-1}$ and distinct non-link sources $q_2, \dots, q_{t-1} \in Q$ such that:
+\begin{enumerate}
+  \item $q_r$ joins $U_r$ to $U_{r+1}$ for $2 \le r \le t - 2$, and $q_{t-1}$ joins $U_{t-1}$ to $U_1$;
+  \item $t \ge 4$ (so $U_2 \neq U_{t-1}$ and $q_{t-2} \in Q \setminus \Qlink$ joins $U_{t-2}$ to $U_{t-1}$);
+  \item no other source in $Q$ meets any of $U_2, \dots, U_{t-1}$, and the third blue edge of $U_1$ is untouched by $Q$;
+  \item the sets $S(q_1) = \{R_1, U_1, \dots, U_{t-1}\} \subseteq V(C(R_1))$ are pairwise disjoint across $q_1 \in U_B$, and disjoint from $\{R_{\mathrm{old}}, U_{\mathrm{old}}\}$ for every $q_{\mathrm{old}} \in \Qlink \setminus U_B$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+$U_2 \notin \{R_1, U_1, R_2\}$ by Lemma~\ref{lem:B1} and distinctness of vertices in $F_1$; if $U_2$ had an outer page $A'$, $\{A_2, F_1, A'\}$ would replace $\{R_2, U_2\}$, violating (E1). Trace a maximal simple sequence of distinct unpaired roots $U_2, \dots, U_s$ ($s \ge 2$) via $q_2, \dots, q_{s-1} \in Q \setminus \{q_1\}$, and inspect all sources in $Q \setminus \{q_1, q_{s-1}\}$ meeting $U_s$ (excluding only $q_1$ when $s = 2$):
+\begin{itemize}
+  \item \emph{Dead end ($0$ sources):} Set $O' = (O \setminus \{R_2, U_2, \dots, U_s\}) \cup \{A_2, F_1, q_2, \dots, q_{s-1}\}$ ($|O'| = k$), $A' = (A \setminus \{A_2\}) \cup \{U_s\}$ ($|A'| = a$), and $Q' = (Q \setminus \{q_1, \dots, q_{s-1}\}) \cup \{W^*, R_2, U_2, \dots, U_{s-1}\}$. Every inserted triangle is one-red in $G - E(A')$ and pairwise edge-disjoint (with $W^* = bzy$ using $bz \in E(U_1), by \in E(A_2)$; $R_2 = bxw$ using $bx \in E(F_1), bw \in E(A_2)$; and each $U_r$ using its edges in $q_{r-1}$ [or $F_1$] and $q_r$), giving $|Q'| = p + 1 > p$, contradicting (E3).
+  \item \emph{Loop or paired-root hit:} A source $q'$ from $U_s$ to $U_\ell$ ($2 \le \ell < s$) yields size $k + 1$ via $(O \setminus \{R_2, U_2, \dots, U_s\}) \cup \{A_2, F_1, q_2, \dots, q_{s-1}, q'\}$; a source $q'$ to a paired root $R'$ (outer page $A'$) yields size $k + 1$ by also swapping $R' \to A'$. Both contradict (E1).
+  \item \emph{Branching ($\ge 2$ sources $q_s, q'$):} Let $V_1, V_2$ be their other (unpaired) endpoints outside $\{R_2, U_2, \dots, U_s\}$, and put $O' = (O \setminus \{R_2, U_2, \dots, U_s\}) \cup \{A_2, F_1, q_2, \dots, q_{s-1}\}$. If $V_1 = V_2 =: V$ (including $V = U_1$), then $(O' \setminus \{V\}) \cup \{q_s, q'\}$ has size $k + 1$, contradicting (E1). If $V_1 \neq V_2$, then $A' = (A \setminus \{A_2\}) \cup \{q_s, q'\}$ is a valid outer-page packing of size $a + 1$ for $O'$, contradicting (E2).
+\end{itemize}
+Thus the path uniquely terminates at $U_1$ via $q_{t-1}$ ($t \ge 3$). If $t = 3$, the unique valid configuration has $u_2 = u_1 = u$ and $q_2 = xzu$ (red $xz$); then $\{(a, b, u), (x, z, u), (b, z, y)\}$ are pairwise edge-disjoint triangles in $G$ ($y \notin \{a, x, u\}$ because $zy \notin B$ prevents $y = u$ [$zu \in U_1$], $y = x$ [$zx \in q_2$], and $y = a$ [$za \in R_1$]) replacing $\{U_1, U_2\}$ ($3$ for $2$), contradicting (E1). Hence $t \ge 4$.
+
+If a source $q' \in Q \setminus \{q_1, q_{t-1}\}$ hit the third edge of $U_1$ and root $V$: $V \in S(q_1)$ gives $t + 1$ triangles on $t$ roots via $\{A_1, q_1, \dots, q_{t-1}, q'\}$ (E1); paired $V \neq R_1$ gives $\{A_1, q_1, A_V, q'\}$ replacing $\{R_1, U_1, V\}$ (E1); unpaired $V \notin S(q_1)$ gives $O' = (O \setminus \{R_1, U_1\}) \cup \{A_1, q_1\}$ and $A' = (A \setminus \{A_1\}) \cup \{q_{t-1}, q'\}$ of size $a + 1$ (E2). Part~(4) follows immediately from Theorem~\ref{thm:B0}.
+\end{proof}
+
+Now form Vuong's \emph{full} auxiliary bipartite multigraph $H_{\mathrm{all}} = (L_\partial, R_\partial)$ on \emph{all} boundary triangles at \emph{all} untouched paired roots (setting aside nothing), joining untouched paired root $R_2 \in L_\partial$ to external red edge $r(W) \in R_\partial$. Let $M_{\mathrm{all}} = M_0 \sqcup M_1$ be a maximum matching of size $\muall = \mu_0 + \mu_1$, where $M_0$ has non-link donors $q_j \notin \Qlink$ and $M_1$ has link donors $q_1^i \in U_B$. Let $Z_{\mathrm{all}}$ be a minimum K\"onig vertex cover ($|Z_{\mathrm{all}}| = \muall$).
+
+\begin{lemma}[Zero Collision Between $M_0$ and $M_1$]\label{lem:C1}
+For every $j \in M_0$ (boundary triangle $W_j$ at $R_2^j$, blue edge $e_{\mathrm{b}}(W_j)$ on unpaired root $U_j$, donor $q_j \notin \Qlink$) and every $i \in M_1$ (chain $S_i = \{R_1^i, U_1^i, \dots, U_{t_i-1}^i\}$, $T_i = \{A_1^i, q_1^i, \dots, q_{t_i-1}^i\}$), we have $U_j \notin S_i$ and $q_j \notin T_i$, and $U_j \neq U_{\mathrm{old}}$ for every unflipped link $q_{\mathrm{old}} \in \Qlink \setminus M_1$.
+\end{lemma}
+\begin{proof}
+Since $M_{\mathrm{all}}$ is a matching, $R_2^j \neq R_2^i$. Also $e_{\mathrm{b}}(W_j) \in E(q_j) \cap E(U_j)$, $g(W_j) \in E(A_2^j) \setminus E(O)$, and $r(W_j) \notin B$.
+\begin{enumerate}
+  \item $U_j \neq R_1^i$ since $U_j$ is unpaired and $R_1^i$ is paired.
+  \item If $U_j = U_1^i$, then $q_j \neq q_1^i$ and $A_2^j \neq A_1^i$, so $\{A_1^i, q_1^i, W_j\}$ replaces $\{R_1^i, U_1^i\}$ ($3$ for $2$), contradicting (E1).
+  \item Suppose $U_j = U_r^i$ for some $2 \le r \le t_i - 1$, and let $e_{\mathrm{in}}$ be the blue edge of $q_{r-1}^i$ (or $F_1^i$ if $r = 2$) on $U_r^i$. If $e_{\mathrm{b}}(W_j) \neq e_{\mathrm{in}}$, then $\{A_2^i, F_1^i, q_2^i, \dots, q_{r-1}^i, W_j\}$ replaces $\{R_2^i, U_2^i, \dots, U_r^i\}$ ($r + 1$ for $r$, (E1)). If $e_{\mathrm{b}}(W_j) = e_{\mathrm{in}}$, then necessarily $r \ge 3$ (as $a_i x_i \notin E(K) \supseteq E(Q)$), so $q_{r-1}^i = q_j$ and $\{A_1^i, q_1^i, q_{t_i-1}^i, \dots, q_r^i, W_j\}$ replaces $\{R_1^i, U_1^i, U_{t_i-1}^i, \dots, U_r^i\}$ ($t_i - r + 3$ for $t_i - r + 2$, (E1)).
+  \item If $U_j = U_{\mathrm{old}}$ for $q_{\mathrm{old}} \in \Qlink \setminus M_1$, then $\{A_{\mathrm{old}}, q_{\mathrm{old}}, W_j\}$ replaces $\{R_{\mathrm{old}}, U_{\mathrm{old}}\}$ ($3$ for $2$, (E1)).
+\end{enumerate}
+Finally, $q_j \notin T_i$ follows immediately from $U_j \notin S_i$.
+\end{proof}
+
+\begin{theorem}[Joint Regional Cover and Boundary Weight]\label{thm:C1}
+There exist a triangle cover $\Creg^{\mathrm{joint}}$ and a boundary rule list $\Gamma_\partial^{\mathrm{joint}}$ using only Vuong's original rule templates such that
+\[
+  |\Creg^{\mathrm{joint}}| + a + u + \muall \;\le\; 3k \qquad\text{and}\qquad \Wp^{\mathrm{joint}} = w(\Gamma_\partial^{\mathrm{joint}}) \;\le\; 4\muall + 4u.
+\]
+\end{theorem}
+\begin{proof}
+For $\Gamma_\partial^{\mathrm{joint}}$, apply Vuong's common-edge group rule (weight~$4$, valid for all boundary triangles at an outer page) at each $R_2 \in Z_{\mathrm{all}} \cap L_\partial$, the noncrossing red-edge rule (weight~$4$) at each $r \in Z_{\mathrm{all}} \cap R_\partial$, and one group rule at each touched paired root with a nonempty boundary group (weight $\le 4u$). Nothing is set aside, so $\Wp^{\mathrm{joint}} \le 4|Z_{\mathrm{all}}| + 4u = 4\muall + 4u$.
+
+For $\Creg^{\mathrm{joint}}$, simultaneously define
+\begin{align*}
+  O' &= \Bigl(O \setminus \Bigl(\bigcup_{j \in M_0} \{R_2^j\} \cup \bigcup_{i \in M_1} \{R_1^i, U_1^i, R_2^i\}\Bigr)\Bigr) \cup \bigcup_{j \in M_0} \{A_2^j\} \cup \bigcup_{i \in M_1} \{A_1^i, q_1^i, A_2^i\}, \\
+  A' &= \Bigl(A \setminus \Bigl(\bigcup_{j \in M_0} \{A_2^j\} \cup \bigcup_{i \in M_1} \{A_1^i, A_2^i\}\Bigr)\Bigr) \cup \bigcup_{j \in M_0} \{R_2^j\} \cup \bigcup_{i \in M_1} \{R_2^i, q_{t_i-1}^i\}, \\
+  Q'_{\mathrm{links}} &= \bigl(\Qlink \setminus \{q_1^i : i \in M_1\}\bigr) \cup \bigcup_{j \in M_0} \{W_j\} \cup \bigcup_{i \in M_1} \{W_i^*, q_{t_i-2}^i\}.
+\end{align*}
+By Lemma~\ref{lem:B2}(4), Lemma~\ref{lem:C1}, and the matching property of $M_{\mathrm{all}}$: $|O'| = k$ (all added triangles lie in $A \cup Q$ with blue edges exclusively on removed roots); $|A'| = a$ (each $R_2^j, R_2^i$ has spine in $A_2^j, A_2^i \subseteq O'$ and both wings red; each $q_{t_i-1}^i \in Q \setminus \Qlink$ avoids $E(A)$ and $E(q_1^{i'})$, keeps its edge on $U_{t_i-1}^i \in O'$ blue, and turns its edge on $U_1^i$ red); and $Q'_{\mathrm{links}}$ is a packing of $u + \muall$ one-red triangles in $G - E(A')$ touching pairwise distinct paired roots ($R_{\mathrm{old}}, A_2^j, A_2^i, U_{t_i-1}^i$) and pairwise distinct unpaired roots ($U_{\mathrm{old}}, U_j, q_1^i, U_{t_i-2}^i$). In particular, no two distinct $j, j' \in M_0$ share $U_j = U_{j'}$: by Vuong's Lemma~3.3 (\texttt{lem:donor}), $q_j \neq q_{j'}$ and hence $e_{\mathrm{b}}(W_j) \neq e_{\mathrm{b}}(W_{j'})$, so $\{R_2^j, R_2^{j'}, W_j, W_{j'}\}$ in $A' \cup Q'_{\mathrm{links}}$ would be an edge-disjoint packing replacing $\{A_2^j, A_2^{j'}, U_j\}$ inside $O'$ ($4$ for $3$), contradicting (E1). Applying Vuong's Lemma~2.3 (\texttt{lem:shortregion}) to $(O', A', Q'_{\mathrm{links}})$ completes the proof.
+\end{proof}
+
+Because $\Gamma_\partial^{\mathrm{joint}}$ leaves Vuong's initial rule list on $B$ unchanged, Song's Lemma~3.1 ($\tauG + 1 \le |C(\chi^* \equiv 0)|$ for $\nuG > 0$) and Theorem~4.2 (summing over the $\cD$ pairwise edge-disjoint triangle clusters) apply verbatim, contributing $+m_{\mathrm{col}}\,\cD$ on the left-hand side of any integer Farkas combination using $m_{\mathrm{col}}$ copies of \eqref{eq:Ccol-param}.
+
+\section{Tightening Lemmas D1 and D2}
+
+\begin{lemma}[Exact $P_2$-Matching Bound]\label{lem:D1}
+In every Vuong extremal configuration $(O, A, P)$,
+\[
+  p_2 \;\le\; b_2 + a_2.
+\]
+\end{lemma}
+\begin{proof}
+Partition $a_2 = a_{2,Q} + a_{2,P}$ by whether the paired root is touched or untouched by $\Qlink$. Each $Q$-linked paired root has at most one wing free for $P_2$, so at least $e \ge p_2 - a_{2,Q}$ triangles of $P_2$ lie as edges of the loopless max-degree-$2$ multigraph $G_{P_2}$ on the $a - u$ $Q$-untouched paired roots, whose degree-$2$ vertex count satisfies $v_2 \le a_{2,P}$. Every component $C$ of $G_{P_2}$ with $e_C \ge 1$ edges, matching size $\nu_C$, and $v_{2,C}$ degree-$2$ vertices satisfies $e_C - \nu_C \le v_{2,C}$: for a path, $v_{2,C} = e_C - 1$ and $e_C - \lceil e_C/2 \rceil = \lfloor e_C/2 \rfloor \le e_C - 1$; for a cycle ($e_C \ge 2$), $v_{2,C} = e_C$ and $e_C - \lfloor e_C/2 \rfloor \le e_C - 1 < v_{2,C}$. Summing over components gives $(p_2 - a_{2,Q}) - b_2 \le v_2 \le a_{2,P}$, hence $p_2 \le b_2 + a_2$.
+\end{proof}
+
+For each hinge $f \in \mathcal{H}_L$, let $n_f \ge 1$ be the number of sources in $\Lpriv$ with hinge $f$, and let $p_f \le n_f$ be the number of those sources whose unique free page lies in $\Fpair$. Define
+\[
+  \Dhinge := \sum_{f \in \mathcal{H}_L} \max(0, n_f - 2), \qquad
+  \bpair := \sum_{f \in \mathcal{H}_L} p_f = |\Lpriv \cap \Fpair|, \qquad
+  \jpair := |\{f \in \mathcal{H}_L : p_f \ge 1\}|.
+\]
+
+\begin{lemma}[Hinge Slack and Paired-Root Tetrahedral Marks]\label{lem:D2}
+Without modifying any vertex-coloring rule in Vuong's construction:
+\begin{enumerate}
+  \item $9y + \WT + y_2 + \Dhinge \le 8s + \lambda + b + 2j$;
+  \item $0 \le \Dhinge \le b - j$, $\jpair \le j$, $\bpair \le \min(b, \fpair)$, $\bpair \ge \fpair - (f_s - b) - f_h$, and $\bpair \le 2\jpair + \Dhinge$;
+  \item there exists a triangle cover $\Cmark'''{}_{,U} \subseteq E(G)$ satisfying
+  \begin{equation}\label{eq:Cmark-U}
+    |\Cmark'''{}_{,U}| + 9\ell + \cpair + f_s + f_h - \fpair + \jpair \;\le\; 12k.
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) In Vuong's Lemma~5.2, the rule weight for hinge $f \in \mathcal{H}_L$ is $w_f = 3$ if $n_f = 1$ and $w_f = 4$ if $n_f \ge 2$, which equals $n_f + 2 - \max(0, n_f - 2)$ identically for all $n_f \ge 1$. Summing over $f \in \mathcal{H}_L$ gives $\sum_f w_f = b + 2j - \Dhinge$.
+
+(2) Clearly $\max(0, n_f - 2) \le n_f - 1$ yields $\Dhinge \le b - j$. Since $\Fpair \subseteq \Lpriv \sqcup (F_s \setminus \Lpriv) \sqcup F_h$, we have $\fpair - \bpair \le f_s - b + f_h$. For each $f$ with $p_f \ge 1$, $p_f \le n_f \le 2 + \max(0, n_f - 2)$; summing gives $\bpair \le 2\jpair + \Dhinge$.
+
+(3) Apply Vuong's Lemma~7.2 (\texttt{lem:augmentation}) to $N = K$ ($n = \ell$) with triangle marks $\mathcal{M} = \mathcal{M}_{\mathrm{pair}} \cup \Fnonp$ ($|\mathcal{M}| = \cpair + f_s + f_h - \fpair$) and tetrahedral marks $\mathcal{U}_{\mathrm{pair}}$ ($|\mathcal{U}_{\mathrm{pair}}| = \jpair$) formed by choosing, for each $f \in \mathcal{H}_L$ with $p_f \ge 1$, one private source $q_f \in \Lpriv \cap \Fpair$ with hinge $f$ and its free page $F_{q_f} = T(q_f, x_f)$. Then $U_f$ on $V(q_f) \cup \{x_f\}$ is a $K_4$ with $E(U_f) \cap E(K) = E(q_f)$, and we specify the opposite pair $\{e(q_f), f\}$. Both specified edges are red (avoiding $E(\mathcal{M}_{\mathrm{pair}}) \subseteq E(O)$); $e(q_f)$ avoids $E(\Fnonp)$ since $F_{q_f} \in \Fpair$; and $f$ is an unselected red edge outside $E(K)$ avoiding all blue sides of $\Fnonp$. Thus both specified edges avoid $E(\mathcal{M})$. The tetrahedra in $\mathcal{U}_{\mathrm{pair}}$ are pairwise edge-disjoint (distinct sources, distinct pages in the matching $L$, distinct hinges). Therefore all clauses of Vuong's Definition~7.1 hold (and every triangle mark automatically meets each $U_f$ in at most one edge), with $\beta = |\mathcal{M}| + |\mathcal{U}_{\mathrm{pair}}| = \cpair + f_s + f_h - \fpair + \jpair$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main} and Certified Ladder}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Combine \eqref{eq:Ccol-param} with $\Wp^{\mathrm{joint}} \le 4\muall + 4u$ and $\Creg^{\mathrm{joint}} : \tau + a + u + \muall \le 3k$ (Theorem~\ref{thm:C1}), Lemma~\ref{lem:D1}, and Lemma~\ref{lem:D2} via the exact nonnegative integer multipliers in Table~\ref{tab:farkas-main}, together with equality multipliers: \texttt{k\_partition}~$= 5$, \texttt{paired\_root\_touch\_split}~$= -5$, \texttt{a1\_a2\_eq\_u\_all}~$= -5$, \texttt{residual\_partition}~$= 5$, \texttt{wing\_hit\_balance}~$= 5$, and \texttt{greedy\_group\_partition}~$= 3$.
+
+\begin{table}[htbp]
+\centering
+\caption{Exact integer Farkas multipliers for Theorem~\ref{thm:main} ($155\tauG + 6\cD \le 413\nuG$).}\label{tab:farkas-main}
+\begin{tabular}{@{}lr@{\qquad\qquad}lr@{}}
+\toprule
+Inequality row & Multiplier & Inequality row & Multiplier \\
+\midrule
+$\Cres$ & $51$ & $\Cmark'''$ & $1$ \\
+$C_{\mathrm{res},1}^*$ & $1$ & $\Cmark'''{}_{,U}$ (eq.~\eqref{eq:Cmark-U}) & $4$ \\
+$\Ccol$ (Joint-K\"onig + $\Dhinge$) & $6$ & $p_2 \le b_2 + a_2$ (Lemma~\ref{lem:D1}) & $5$ \\
+$\Creg^{\mathrm{joint}}$ (Theorem~\ref{thm:C1}) & $24$ & $\bpair \ge \fpair - f_s + b - f_h$ & $2$ \\
+$\Creg_{b_2}$ & $5$ & $\bpair \le 2\jpair + \Dhinge$ & $2$ \\
+$\Creg_t$ & $3$ & $b \le \lambda$ & $1$ \\
+$\Cpage$ & $3$ & $\lambda \le f_s$ & $1$ \\
+$\Cmark$ & $15$ & $\tpair \ge \fpair - u$ & $3$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All auxiliary variables cancel identically, leaving the exact integer inequality
+\[
+  155\,\tau + 35\,\eta + 9\,y_2 + 3\,y_3 + 3\,y_4 + 3\,y_5 + 15\,c_3 + 5\,p_0 + 4\,\Dhinge \;\le\; 413\,\nu.
+\]
+Retaining Song's $+1$ constant-coloring unit per triangle cluster inside the $6$ copies of $\Ccol$ and dropping the nonnegative slack terms yields $155\tauG + 6\cD \le 413\nuG$. Since $3 \cdot 413 = 1239 < 1240 = 8 \cdot 155$, we obtain $\tauG \le \frac{413}{155}\nuG < \frac{8}{3}\nuG$.
+\end{proof}
+
+\begin{remark}[Computational Verification and Independent Fallback Ladder]
+All five theorems in Table~\ref{tab:ladder} are certified over $\mathbb{Q}$ in \texttt{certs/unconditional\_below\_8\_3\_cert.json} (with SymPy exact expansion difference~$0$) and independently re-verified over \texttt{fractions.Fraction} by the zero-dependency standard-library script \texttt{certs/verify\_proof\_independently.py}. Both ablations---the unmodified baseline matrix and baseline~$+$~Lemmas~\ref{lem:D1}--\ref{lem:D2}~$+$~$\Creg_{b_2,\tpair}$ \emph{without} Lemmas~\ref{lem:B1}--\ref{lem:C1}---restore exact $8/3$. In addition, exhaustive checks confirm Lemma~\ref{lem:B1} over $\mathrm{Bell}(7) = 877$ partitions, $t \ge 4$ in Lemma~\ref{lem:B2} over $\mathrm{Bell}(8) = 4{,}140$ partitions, all invariants across $520$ randomized global lexicographically optimal graphs ($200$ verified over all $2^{|V|}$ colorings, $0$ violations), constructive joint $M_0 \sqcup M_1$ and separate $M_B$ simultaneous flips, all four Lemma~\ref{lem:C1} forbidden attachments, and constructive Lemma~\ref{lem:D2} gadgets ($\jpair = 1$ and $\Dhinge = 1$).
+\end{remark}
+
+\begin{table}[htbp]
+\centering
+\caption{Certified unconditional bounds and mandatory ablations.}\label{tab:ladder}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Theorem / Variant & Exact bound & Gap $< 8/3$ & Cluster inequality \\
+\midrule
+Ablations 1 \& 2 (no Lemmas~\ref{lem:B1}--\ref{lem:C1}) & $8/3$ & $0$ & $27\tau + \cD \le 72\nu$ \\
+Theorem~4 (Separate Pure-K\"onig) & $2213/830$ & $1/2490$ & $830\tau + 31\cD \le 2213\nu$ \\
+Theorem~3 (Separate Model~B) & $3058/1147$ & $2/3441$ & $1147\tau + 43\cD \le 3058\nu$ \\
+Theorem~2 (Joint-K\"onig only) & $845/317$ & $1/951$ & $317\tau + 12\cD \le 845\nu$ \\
+Theorem~1b (Joint-K\"onig + Lemma~\ref{lem:D1}) & $485/182$ & $1/546$ & $182\tau + 7\cD \le 485\nu$ \\
+\textbf{Theorem~\ref{thm:main} (Joint-K\"onig + D1 + D2)} & $\mathbf{413/155}$ & $\mathbf{1/465}$ & $\mathbf{155\tau + 6\cD \le 413\nu}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Formal Verification in Lean~4}\label{sec:lean4}
+
+A self-contained, dependency-free Lean~4 formalization (zero Mathlib, compiled under Lean~\texttt{v4.37.1} and Lake~\texttt{5.0.0} with \texttt{-DwarningAsError=true}) lives under \texttt{formal/tuza\_lean4/} and builds cleanly with $0$ warnings, $0$ \texttt{sorry}, $0$ \texttt{admit}, $0$ \texttt{native\_decide}, and $0$ custom axioms. The audit script \texttt{AxiomAudit.lean} invokes \texttt{\#print axioms} on $46$ major declarations (out of $65$ top-level theorems across five modules), verifying that every theorem depends only on a subset of the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound} (machine-readable record in \texttt{audit/lean4\_formal\_audit.json}, SHA-256 \texttt{49737a51...d6323f26c099f5a96944}):
+\begin{enumerate}
+  \item \texttt{FarkasLadder.lean} ($25$ theorems): exact integer Farkas certificates (with exact slacks) for Theorems~\ref{thm:main} ($413/155$), 1b ($485/182$), 2 ($845/317$), 3 ($3058/1147$), 4 ($2213/830$), and the $u=0$ bonus ($610/229$); cluster summation (Song Theorem~4.2); the Song Remark~5.4 $(12N, 32N)$ ablation witness proving $3\tau = 8k$ without Lemmas~\ref{lem:B1}--\ref{lem:C1}; and the exact $k=310$ primal tightness witness ($155 \cdot 826 = 413 \cdot 310$).
+  \item \texttt{LemmaB1B2\_Geometry.lean} ($14$ theorems): symbolic proofs over an \emph{arbitrary} vertex type $V$ of Lemma~\ref{lem:B1} (unique Subcase~II-b-2 geometry and $x \neq v_1$), the corollary $|X(q_1)| = 1$, and $t = 3$ impossibility in Lemma~\ref{lem:B2}, plus kernel-checked \texttt{decide} verification of all four fallback weight-$3$ coloring rules for Theorem~3 (the latter six theorems depend on \emph{no axioms at all}).
+  \item \texttt{LemmaD1\_P2Matching.lean} ($5$ theorems): strong-induction proof that every loopless multigraph of maximum degree $\le 2$ satisfies $|E(G)| \le |M| + v_2(G)$, yielding Lemma~\ref{lem:D1} ($p_2 \le b_2 + a_2$).
+  \item \texttt{LemmaD2\_HingesAndMarks.lean} ($9$ theorems): exact hinge weight identity $w_f + \max(0, n_f - 2) = n_f + 2$, all summed bounds of Lemma~\ref{lem:D2}(1)--(2), a faithful formalization of Vuong's Definition~7.1 (\texttt{ValidMarkSystem}), proof that $(\mathcal{M}_{\mathrm{pair}} \cup \Fnonp, \mathcal{U}_{\mathrm{pair}})$ is valid (Lemma~\ref{lem:D2}(3)), and the automatic at-most-one-edge intersection property.
+  \item \texttt{LemmaB0C1\_JointKonig.lean} ($12$ theorems): non-vacuous \texttt{E1Maximality} and \texttt{E2Maximality} predicates parameterized over valid packings, yielding Theorem~\ref{thm:B0}, all four exclusion clauses of Lemma~\ref{lem:C1}, the Lemma~3.3 four-for-three distinctness of unpaired roots in $M_0$, the switch cardinalities and K\"onig boundary weight of Theorem~\ref{thm:C1}, and $\tpair \ge \fpair - u$.
+\end{enumerate}
+
+\noindent\textbf{Scope and upstream inputs.} Upstream results from Vuong (\texttt{arXiv:2612.12882}: Lemmas~2.3, 3.3, 5.2, 6.1, 7.2, Proposition~5.3, Corollary~7.3) and Song (\texttt{hexagon:2612.00916v1}: Lemma~3.1, Theorems~4.2 and~5.1, Section~5.2) are passed as explicit \texttt{structure} hypotheses rather than global axioms, and are not themselves formalized in Lean~4 here. Likewise, the general-graph embedding of the unbranched path in Lemma~\ref{lem:B2} (whose $t = 3$ core is proved symbolically above) and the graph-level construction of the replacement packings fed into \texttt{E1Maximality} in Lemma~\ref{lem:C1} are audited computationally alongside their natural-language proofs.
+
+\section*{Declaration of AI Assistance}
+AI systems assisted with literature auditing, primal--dual LP certification, exhaustive combinatorial checks, drafting, and Lean~4 formalization. All machine-checked certificates (\texttt{formal/tuza\_lean4/}, \texttt{certs/unconditional\_below\_8\_3\_cert.json}, and \texttt{certs/verify\_proof\_independently.py}) are deterministic, self-contained, and independently reproducible.
+
+\begin{thebibliography}{9}
+\bibitem{vuong} N.~M.~Vuong, \emph{A third of the way from $3$ to $2$: An improved upper bound for Tuza's conjecture}, \texttt{arXiv:2612.12882}, 2026.
+\bibitem{song} X.~Song, \emph{Breaking the $8/3$ asymptotic barrier on paired-link-free configurations: A $157/59$ bound and strict cluster strengthening for Tuza's conjecture}, \texttt{hexagon:2612.00916v1}, 2026.
+\bibitem{hughes} T.~B.~Hughes, \emph{An $81/29$ upper bound for Tuza's conjecture via helper arborescences and opposite-edge elimination}, \texttt{hexagon:2612.00862v1}, 2026.
+\bibitem{wang} S.~Wang, \emph{A bound below $2.8$ for Tuza's conjecture}, \texttt{arXiv:2609.13831}, 2026.
+\bibitem{yi} L.~Yi, \emph{An improved upper bound for Tuza's conjecture via $2$-colorable triangle families}, \texttt{arXiv:2608.23010}, 2026.
+\bibitem{haxell} P.~E.~Haxell, \emph{Packing and covering triangles in graphs}, Discrete Math.\ \textbf{195} (1999), 251--254.
+\bibitem{tuza} Zs.~Tuza, \emph{A conjecture on triangles of graphs}, Graphs Combin.\ \textbf{6} (1990), 373--380.
+\end{thebibliography}
+
+\end{document}

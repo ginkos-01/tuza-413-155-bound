@@ -1,0 +1,1931 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage{lmodern}
+  \usepackage[T5,T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+\else
+  \usepackage[no-math]{fontspec}
+  \setmainfont{lmroman10-regular.otf}[
+    BoldFont=lmroman10-bold.otf,
+    ItalicFont=lmroman10-italic.otf,
+    BoldItalicFont=lmroman10-bolditalic.otf,
+    SmallCapsFont=lmromancaps10-regular.otf]
+\fi
+\usepackage{amsmath,amssymb,mathtools,enumitem,microtype,booktabs}
+\usepackage{amsthm}
+\usepackage{xcolor,tikz,needspace,etoolbox}
+\usetikzlibrary{calc,positioning,arrows.meta,backgrounds,fit}
+\usepackage[unicode,hidelinks]{hyperref}
+\definecolor{edgeBlue}{HTML}{175981}
+\definecolor{edgeRed}{HTML}{A54236}
+\tikzset{dot/.style={circle,fill=black,inner sep=1.45pt},blueedge/.style={draw=edgeBlue,line width=1.15pt},rededge/.style={draw=edgeRed,dashed,line width=1.13pt},auxedge/.style={draw=black!48,line width=.7pt}}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\AtBeginEnvironment{proposition}{\Needspace{6\baselineskip}}
+\theoremstyle{definition}
+\newtheorem{definition}[lemma]{Definition}
+\setlist[enumerate]{topsep=4pt,itemsep=3pt,leftmargin=2em}
+\setlength{\emergencystretch}{2em}
+\hypersetup{pdftitle={A third of the way from 3 to 2: An improved upper bound for Tuza's conjecture},pdfauthor={Nguyen Minh Vuong},
+  pdfkeywords={triangle packing, triangle cover, Tuza's conjecture}}
+\title{A third of the way from 3 to 2: An improved upper bound for Tuza's conjecture}
+\author{Nguyen Minh Vuong\\[3pt]
+  \small VNU University of Science, Vietnam National University, Hanoi, Vietnam\\
+  \small\href{mailto:23000005@hus.edu.vn}{\texttt{23000005@hus.edu.vn}}}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+For a finite simple graph \(G\), let \(\nu(G)\) be the maximum number of pairwise edge-disjoint triangles and let \(\tau(G)\) be the minimum number of edges meeting every triangle.
+Tuza conjectured that \(\tau(G)\le 2\nu(G)\), and the elementary upper bound is \(\tau(G)\le 3\nu(G)\).
+We prove that \(\tau(G)\le \tfrac83\nu(G)\), improving the factors \(66/23\) of Haxell (1999) and \(165/59\) of Wang (2026).
+We choose a maximum triangle packing and two auxiliary packings by lexicographic maximization.
+Local exchanges constrain how the remaining triangles meet these packings.
+These constraints yield five covers through vertex colorings, a bipartite matching, page replacements, and a covering lemma for marked packings.
+A weighted sum of four inequalities for their sizes gives the bound.
+\end{abstract}
+
+\noindent\textit{Keywords.} Triangle packing, triangle cover, Tuza's conjecture.\\
+\textit{2020 Mathematics Subject Classification.} 05C70, 05C35.
+
+\section{Introduction and preliminaries}\label{sec:frame}
+
+Let \(G=(V,E)\) be a finite simple undirected graph.
+A \emph{triangle packing} is a family of pairwise edge-disjoint triangles, and a \emph{triangle cover}, also called a triangle transversal, is a set of edges meeting every triangle.
+Write \(\nu(G)\) for the maximum size of a triangle packing and \(\tau(G)\) for the minimum size of a triangle cover.
+Equivalently, \(\tau(G)\) is the minimum number of edges whose deletion leaves a triangle-free graph.
+
+These parameters satisfy
+\[
+\nu(G)\le \tau(G)\le 3\nu(G).
+\]
+Indeed, each triangle in a packing contains an edge of any given cover, and these edges are distinct because the triangles are edge-disjoint.
+Conversely, the union of the edges of a maximum packing meets every triangle, since any triangle avoiding this union could be added to the packing.
+
+At the 1981 Eger colloquium, Tuza conjectured that \(\tau(G)\le 2\nu(G)\) for every finite simple graph \(G\)~\cite{tuza-original,tuza}.
+Haxell~\cite[Theorem~5]{haxell} proved \(\tau(G)\le (66/23)\nu(G)\) by classifying triangles according to the number of edges they share with a maximum packing, and noted that an inductive refinement gives the factor \((1+\sqrt{481})/8\).
+Yi~\cite[Theorem~1 and Corollary~1]{yi} proved \(\tau(G)\le (63/22)\nu(G)\) using a bound for triangle families whose edges can be colored red and blue so that every member has exactly one red edge.
+The same argument gives the slightly stronger bound \(\tau(G)\le \bigl((162+4\sqrt{3})/59\bigr)\nu(G)\).
+Wang~\cite[Theorem~1]{wang} obtained \(\tau(G)\le (165/59)\nu(G)\) using exchanges in the family of all triangles with exactly one red edge in a suitably edge-colored graph.
+
+Krivelevich~\cite[Theorems~7 and~8]{krivelevich} established two fractional analogues of the conjecture.
+Tuza~\cite[Theorem~4]{tuza} proved the conjecture for planar graphs, and Cui, Haxell, and Ma~\cite[Theorem~1.2]{cui-haxell-ma} characterized the planar graphs \(G\) for which \(\tau(G)=2\nu(G)\).
+Haxell, Kostochka, and Thomass\'e~\cite[Theorem~1]{haxell-kostochka-thomasse} proved \(\tau(G)\le \tfrac32\nu(G)\) for \(K_4\)-free planar graphs.
+
+We prove the following bound for arbitrary finite simple graphs.
+
+\begin{theorem}\label{thm:main}
+Every finite simple graph \(G\) has a maximum triangle packing \(O\)
+and a triangle cover \(C\subseteq E(G)\) such that \(3|C|\le 8|O|\).
+In particular, \(3\tau(G)\le 8\nu(G)\).
+\end{theorem}
+
+The proof starts with a maximum triangle packing and two auxiliary packings, chosen to maximize a tuple of four sizes in lexicographic order.
+
+Section~\ref{sec:pathshort} constructs the first cover by dividing the packed triangles and their replacements into regions whose packing options can be chosen independently.
+Section~\ref{sec:newcut} introduces vertex-coloring rules and a bipartite matching to handle boundary triangles.
+Section~\ref{sec:contact} describes how the remaining triangles meet the free pages.
+Section~\ref{deep:onegraph} groups the free pages to construct the residual cover and uses the contact restrictions to complete the coloring cover.
+Sections~\ref{sec:replacement} and~\ref{sec:augmentation} construct the two remaining covers using page replacements and a covering lemma for marked packings, respectively.
+
+In Section~\ref{sec:final}, a weighted sum of four inequalities bounds the size of the smallest of the five covers and proves Theorem~\ref{thm:main}.
+
+\subsection{Notation and terminology}
+A packing is \emph{maximum} if it has the largest possible cardinality,
+and \emph{maximal} if no further triangle can be added to it.
+Edge-disjoint triangles may share vertices.
+
+Write \(uv\) for the unordered edge \(\{u,v\}\) and \(uvw\) for the
+triangle on three distinct vertices \(u,v,w\).
+For any family \(Y\) of triangles, its \emph{support} \(E(Y)\) is the union of their edge sets.
+For a single triangle, we write \(E(uvw)=\{uv,vw,wu\}\).
+Triangles or families of triangles \emph{meet} if their edge sets intersect, and they are \emph{disjoint} if their edge sets are disjoint.
+
+ Write \(G-D\)
+for the graph obtained by deleting the edges in \(D\) and retaining all
+vertices.
+A matching is a set of pairwise vertex-disjoint edges.
+A vertex cover is a set of vertices containing at least one endpoint of every edge.
+A \emph{book} is a family of triangles containing a common edge, its \emph{spine}, and the triangles in the family are its \emph{pages}.
+For a graph \(F\), write \(\operatorname{Tri}(F)\) for its set of triangles.
+Vertex labels are local to each argument.
+Unless otherwise specified, the drawings show only the edges used in the argument and allow further edges between the vertices shown.
+
+\subsection{The extremal packing configuration}\label{def:frame}
+Put \(k=\nu(G)\).
+If \(k=0\), then \(G\) has no triangles and we can take \(O=C=\varnothing\).
+
+For \(k>0\), we use two edge colors to describe
+Haxell's classification of triangles by the number of edges they share
+with a maximum packing~\cite[p.~252]{haxell}.
+ Let \(O\) be a packing in \(G\), color \(E(O)\) blue
+and all other edges red, and let \(A\) be a packing of triangles with
+exactly one blue edge.
+ Let \(H=G-E(A)\), let \(P\) be a packing in \(H\),
+and let \(Q\subseteq P\) consist of its triangles with exactly one red
+edge.
+We call such a triple \((O,A,P)\) \emph{admissible} and \(P\) its \emph{residual packing}.
+Choose an admissible triple for which the tuple
+\[
+ (|O|,|A|,|Q|,|P|)=(k,a,p,m)
+\]
+is lexicographically largest.
+
+\begin{lemma}\label{lem:exchange}
+Let \(N\) be a packing in \(F\), let \(X\subseteq N\), and let \(I\)
+be a packing in \(F\) with \(E(I)\cap E(N\setminus X)=\varnothing\).
+Then \((N\setminus X)\cup I\) is a packing of size \(|N|-|X|+|I|\).
+If \(N\) is maximum, every packing \(I\) has size at most the number
+of members of \(N\) it meets.
+\end{lemma}
+\begin{proof}
+The two parts of the union are edge-disjoint and have no common
+member.
+ For the last claim, let \(X\) be the members of \(N\) met by \(I\).
+Since \(N\) is maximum, the resulting packing has at most \(|N|\) members,
+so \(|I|\le |X|\).
+\end{proof}
+
+A one-blue triangle has exactly one blue edge, and a one-red triangle
+has exactly one red edge.
+ We use all-blue and all-red when all three
+edges are blue or red, respectively.
+ The lexicographic choice gives the following four bounds.
+\begin{enumerate}[label=\textup{(E\arabic*)}]
+\item Every packing in \(G\) has size at most \(k\).
+\item For every triangle packing \(O'\) in \(G\) with \(|O'|=k\), every packing in \(G\) whose triangles each have exactly one edge in \(E(O')\) has size at most \(a\).
+\item For every admissible pair \((O',A')\) of sizes \(k,a\), every packing of one-red triangles in \(G-E(A')\) has size at most \(p\), with colors determined by \(O'\).
+\item For the chosen \(O,A\), every packing in \(H\) containing exactly \(p\) one-red triangles has size at most \(m\).
+\end{enumerate}
+The four bounds follow by completing the triple with empty families in (E1) and (E2), taking the proposed one-red packing as \(P'=Q'\) in (E3), and fixing the first three coordinates in (E4).
+
+Set \(K=A\cup P\), \(\ell=a+m\), and \(\eta=k-\ell\).
+ The family \(K\)
+is a packing, so \(k=\ell+\eta\) and \(\eta\ge0\).
+ There is no all-red
+triangle in \(G\), since it could be added to \(O\).
+ There is no one-blue
+triangle in \(H\), since it could be added to \(A\).
+ Thus every triangle
+in \(H\) is either one-red or all-blue.
+
+
+
+Call the members of \(O\) \emph{roots} and the members of \(A\) \emph{outer pages}.
+If \(uvx\in A\) has blue edge \(uv\), its \emph{paired root} is the unique
+root \(uvz\) containing \(uv\).
+ Two outer pages cannot have the same
+paired root, by Lemma~\ref{lem:exchange} applied to those two pages.
+A root that is not paired with an outer page is called an \emph{unpaired root}.
+ Call the pair \((uvz,uvx)\) a \emph{position}; its support is the
+five-edge set \(E(uvz)\cup E(uvx)\).
+The supports of distinct positions and the edge sets of unpaired roots are pairwise disjoint.
+
+Indeed, the roots form a packing, the outer pages form a packing,
+and each outer page has only its spine \(uv\) in \(E(O)\).
+The edges \(ux,vx\) are the \emph{outer gates} of the page \(uvx\), and \(xz\), when present, is the \emph{opposite edge} of the position \((uvz,uvx)\).
+
+ A paired root is \emph{touched} if a member of \(Q\) uses one of its
+edges.
+ Let \(u\) count the touched paired roots.
+
+A triangle \(abz\in Q\) is a \emph{source triangle}, or simply a source.
+ Its red edge \(ab\) is its
+\emph{selected base}, \(z\) is its \emph{source apex}, and \(az,bz\) are its \emph{gates}.
+ Selected
+bases are distinct.
+ A free page of \(abz\) is a different triangle
+\(abx\) in \(H\) with both side edges \(ax,bx\) blue and outside
+\(E(K)\).
+ We call edges in \(E(K)\) occupied.
+ Free pages throughout
+the construction are defined with respect to the original \(K\).
+We call \(x\) the \emph{page apex} and, for \(q\in Q\), let \(X(q)\) be the set of
+apices of free pages at \(q\).
+Figure~\ref{fig:poses} shows the two roles of a common edge.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \t/\ox in {0/0,1/6.4}{
+  \begin{scope}[xshift=\ox cm]
+  \coordinate (l) at (-1.28,0); \coordinate (r) at (1.28,0);
+  \coordinate (u) at (0,.91); \coordinate (d) at (0,-.91);
+  \ifnum\t=0
+   \draw[blueedge] (l)--(u)--(r)--(l); \draw[rededge] (l)--(d)--(r);
+   \node[left] at (l) {$u$};\node[right] at (r) {$v$};
+   \node[above] at (u) {$z$};\node[below] at (d) {$x$};
+   \node at (0,-1.64) {(a) Paired root $uvz$ and outer page $uvx$};
+  \else
+   \draw[blueedge] (l)--(u)--(r) (l)--(d)--(r); \draw[rededge] (l)--(r);
+   \node[left] at (l) {$a$};\node[right] at (r) {$b$};
+   \node[above] at (u) {$z$};\node[below] at (d) {$x$};
+   \node at (0,-1.64) {(b) Source $abz$ and free page $abx$};
+  \fi
+  \foreach \v in {l,r,u,d}{\node[dot] at (\v) {};}
+  \end{scope}}
+\end{tikzpicture}
+\caption[Two types of shared edge]{Two types of shared edge.
+In (a), the blue spine belongs to \(E(O)\).
+In (b), the red base belongs to \(E(Q)\).
+Solid blue and dashed red lines indicate the edge colors in the original configuration.}
+\label{fig:poses}
+\end{figure}
+
+\section{A cover from independent regions}\label{sec:pathshort}
+\begin{lemma}\label{lem:twofaces}
+If a triangle \(J\) meets the distinct triangles \(uvx,uvy\) and avoids
+\(uv\), then \(J=uxy\) or \(J=vxy\).
+ In particular \(xy\) exists.
+\end{lemma}
+\begin{proof}
+The two edges used by \(J\) to meet the pages must share an endpoint.
+They join \(x\) and \(y\) to the same endpoint of \(uv\), so the third
+edge is \(xy\).
+ This is the two-page observation in the proof
+of~\cite[Lemma 2.2]{wang}.
+\end{proof}
+
+\begin{lemma}\label{lem:product}
+Let \((D_i)\) be a finite family of pairwise disjoint subsets of \(E(G)\).
+For each \(i\), let \(\mathcal P_i\) be a nonempty family of packings
+of \(d_i\) triangles of \(G\), with all edges in \(D_i\), and suppose \(\sum_i d_i=\nu(G)\).
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For every triangle \(J\), there is an index \(i\) such that \(J\)
+meets every member of \(\mathcal P_i\).
+\item For each \(i\) and \(X\subseteq E(G)\), if a packing \(I\) of \(d_i+1\) triangles of \(G\) is supported on \(D_i\cup X\),
+then there is an index \(j\ne i\) such that \(X\) meets the support of
+every member of \(\mathcal P_j\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For (a), otherwise choose in every region an option avoiding \(J\)
+and add \(J\).
+ For (b), otherwise choose in all regions \(j\ne i\) an
+option avoiding \(X\).
+ These options also avoid \(D_i\) and can be
+combined with \(I\).
+ In both cases, disjointness of the domains makes
+the union a packing of size \(\nu(G)+1\).
+\end{proof}
+
+\begin{lemma}\label{lem:shortregion}
+Let \(O\) be a maximum packing of size \(k\), let \(A\) be a packing
+of \(a\) outer pages, and let \(Q\) be a packing of one-red triangles
+avoiding \(E(A)\).
+ If \(Q\) touches \(u\) paired roots, there is a cover
+\(C_{\rm reg}\subseteq E(G)\) with \(|C_{\rm reg}|+a+u\le3k\).
+Only \(O\) is required to be maximum; \(A\) and \(Q\) need not be.
+\end{lemma}
+\begin{proof}
+Each member of \(Q\) links the two roots containing its two blue edges.
+These roots are distinct, since two edges of the same root would determine that root.
+ At each touched paired root choose an incident link.
+ The other root incident with this link
+cannot be paired, since the link and the two outer pages would replace
+two roots by three triangles.
+ Links chosen at different paired roots cannot
+share their other end, since the two outer pages and two links would
+replace three roots by four triangles.
+ In each exchange the inserted
+triangles lie in the packing \(A\cup Q\), and their blue edges lie
+only on the removed roots.
+
+At each touched paired root, the outer page, the paired root, the chosen link, and the other root of the link form a region with four designated triangles \(T_1,T_2,T_3,T_4\), in that order.
+Consecutive faces share exactly one edge and nonconsecutive faces
+are edge-disjoint.
+Call \(T_1\) and \(T_4\) the end faces.
+The first spine is the common edge of \(T_1,T_2\), and the second is the common edge of \(T_3,T_4\).
+For each pair, its opposite edge, when present, joins the two vertices outside its spine.
+ For this region we use the three local packing options \(\{T_1,T_3\}\), \(\{T_1,T_4\}\), and \(\{T_2,T_4\}\).
+Each untouched paired root and its outer page form a two-face region in
+which either face can be chosen.
+ Every remaining root stands alone.
+The domain \(D_R\) of a region \(R\) is the union of the edge sets of its designated triangles.
+The regions are pairwise edge-disjoint.
+ This follows from the
+distinct root blocks, the disjointness of the inserted faces in
+\(A\cup Q\), and the fact that every blue edge of a face belongs to
+a root in its own block.
+ Any choices together form a packing of
+size \(k\).
+
+A triangle \(J\) is anchored in a region if it meets the support of every designated packing option in that region.
+ By Lemma~\ref{lem:product}(a), every triangle is anchored
+in at least one region.
+ In a
+standalone region take the whole face.
+ In a two-face region the spine
+and the opposite edge, when present, meet every anchored triangle by
+Lemma~\ref{lem:twofaces}.
+ In a four-face region write \(I_i\) for the
+assertion that \(J\) meets \(T_i\).
+ The anchoring condition simplifies as follows:
+\[
+ (I_1\lor I_3)\land(I_1\lor I_4)\land(I_2\lor I_4)
+ \quad\Longleftrightarrow\quad
+ (I_1\land I_2)\lor(I_1\land I_4)\lor(I_3\land I_4).
+\]
+Avoiding both spines and both opposite edges therefore forces \(J\)
+to meet both end faces.
+
+Write \(T_2=vwc\) and \(T_3=vwd\).
+ After relabeling \(v,w\), the first
+spine is \(vc\), and the second is \(wd\) or \(vd\).
+ Let \(x\) and \(z\) be the vertices of the end faces \(T_1\) and \(T_4\) opposite their respective spines.
+ Both lie outside \(\{v,w,c,d\}\).
+ For the first apex,
+the only remaining possibilities within that four-vertex set would identify
+\(T_1\) with \(T_2\) or give a shared edge with \(T_3\).
+Apply the same argument to \(T_4,T_3,T_2,T_1\) to obtain the assertion for the second apex.
+
+If the spines are vertex-disjoint and \(x\ne z\), the end faces \(vcx,wdz\)
+are vertex-disjoint, so no triangle meets both.
+ The two spines and
+the two opposite edges suffice.
+ If the spines are vertex-disjoint and \(x=z\),
+take all of \(T_1\) and \(wd\).
+ An anchored triangle avoiding \(T_1\)
+meets \(T_3\) and \(T_4\), hence contains \(wd\) or \(vx\), both selected.
+If the spines share \(v\), the end faces are \(vcx,vdz\) and \(x\ne z\)
+by edge-disjointness.
+ The two opposite edges, when present, are \(xw\) and \(wz\).
+ A triangle
+meeting both end faces and avoiding the spines and opposite edges
+must use \(vx,vz\), hence is \(vxz\).
+ Thus \(vc,vd\), together with whichever of \(xw,wz,xz\) exist, meet every triangle anchored in this region.
+The six vertices \(v,w,c,d,x,z\) are distinct.
+ In particular, the
+auxiliary edges \(xw,wz,xz\) lie outside the regional domain
+\(D_R=E(T_1)\cup E(T_2)\cup E(T_3)\cup E(T_4)\).
+The fan configuration is shown in Figure~\ref{fig:fanpath}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.84cm,y=.84cm,font=\small]
+\begin{scope}[xshift=-3.0cm]
+\coordinate(v) at (0,1.85);
+\coordinate(x) at (-2.35,0);\coordinate(c) at (-1.15,-.48);
+\coordinate(w) at (0,-.6);\coordinate(d) at (1.15,-.48);\coordinate(z) at (2.35,0);
+\draw[line width=.8pt] (x)--(c)--(w)--(d)--(z) (x)--(v)--(w) (v)--(z);
+\draw[line width=1.6pt] (c)--(v)--(d);
+\draw[dashed,draw=black!55] (x) .. controls (-1.55,-1.3) and (-.8,-1.3) .. (w);
+\draw[dashed,draw=black!55] (w) .. controls (.8,-1.3) and (1.55,-1.3) .. (z);
+\draw[dashed,draw=black!55] (x) .. controls (-1.5,-2.15) and (1.5,-2.15) .. (z);
+\foreach \k/\a in {v/above,x/left,c/below,w/below,d/below,z/right}{\node[dot] at (\k) {};\node[\a] at (\k) {$\k$};}
+\node at (0,-2.35) {(a) $D_R$};
+\end{scope}
+\begin{scope}[xshift=3.0cm]
+\coordinate(v) at (0,1.85);
+\coordinate(x) at (-2.35,0);\coordinate(c) at (-1.15,-.48);
+\coordinate(w) at (0,-.6);\coordinate(d) at (1.15,-.48);\coordinate(z) at (2.35,0);
+\draw[line width=.8pt] (v)--(x)--(c)--(w)--(d)--(z)--(v) (v)--(w);
+\foreach \k/\a in {v/above,x/left,c/below,w/below,d/below,z/right}{\node[dot] at (\k) {};\node[\a] at (\k) {$\k$};}
+\node at (0,-2.35) {(b) $D_R\setminus\{vc,vd\}$};
+\end{scope}
+\end{tikzpicture}
+\caption[The fan on six distinct vertices]{The fan on six distinct vertices.
+In (a), the solid edges form the regional domain \(D_R\); its two spines \(vc,vd\) are bold.
+The dashed edges \(xw,wz,xz\) lie outside \(D_R\) and need not be present in \(G\).
+In (b), deleting the two spines from \(D_R\) leaves the union of the four-cycles \(vxcwv\) and \(vwdzv\), whose common edge is \(vw\).
+}
+\label{fig:fanpath}
+\end{figure}
+
+We form \(S_0\) by taking all edges of each standalone face and the
+spine of each two-face region.
+ In each four-face region, take both
+spines unless they are vertex-disjoint and the end apices are equal;
+in that case, take all edges of \(T_1\) and the second spine.
+Each edge selected for \(S_0\) lies in the domain of the region from which it was selected.
+ Every edge present in every option of any
+one region belongs to \(S_0\).
+ In a four-face region the two spines
+are the intersection of the three option supports.
+ For every region \(R\), the graph with edge set \(D_R\setminus S_0\) is bipartite.
+ In the two-face case there is a
+four-cycle.
+ In the four-face cases with distinct apices there are
+two four-cycles sharing \(vw\).
+ With vertex-disjoint spines and equal apices,
+the remaining edges form \(vwxdv\) and \(wc\).
+ Add the opposite edge in a two-face region, the
+two opposite edges in a region with vertex-disjoint spines and distinct end apices, and \(xw,wz,xz\) in a fan.
+ Retain only present edges outside
+\(S_0\).
+ The exceptional case above needs no further edge.
+ The union with
+\(S_0\) covers every anchored triangle.
+
+It remains to bound the additions in a fan.
+ If all three auxiliary edges are
+present outside \(S_0\), the two packings
+\[
+ \{vxz,vcw,wdz\},\qquad \{vxz,vwd,xcw\}
+\]
+each contain three edge-disjoint triangles.
+ They use only the fan
+domain and, respectively, \(\{xz,wz\}\) or \(\{xz,xw\}\).
+ By
+Lemma~\ref{lem:product}(b), each pair meets every option of some
+other region.
+ Both edges of that pair must belong to that region,
+since otherwise the remaining edge would occur in every option
+and belong to \(S_0\).
+ The two forced regions share \(xz\), so they
+are the same.
+ Their common domain minus \(S_0\) contains the triangle
+\(xwz\), contrary to bipartiteness.
+ A fan therefore requires at most
+two additions.
+
+There are \(u\) four-face regions, \(a-u\) two-face regions, and
+\(k-a-u\) standalone regions.
+The three types contribute at most \(4,2,3\) edges per region, respectively, giving a total of at most \(4u+2(a-u)+3(k-a-u)=3k-a-u\) edges.
+\end{proof}
+
+\section{Vertex colorings and boundary triangles}\label{sec:newcut}
+\subsection{Selection rules and averaging}
+Let \(\Omega=\{0,1\}^V\) be the set of all vertex colorings with colors \(0\) and \(1\).
+An edge \(uv\) crosses a coloring \(\chi\)
+if \(\chi(u)\ne\chi(v)\).
+Once \(\chi\) is fixed, we simply say that the edge crosses.
+A rule specifies an edge \(e\in E(G)\), a reference vertex \(w\), distinct vertices \(v_1,\ldots,v_d\) different from \(w\), and a set \(S\subseteq\{0,1\}^d\), where \(0\le d\le3\).
+Put \(\delta_i=0\) if \(\chi(v_i)=\chi(w)\), and \(\delta_i=1\) otherwise.
+The rule \emph{fires} under \(\chi\) exactly when \((\delta_1,\ldots,\delta_d)\in S\), in which case it selects \(e\).
+Define the weight to be \(2^{3-d}|S|\).
+ For a fixed list \(\Gamma\)
+let \(w(\Gamma)\) be the sum of its weights and \(C_\Gamma(\chi)\)
+the set of edges selected by its rules.
+
+\begin{lemma}\label{lem:localcount}
+There is a coloring \(\chi_0\) for which
+\(8|C_\Gamma(\chi_0)|\le w(\Gamma)\).
+ If every \(C_\Gamma(\chi)\)
+is a cover, this gives a cover satisfying the same bound.
+\end{lemma}
+\begin{proof}
+For a fixed pattern \((\delta_1,\ldots,\delta_d)\), there are two choices for \(\chi(w)\), each of which determines the colors at all \(d\) vertices \(v_1,\ldots,v_d\).
+ The other \(|V|-d-1\) vertices can be colored arbitrarily, so exactly \(2\cdot 2^{|V|-d-1}=2^{|V|-d}\) colorings realize the pattern.
+Hence eight times the number of colorings under which a rule fires equals \(2^{|V|}\) times its weight.
+For each coloring the number of selected edges is at most the number of rules that fire.
+ Summing in the
+opposite order gives
+\[
+ 8\sum_{\chi\in\Omega}|C_\Gamma(\chi)|\le |\Omega|w(\Gamma).
+\]
+Since \(|\Omega|=2^{|V|}>0\), at least one coloring satisfies the claimed bound.
+\end{proof}
+The patterns used below are
+\[
+\begin{array}{clcc}
+ d &\text{Accepted pattern}& |S| &\text{Weight}\\ \hline
+ 1 &\delta_1=\epsilon &1&4\\
+ 2 &\delta_1=\delta_2=1 &1&2\\
+ 3 &\delta_1=\epsilon,\quad(\delta_2=1\lor\delta_3=1)&3&3.
+\end{array}
+\]
+Here \(\epsilon\in\{0,1\}\) is fixed.
+
+\subsection{Representative regions and initial rules}
+Let \(D\) be the union of \(E(O)\), \(E(A)\), and the selected
+bases.
+ Let \(\Phi\) be the set of present opposite edges outside
+\(D\), counted without repetition, and set \(B=D\cup\Phi\).
+For each edge of \(\Phi\) choose one position with that opposite
+edge and mark its spine.
+ The chosen positions are distinct.
+Their domains are the edge sets of the corresponding copies of \(K_4\).
+ Each
+other position has its five-edge support as domain.
+ Each unpaired root forms a region consisting of its three edges.
+ These domains are pairwise disjoint,
+since the added opposite edges are distinct and outside \(E(O)\cup E(A)\).
+
+\begin{lemma}\label{lem:outerposes}
+In a representative \(K_4\), any two distinct faces can be assigned
+to \(O',A'\) in that order.
+ In a five-edge region the two faces can
+be assigned in either order.
+ An unpaired root is assigned to \(O'\).
+Every such assignment gives packings \(O'\) and \(A'\) of sizes \(k\) and \(a\), respectively.
+Each triangle of \(A'\) contains exactly one edge of \(E(O')\).
+If a triangle \(J\) has an edge outside \(B\) and avoids the unmarked
+spines, it contains an edge of an unpaired root and avoids
+every representative \(K_4\).
+\end{lemma}
+\begin{proof}
+In each region corresponding to a paired root, the two assigned faces share exactly one edge.
+The domains of distinct regions are disjoint, proving the first
+assertion.
+ In any such assignment \(J\) must meet \(O'\).
+If \(J\) contains exactly one edge of \(E(O')\), then it must also
+meet \(A'\), by maximality of the first two coordinates
+in the lexicographic choice.
+
+The triangle \(J\) uses at most one edge of any position domain.
+Two edges would place all its vertices within that domain's four
+vertices, and every graph edge among those four vertices belongs
+to \(B\).
+ In a five-edge region the only potentially missing edge
+among its four vertices is the opposite edge, which also belongs to \(B\)
+whenever present.
+ At a representative region met by \(J\), use the two
+faces avoiding its one edge.
+ At a five-edge region met by \(J\),
+the edge differs from the spine, so put the face avoiding it in
+\(O'\).
+ Elsewhere keep the original assignments.
+ The resulting
+\(O'\) can meet \(J\) only at an unpaired root.
+ Thus \(J\) has an
+edge \(l\) on such a root.
+ If \(J\) also meets a representative
+\(K_4\), its edge there, \(l\), and an edge outside \(B\) exhaust
+its three edges.
+ In the assignment just made only \(l\) is blue
+and \(J\) avoids \(A'\), a contradiction.
+\end{proof}
+Figure~\ref{fig:switchspine} depicts this local switch.
+
+\begin{figure}[htbp]
+\centering\begin{tikzpicture}[font=\small]
+\foreach \n in {0,1}{
+  \begin{scope}[xshift=\n*4.8cm]
+  \coordinate(u) at (-1.18,.95);\coordinate(v) at (1.18,.95);
+  \coordinate(z) at (0,-.98);\coordinate(x) at (0,.40);
+  \ifnum\n=0
+    \draw[blueedge] (u)--(v)--(z)--(u);
+    \draw[rededge] (u)--(x)--(v) (x)--(z);
+    \node at (0,-1.61) {Spine $uv$};
+  \else
+    \draw[blueedge] (u)--(x)--(z)--(u);
+    \draw[rededge] (u)--(v)--(z) (v)--(x);
+    \node at (0,-1.61) {Spine $xz$};
+  \fi
+  \foreach \vtx/\pos in {u/above left,v/above right,z/below,x/above}
+  {\node[dot] at (\vtx) {};\node[\pos,inner sep=1.8pt] at (\vtx) {$\vtx$};}
+  \end{scope}}
+\draw[-{Stealth},black!55] (1.7,0)--(3.0,0);
+\end{tikzpicture}
+\caption[A switch in a representative K4]{In this representative \(K_4\), the edge \(xz\in\Phi\) is red in the original configuration.
+The root \(uvz\) and outer page \(uvx\) are replaced by \(uxz\) and \(vxz\), respectively.
+The new faces share \(xz\) and both avoid \(uv\).
+The selection rules justified by this switch are applied to the original configuration.
+}
+\label{fig:switchspine}
+\end{figure}
+
+\begin{lemma}\label{simp:spine}
+The set of all noncrossing edges of \(B\) together with all unmarked position spines meets every triangle containing a position spine.
+ It is specified by
+a rule list of weight \(4(3k+3a+p)\).
+\end{lemma}
+\begin{proof}
+A triangle with an edge outside \(B\) and avoiding unmarked spines
+also avoids every representative region by Lemma~\ref{lem:outerposes}.
+Hence it contains no marked spine.
+ A triangle contained in \(B\)
+has a noncrossing edge.
+ Select each edge of \(B\) when it is noncrossing, and each unmarked
+spine when it is crossing.
+ Both types of rule have weight four.
+ Each selected base lies outside \(E(O)\cup E(A)\), and each
+outer page contributes two edges outside \(E(O)\).
+ Thus
+\(|D|=3k+2a+p\) and \(|B|=|D|+|\Phi|\).
+ There are \(a-|\Phi|\)
+unmarked spines, giving the claimed weight.
+\end{proof}
+For each coloring, call the edge set in Lemma~\ref{simp:spine} the
+\emph{initial set}.
+
+\subsection{Boundary triangles and a matching}\label{sec:boundary-filter}
+Add a rule selecting each gate of a source with no free page when
+that gate crosses.
+ These rules, together with the initial set, select both gates of the source.
+ A triangle \(W\) outside \(H\) that avoids all spines meets
+\(E(A)\) in a red outer gate.
+ It has a blue edge because \(O\) is maximum.
+ If all its
+edges lie in \(B\), or it uses a gate of a source with no free page,
+it has already been covered.
+ Otherwise it has three distinct edges:
+an outer gate \(g(W)\), a blue edge \(e_{\mathrm b}(W)\) outside the gates of
+sources with no free page, and a red edge \(r(W)\notin B\).
+Since \(E(O)\cup E(A)\subseteq B\) and \(W\) avoids the position spines, \(g(W)\) is its unique edge in \(E(A)\), \(e_{\mathrm b}(W)\) its unique edge in \(E(O)\), and \(r(W)\) its unique edge outside \(B\).
+Call the triangles with these properties and no spine \emph{boundary
+triangles}.
+ Their family is fixed before the coloring.
+ Each of \(e_{\mathrm b}(W)\) and \(g(W)\) is already selected when it is
+noncrossing; we call these edges \emph{protected}.
+ Thus \(W\) needs an
+additional rule only when both edges cross.
+ Then \(r(W)\) is noncrossing.
+Lemma~\ref{lem:outerposes} puts \(e_{\mathrm b}(W)\) on an unpaired root.
+
+Group the boundary triangles by their outer pages.
+ Each nonempty
+group has a common edge.
+ If the group uses one gate, use that gate.
+If it uses both gates of \(uvx\), triangles \(uxy,vxy'\) with
+\(y\ne y'\) would be edge-disjoint.
+ Each avoids every outer page
+other than \(uvx\), and each is one-blue.
+ Replacing \(uvx\) by the
+two triangles would increase \(a\) at fixed \(k\).
+ Thus any two
+triangles using different gates have the same apex, which forces
+the same apex \(y\) throughout a group using both gates.
+ They all
+contain \(xy\).
+ Fix one common edge per nonempty group.
+ If it
+belongs to \(B\), select it when it crosses.
+ It is then one of the
+protected edges of every triangle in the group.
+ Otherwise it is the
+red edge of every triangle in the group and is selected when it
+does not cross.
+ Each group rule costs four.
+
+\paragraph{Paired-root links}
+A touched paired root has exactly one source using an edge of it.
+Suppose two sources use the edges \(uz\) and \(vz\) of a paired root \(uvz\) with outer page \(uvx\).
+Replace \(uvz\) by \(uvx\) in \(O\).
+Each source loses exactly one blue edge and gains none, since it
+avoids \(uvx\).
+ The two sources become one-blue pages.
+ They avoid
+the retained outer pages, whose colors are unchanged, and can
+replace \(uvx\) in \(A\), increasing \(a\) at fixed \(k\).
+The unique source on a touched paired root is its paired-root link.
+ One source
+cannot meet two paired roots, since it and their two outer pages would
+replace two roots by three.
+ Thus there are exactly \(u\) paired-root links.
+
+\begin{lemma}\label{lem:donor}
+For a boundary triangle \(W\) at an untouched paired root \(R=uvz\) with
+outer page \(uvx\), the edge \(e_{\mathrm b}(W)\) belongs to a unique source
+\(q(W)\), which has a free page.
+ Every free page of \(q(W)\) meets
+\(R\).
+ Boundary triangles at different untouched paired roots have different
+sources \(q(W)\).
+ Each paired-root link is \(q(W)\) for at most one
+boundary triangle at an untouched paired root.
+\end{lemma}
+\begin{proof}
+Write \(W=uxy\), exchanging \(u,v\) if necessary.
+ The apex \(y\)
+differs from \(z\), since otherwise all three edges of \(W\) belong
+to \(B\).
+ Flip \(uvz,uvx\) in \(O,A\).
+ All sources avoid the
+support, so they retain their colors and avoid the new outer
+family.
+ Now \(W\) is one-red, with blue edges \(e_{\mathrm b}(W),g(W)\).
+It avoids the new outer family, and among its edges only \(e_{\mathrm b}(W)\)
+could belong to \(Q\).
+ If \(e_{\mathrm b}(W)\) were unoccupied by \(Q\), adding
+\(W\) would increase \(p\) at fixed \(k,a\).
+ Thus \(e_{\mathrm b}(W)\) belongs to a unique source \(q(W)\).
+ By the definition
+of a boundary triangle, \(q(W)\) has a free page.
+
+A free page of that source avoiding \(uvz\) would avoid the entire
+support and retain its colors.
+ It would avoid \(W\), since it
+avoids \(g(W)\in E(A)\), cannot use the occupied blue edge \(e_{\mathrm b}(W)\)
+as a side, and has a selected base different from \(r(W)\).
+Replacing the source by this page and adding \(W\) would increase
+\(p\).
+ Hence all free pages meet the paired root.
+The change of edge colors in this flip is illustrated in Figure~\ref{fig:red-switch-paper}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.99cm,y=.99cm,font=\small]
+\foreach \offset/\phase in {0/0,5.75/1}{
+\begin{scope}[xshift=\offset cm]
+\coordinate (u) at (0,0);\coordinate (v) at (2,0);
+\coordinate (z) at (1,-.98);\coordinate (x) at (1,.98);
+\coordinate (y) at (-1,.98);
+\fill[black!6] (u)--(x)--(y)--cycle;
+\draw[blueedge] (u)--(v) (u)--(y);
+\draw[rededge] (x)--(y);
+\ifnum\phase=0
+\draw[blueedge] (u)--(z)--(v);
+\draw[rededge] (u)--(x)--(v);
+\node[font=\small] at (.48,-1.75) {(a) $uvz\in O,\quad uvx\in A$};
+\else
+\draw[rededge] (u)--(z)--(v);
+\draw[blueedge] (u)--(x)--(v);
+\node[font=\small] at (.48,-1.75) {(b) $uvx\in O',\quad uvz\in A'$};
+\fi
+\foreach \vtx/\pos in {u/left,v/right,x/above,y/above left,z/below}{
+  \node[dot] at (\vtx) {};
+  \node[\pos,inner sep=2pt] at (\vtx) {$\vtx$};}
+\end{scope}}
+\draw[-{Stealth},black!55] (2.65,.04)--(4.09,.04);
+\end{tikzpicture}
+\caption[A flip at an untouched paired root]{A flip at an untouched paired root with \(e_{\mathrm b}(W)=uy\).
+Solid lines indicate blue edges and dashed lines red edges.
+The shaded face \(W=uxy\) keeps the blue edge \(uy\) and the red edge \(xy\), while its gate \(ux\) changes from red to blue.
+Only edges used in the switch are drawn.
+}
+\label{fig:red-switch-paper}
+\end{figure}
+
+If boundary triangles at two distinct untouched paired roots had the same source, any free page of that source would meet both roots on blue edges.
+That page and the two outer pages would replace two roots by three triangles.
+ Finally suppose the source is a paired-root link.
+The link has only one gate on an unpaired root, so \(e_{\mathrm b}(W)\) is the same for every boundary triangle \(W\) with this link as \(q(W)\).
+ They lie at
+one position, and \(g(W),e_{\mathrm b}(W)\) determine \(W\).
+ If there were two
+such triangles, they would use both gates and would be \(uxy,vxy\).
+Their shared blue edge would be \(xy\).
+ The four edges joining
+\(\{u,v\}\) to \(\{x,y\}\) would all be red.
+ The third vertex of the
+source on \(xy\) differs from \(u,v\), since the source avoids
+\(E(A)\).
+ Its base has one endpoint in \(\{x,y\}\) and neither
+endpoint in \(\{u,v\}\).
+ A free page meeting the paired root must use \(uz\)
+or \(vz\).
+ The page's apex would be \(u\) or \(v\), and its side
+to the base endpoint in \(\{x,y\}\) would be red, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:boundarymatch}
+There exist a triangle cover \(C_{\rm reg}\) and a fixed rule list
+\(\Gamma_\partial\) such that the rules meet every boundary triangle
+whenever both protected edges cross.
+ Moreover,
+\begin{equation}
+ W_\partial+6|C_{\rm reg}|+6a\le18k,\qquad W_\partial=w(\Gamma_\partial). \label{eq:bdnew}
+\end{equation}
+\end{lemma}
+\begin{proof}
+\par\smallskip\noindent\textit{The simultaneous switch.}
+Set aside the boundary triangles \(W\) at untouched paired roots for which
+\(q(W)\) is a paired-root link.
+ There are at most \(u\) of them.
+For the remaining boundary triangles at untouched paired roots, form a bipartite graph with the positions on the left, in \(L_\partial\), and the red edges \(r(W)\) on the right, in \(R_\partial\).
+Join the position of \(W\) to \(r(W)\), and fix one representative triangle for each edge of this bipartite graph.
+ Let \(M\) be a maximum
+matching of size \(\mu\).
+
+Let \(\mathcal I\) index the matched positions.
+ For each \(i\in\mathcal I\),
+let \(W_i\) be the representative of the matched edge at position \(i\).
+Let \(O_i,A_i\) be its paired root and outer page, and put \(q_i=q(W_i)\).
+ Simultaneously
+make the exchanges
+\[
+\begin{aligned}
+ O'&=(O\setminus\{O_i:i\in\mathcal I\})\cup\{A_i:i\in\mathcal I\},\\
+ A'&=(A\setminus\{A_i:i\in\mathcal I\})\cup\{O_i:i\in\mathcal I\},\\
+ Q'&=(Q\setminus\{q_i:i\in\mathcal I\})\cup\{W_i:i\in\mathcal I\}.
+\end{aligned}
+\]
+
+ Distinct
+supports are edge-disjoint, so the first two packings retain
+sizes \(k,a\), and the new outer pages are one-blue.
+ By
+Lemma~\ref{lem:donor}, the removed sources are distinct.
+ Retained
+sources avoid every flipped support and remain one-red in
+\(G-E(A')\).
+ In \(W_i\), the gate \(g(W_i)\) becomes blue,
+\(e_{\mathrm b}(W_i)\) remains blue on an unpaired root, and \(r(W_i)\)
+remains red.
+ These edges avoid the new outer family and the retained
+sources.
+ Among inserted triangles, outer gates are distinct by
+their positions, blue edges \(e_{\mathrm b}(W_i)\) by their removed sources,
+and red edges by the matching.
+ The three classes are disjoint
+by their original roles.
+ This proves \(Q'\) is a packing of \(p\)
+one-red triangles, still of maximum size \(p\), since the first two
+coordinates remain \(k,a\).
+ All old paired-root links and their touched paired
+roots remain, because no removed source is a paired-root link.
+Each \(W_i\) touches the new paired root at its flipped position.
+ Hence the
+new number \(u'\) of touched paired roots is at least \(u+\mu\).
+ The switched
+configuration need not be lexicographically optimal, but its root packing is
+still maximum.
+ Apply
+Lemma~\ref{lem:shortregion} to obtain
+\[
+ |C_{\rm reg}|+a+u'\le3k,\qquad |C_{\rm reg}|+a+u+\mu\le3k.
+\]
+We use the original configuration for the boundary rules.
+
+\par\smallskip\noindent\textit{A vertex cover of the auxiliary graph.}
+We use the alternating-path proof of K\H{o}nig's theorem~\cite[Theorem 2.1.1]{diestel}.
+Direct unmatched edges left to right and matched edges right to
+left.
+ Let \(U_L,U_R\) be the vertices reachable on each side from
+unmatched left vertices, allowing paths of length zero.
+No unmatched vertex of \(R_\partial\) is reachable, since a shortest directed path to such a vertex would be an augmenting path for \(M\).
+A matched left vertex is reachable if and only if its partner is reachable, since their matched edge is the only edge entering the left vertex.
+Thus \(Z=(L_\partial\setminus U_L)\cup U_R\) consists of exactly one endpoint of each edge of \(M\), so \(|Z|=\mu\).
+It covers every unmatched edge as well, since such an edge leads from its left endpoint to its right endpoint.
+Each left vertex in \(Z\) lies on a matched edge and hence has a nonempty boundary group.
+
+\par\smallskip\noindent\textit{Boundary rules and their weights.}
+ At a left vertex in
+\(Z\) use the common-edge rule of its group.
+ At a right vertex in \(Z\), select its red edge when it is noncrossing.
+ Each rule costs four and covers every triangle associated with an auxiliary
+edge incident with its vertex whenever both protected edges cross,
+including triangles not chosen as representatives.
+ Add one group
+rule at each touched paired root with a nonempty boundary group, costing
+at most \(4u\).
+ For each triangle \(W\) set aside above, select \(r(W)\) when
+both protected edges cross.
+ Those edges have a common endpoint
+and the two prescribed differences give weight two.
+ This costs
+at most \(2u\).
+ The resulting list satisfies
+\[
+ W_\partial\le4\mu+6u\le6(\mu+u),
+\]
+which proves \eqref{eq:bdnew}.
+\end{proof}
+
+\section{Contacts and local exchanges}\label{sec:contact}
+A \emph{check triangle} is a one-red triangle in \(H\) that avoids
+all selected bases and both gates of every source with no free page.
+Write \(\mathcal T\) for this family.
+ Each check triangle contains
+one or two gates.
+ With none, it could be added to \(Q\), while
+two gates of the same source would determine that source and
+include its base.
+ The red edge of a check triangle is its witness
+edge.
+ Since \(P\setminus Q\) is all-blue, a red edge in \(H\)
+outside the selected bases is unoccupied.
+
+\subsection{Replacements in the original packings}
+For \(q\in Q\) write \(e(q)\) for its base, \(\operatorname{gates}(q)\) for its two
+gates, and \(X(q)\) for the set of free-page apices.
+ Let \(T(q,x)\)
+be the page with apex \(x\in X(q)\).
+
+The sides of \(T(q,x)\) lie outside \(E(K)\), and only \(q\) contains its base, so
+\[
+ E(T(q,x))\cap E(K)=\{e(q)\},\qquad
+ E(T(q,x))\cap E(K\setminus\{q\})=\varnothing.
+\]
+For a triangle \(J\) in \(H\), let \(D_Q(J)\) and \(D_P(J)\) be the sets of triangles in \(Q\) and \(P\), respectively, that share an edge with \(J\).
+If \(J\in\mathcal T\), each \(q\in D_Q(J)\) has a free page and contributes exactly one edge to \(E(J)\cap E(Q)\), namely the gate it shares with \(J\).
+
+\begin{lemma}\label{lem:exchange-levels}
+Let \(J\) be a triangle of \(H\), \(D\subseteq Q\), and choose
+\(x_q\in X(q)\) for each \(q\in D\).
+ Suppose the chosen pages
+are edge-disjoint and avoid \(J\).
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If \(J\) is one-red and \(D_Q(J)\subseteq D\), there is
+a packing of \(p+1\) one-red triangles in \(H\).
+\item If \(D_P(J)\subseteq D\), there is a packing of \(m+1\)
+triangles in \(H\), with \(p+1\) one-red triangles if \(J\)
+is one-red and \(p\) if \(J\) is all-blue.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The set \(U\) of chosen pages has size \(|D|\) because the selected
+bases are distinct.
+ Its members avoid \(E(K\setminus D)\).
+Use \((Q\setminus D)\cup U\cup\{J\}\) in (a) and
+\((P\setminus D)\cup U\cup\{J\}\) in (b).
+ The avoidance
+hypotheses give the packings and their sizes by
+Lemma~\ref{lem:exchange}.
+ Each removed one-red triangle is
+replaced by a one-red page, and \(J\) contributes its own type.
+\end{proof}
+
+\begin{lemma}\label{lem:arrows}
+Suppose some edges of a triangle \(J\) are gates of edge-disjoint
+sources, each meeting \(J\) in exactly one edge.
+Index the sources by \(i\) and write \(q_i=a_i b_i z_i\), with base \(a_i b_i\) and gate \(a_i z_i\) on \(J\).
+Orient this gate from \(a_i\) to \(z_i\).
+For each \(q_i\) choose a replacement page \(a_i b_i y_i\) with \(y_i\notin V(J)\) whose blue sides avoid all the sources under consideration.
+ If two pages share an edge, then either
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item the gates have a common tail \(a_i=a_j\) and the apices
+are equal \(y_i=y_j\), or
+\item the gates have a common head \(z_i=z_j\) and
+\(y_i=b_j,\ y_j=b_i\).
+\end{enumerate}
+If \(J\), the sources, and the replacement pages all lie in \(H\), and the third edge of \(J\) is red, then case (b) is impossible.
+\end{lemma}
+\begin{proof}
+Each \(b_i\) lies outside \(J\), since the corresponding source
+otherwise equals \(J\).
+ The \(b_i\) are distinct, since two gates
+share an endpoint and two equal \(b_i\)'s would give an edge common
+to their sources.
+ The bases are distinct, so any collision is on
+a blue side.
+ Each page has one side from \(J\) to an outside apex,
+and one with both ends outside \(J\).
+ Equality of sides of the
+first type gives equal tails and equal apices.
+ Equality of sides
+of the second type gives \(y_i=b_j,y_j=b_i\).
+ Since the sides
+\(a_i b_j,a_j b_i\) avoid the sources, neither tail belongs to
+the other gate.
+ The common endpoint of the two gates must therefore be their
+common head.
+ In that case the third edge of \(J\) is \(a_i a_j\).
+If it is red, \(a_i a_j b_i\) is a triangle of \(H\) with two
+red edges \(a_i a_j,a_i b_i\), which is impossible.
+\end{proof}
+
+A \emph{one-gate contact} or \emph{two-gate contact} is a check triangle
+containing one or two gates, respectively.
+ A source has that contact
+when the triangle contains one of its gates.
+
+\begin{lemma}\label{lem:contactforms}
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If a check triangle contains exactly one gate, namely \(az\) of
+the source \(abz\), then it is \(azx\) with red edge \(zx\).
+ The unique
+free page of \(abz\) is \(abx\).
+ The triangle \(bzx\) is also a
+check triangle and contains just the gate \(bz\).
+\item If a check triangle contains two gates \(wu,wv\), the
+sources have the form \(wua,wvb\) with bases \(wa,wb\).
+ Their unique free pages are \(wax\) and \(wbx\), respectively,
+and share the blue edge \(wx\).
+\item A source with a one-gate contact has no two-gate contact.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For (i), write the check triangle as \(azx\).
+ By the definition of a check triangle, the source \(abz\) has a free page.
+ Every free page must meet \(azx\), or
+Lemma~\ref{lem:exchange-levels}(a) increases \(p\): the page avoids
+retained sources by its free sides and removed base, and the check triangle
+meets \(Q\) only at \(az\).
+ The check triangle avoids the base, so \(x\ne b\).
+ A free page \(aby\)
+cannot meet \(azx\) on \(ab\) or \(by\), and its side \(ay\)
+cannot equal \(az\).
+ Thus it meets \(azx\) at \(ax\) and
+\(y=x\).
+ Both \(ax,bx\) are free blue sides, so the red edge
+is \(zx\).
+The triangle \(bzx\) lies in \(H\) and meets \(Q\) only on \(bz\), since \(bx\) is free and \(zx\) is red and unselected.
+Its only gate is therefore a gate of \(abz\), which has the free page \(abx\), so \(bzx\) is also a check triangle.
+
+For (ii), write \(J=wuv\) with red edge \(uv\).
+The selected base of each source is absent from \(J\), and the other two edges of a free page are blue and lie outside \(E(K)\).
+Since \(wu\) and \(wv\) belong to \(E(Q)\subseteq E(K)\) and \(uv\) is red, every free page of either source is edge-disjoint from \(J\).
+One endpoint of the selected base lies on the gate in \(J\), so if the page apex also lay on \(J\), the side joining them would be an edge common to the page and \(J\).
+Thus every page apex lies outside \(V(J)\).
+Any two pages, one from each source, must meet, since otherwise
+Lemma~\ref{lem:exchange-levels}(a) increases \(p\).
+ By
+Lemma~\ref{lem:arrows}, the gates have a common tail \(w\) and the
+pages have a common apex \(x\).
+ Holding one page fixed while
+varying the other shows that each source has a unique free page.
+
+For (iii), take the source \(abz\) of (i) and suppose it has a
+two-gate contact.
+ By interchanging \(a,b\) if necessary, we may
+write its check triangle as \(azy\) through \(az\).
+ By (ii), its red edge is \(zy\), the partner
+has base \(ac\) and gate \(ay\), and its free page is \(acx\).
+Here \(y\ne x\) because \(ay\) is occupied and \(ax\) free,
+and \(c\ne b\) because bases are distinct.
+ Remove these two
+sources and insert \(azy,bzx,acx\).
+ Their red edges \(zy,zx,ac\) are distinct: the first two are
+unselected and differ because \(y\ne x\), whereas \(ac\) is a
+selected base.
+ Their occupied blue edges \(az,ay,bz\) are distinct
+gates of removed sources, and their free blue edges \(bx,ax,cx\)
+are distinct.
+ These are three edge-disjoint one-red triangles
+avoiding the retained sources, which contradicts maximality of \(p\).
+\end{proof}
+The two contact forms are illustrated in Figure~\ref{fig:contactforms}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small,line cap=round,line join=round]
+\begin{scope}[xshift=-3.30cm]
+\coordinate (a) at (-1.55,-.62); \coordinate (b) at (1.55,-.62);
+\coordinate (x) at (0,1.55); \coordinate (z) at (0,.02);
+\fill[black!6] (a)--(z)--(x)--cycle;
+\draw[blueedge] (a)--(z)--(b) (a)--(x)--(b);
+\draw[rededge] (a)--(b) (z)--(x);
+\foreach \q/\pos in {a/below left,b/below right,z/below,x/above}
+ {\node[dot] at (\q) {}; \node[\pos,inner sep=2pt] at (\q) {$\q$};}
+\node at (0,-1.75) {\textup{(a)} One gate};
+\end{scope}
+\begin{scope}[xshift=3.30cm]
+\coordinate (w) at (0,.17); \coordinate (u) at (-.93,1.37); \coordinate (v) at (.93,1.37);
+\coordinate (a) at (-1.55,-.34); \coordinate (b) at (1.55,-.34); \coordinate (x) at (0,-1.12);
+\fill[black!6] (w)--(u)--(v)--cycle;
+\draw[blueedge] (u)--(a)--(x)--(b)--(v) (u)--(w)--(v) (w)--(x);
+\draw[rededge] (a)--(w)--(b) (u)--(v);
+\foreach \q/\pos in {w/above,u/above left,v/above right,a/left,b/right,x/below}
+ {\node[dot] at (\q) {}; \node[\pos,inner sep=2pt] at (\q) {$\q$};}
+\node at (0,-1.75) {\textup{(b)} Two gates};
+\end{scope}
+\end{tikzpicture}
+\caption[Two contact configurations]{The shaded region is the triangle under consideration.
+In (a), the source \(abz\) and free page \(abx\) have red base \(ab\), and \(azx\) meets the source at \(az\).
+In (b), \(wuv\) meets the sources \(wua,wvb\), while the free pages \(wax,wbx\) share \(wx\).
+Blue edges are solid and red edges dashed.
+}
+\label{fig:contactforms}
+\end{figure}
+
+Call a source with a one-gate contact \emph{private}.
+ Its only
+check triangles are \(azx,bzx\) for its unique free page \(abx\).
+Their common red edge \(zx\) is the \emph{hinge}.
+ It is an unselected
+red edge of \(H\), so it lies outside \(E(K)\).
+
+\section{The residual and coloring covers}
+\label{deep:onegraph}
+A source with exactly one free page is \emph{single}; its unique page
+is a \emph{single page}.
+ A source with at least two free pages is
+\emph{repeated}, as is its base.
+Here ``repeated'' refers to at least two free pages on the same base, not to repetition of a selected base in \(Q\).
+ Let \(s\) and \(h\) count single
+and repeated sources, respectively.
+ There are \(p-s-h\)
+sources with no free page.
+ Every source met by a check triangle
+is single by Lemma~\ref{lem:contactforms}.
+
+Form a graph \(D_1\) whose vertices are the blue side edges
+of single pages and whose edges are the single pages, joining
+\(ax\) to \(bx\) for \(abx\).
+ The sides are distinct and determine
+the triangle, so this is a simple graph.
+ At a source \(abz\),
+the gates corresponding to \(ax,bx\) are \(az,bz\).
+ In a two-gate
+contact the pages share a side, and the two gates correspond
+to this side by Lemma~\ref{lem:contactforms}(ii).
+ Their common
+side is unique because the graph \(D_1\) is simple.
+
+Fix orders on edges and single pages to break ties.
+While edges remain in \(D_1\), choose a vertex \(e\) of maximum
+remaining degree and remove all remaining pages through \(e\)
+as one group.
+ Call \(e\) its center.
+ Each step removes at least one edge,
+so this gives an ordered
+partition of the \(s\) pages.
+ Let \(Y\) be the set of centers,
+\(y=|Y|\), and let \(L\) be the pages in groups of size one,
+with \(\lambda=|L|\).
+ The centers are distinct because once used
+a center has no remaining edges.
+ At the first singleton step
+the remaining graph is a matching, so all pages of \(L\) have
+disjoint side sets.
+ They also have distinct bases and hence
+are pairwise edge-disjoint.
+ Each group center is an edge of \(G\) contained in every page of its group.
+ If \(D_1\) has no edges, take
+\(Y=L=\varnothing\); all these statements remain valid.
+
+\begin{proposition}
+\label{pr:residual}
+Let \(B(P)\) be the blue edges of \(E(P)\) and \(D_h\) the
+repeated bases.
+ Then \(C_{\rm res}=E(A)\cup B(P)\cup D_h\cup Y\)
+is a cover and
+\begin{equation}
+ |C_{\rm res}|+p\le3\ell+h+y. \label{eq:resnew}
+\end{equation}
+\end{proposition}
+\begin{proof}
+A triangle avoiding \(E(A)\cup B(P)\) lies in \(H\) and
+avoids all occupied blue edges.
+ If it is all-blue, it can be added
+to \(P\) at fixed \(p\).
+ If it is one-red with an unselected base, it
+can be added to \(Q\).
+ Both contradict the chosen configuration.
+The remaining case is a free page on a selected base.
+ It meets
+\(D_h\) if its base is repeated and \(Y\) if its source is single.
+Finally \(|E(A)|=3a\), \(|B(P)|=2p+3(m-p)=3m-p\),
+\(|D_h|=h\), and \(|Y|=y\).
+\end{proof}
+
+For a vertex coloring, a check triangle is \emph{dangerous} if both
+blue edges cross.
+ Otherwise it is covered by a noncrossing
+edge of \(B\).
+Let \(b\) be the number of private sources whose pages lie in \(L\).
+Write \(\mathcal H_L\) for the set of hinge edges of these sources and put \(j=|\mathcal H_L|\).
+Different private sources are not assumed to have distinct hinges.
+The parameters used in the four final inequalities are summarized in
+Table~\ref{tab:parameters}; each refers to the original configuration
+and the fixed ordered grouping.
+
+\begin{table}[htbp]
+\centering
+\caption{Parameters of the fixed configuration.}\label{tab:parameters}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Parameter & Meaning\\
+\midrule
+\(k\) & \(|O|=\nu(G)\), the number of roots\\
+\(a\) & \(|A|\), the number of outer pages (equivalently, paired roots)\\
+\(p\) & \(|Q|\), the number of sources\\
+\(m\) & \(|P|\), the residual packing size\\
+\(\ell\) & \(|K|=a+m\)\\
+\(\eta\) & \(k-\ell\ge0\), the packing deficit of \(K\)\\
+\(u\) & Number of paired roots met by \(Q\)\\
+\(s\) & Number of sources with exactly one free page\\
+\(h\) & Number of sources with at least two free pages\\
+\(y\) & \(|Y|\), the number of groups and their centers\\
+\(\lambda\) & \(|L|\), the number of pages in singleton groups\\
+\(b\) & Number of private sources whose pages lie in \(L\)\\
+\(j\) & \(|\mathcal H_L|\), the number of distinct hinge edges of these sources\\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{lemma}
+\label{lem:groups}
+There is a fixed rule list \(\Gamma_{\mathcal T}\), of integer weight
+\(W_{\mathcal T}=w(\Gamma_{\mathcal T})\), meeting every dangerous check
+triangle for every coloring, with
+\begin{equation}
+ 9y+W_{\mathcal T}\le8s+\lambda+b+2j. \label{eq:groupprice}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Assign every check triangle to the earliest group of a source
+it meets.
+ A one-gate contact has only one source.
+ In a two-gate
+contact assigned to a group with center \(e\), write \(f\) for
+the shared side.
+ If \(f=e\), both pages were still present
+and both were removed in this group.
+If \(f\ne e\), each source of this contact that belongs to the group has a page with sides \(e\) and \(f\), and the contact uses the gate corresponding to \(f\).
+
+In a group of \(d\) pages, select the first \(\min(3,d)\)
+according to the fixed order.
+ For each unselected source, add one rule for each gate,
+selecting that gate when it crosses, at total weight eight.
+For the selected sources use these rules.
+\begin{enumerate}
+\item For a private source with base \(uv\), source apex \(z\), and page apex \(x\), select the hinge \(zx\) when at least one of its two one-gate contacts is dangerous.
+This occurs precisely when \(z\) and \(x\) have the same color and at least one of \(u,v\) has the other color.
+ Since the four vertices are distinct, the rule
+has weight three.
+ We combine the rules for pages in \(L\) below.
+\item For a nonprivate source, consider the assigned contacts
+through its gate corresponding to the side other than \(e\).
+If there are none, use no rule.
+ If there is one, select its
+gate when the two blue edges of that triangle cross, at weight
+two.
+ If there are at least two, select the gate whenever it
+crosses, at weight four.
+\item Consider the contacts through \(e\) between two selected
+sources.
+For each selected source, the side \(e\) of its page has one endpoint on the base and the other at the page apex.
+By Lemma~\ref{lem:contactforms}(ii), two sources in contact through \(e\) use the same endpoint of \(e\) as the tail of their gates.
+These gates determine the check triangle, so a pair of sources gives at most one such contact.
+If all three pairs were in contact, all three gates would therefore have a common tail \(w\).
+Their heads \(z_1,z_2,z_3\) would be distinct, since equal heads would give two sources the same gate at \(w\).
+The three witness edges \(z_1z_2,z_2z_3,z_3z_1\) would form an all-red triangle, contradicting the maximality of \(O\).
+ If there is one
+contact, select its witness edge when it is dangerous, at
+weight two.
+If there are two contacts, their pairs of sources overlap because at most three sources were selected.
+Both contacts use the gate of that source corresponding to \(e\), so the three gates have a common tail \(w\), the endpoint of \(e\) on its base.
+Write \(wz_2\) for the common gate and \(wz_1,wz_3\) for the other two.
+Select the common gate \(wz_2\) when it crosses and at least
+one of \(wz_1,wz_3\) crosses.
+The heads are distinct because the three sources are edge-disjoint, and each differs from \(w\), so the rule has weight three.
+\end{enumerate}
+Figure~\ref{fig:groups} shows the common side and the shared-gate rule.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small,x=.92cm,y=.98cm]
+\begin{scope}[xshift=-3.05cm]
+\coordinate(x) at (0,1.55); \coordinate(w) at (0,-.85);
+\coordinate(b1) at (-1.5,0); \coordinate(b2) at (0,.15); \coordinate(b3) at (1.5,0);
+\draw[blueedge] (x)--(b1) (x)--(b2) (x)--(b3);
+\draw[rededge] (w)--(b1) (w)--(b2) (w)--(b3);
+\draw[blueedge,line width=1.5pt] (x) .. controls (-.72,.8) and (-.72,.12) .. (w);
+\foreach \q/\pos/\lab in {w/below/w,x/above/x,b1/left/b_1,b2/right/b_2,b3/right/b_3}
+{\node[dot] at (\q){};\node[\pos,inner sep=2pt] at (\q){$\lab$};}
+\node at (0,-1.65) {(a) Three pages sharing $wx$};
+\end{scope}
+\begin{scope}[xshift=3.05cm]
+\coordinate(w) at (0,1.45); \coordinate(z2) at (0,-.55);
+\coordinate(z1) at (-1.48,-.05); \coordinate(z3) at (1.48,-.05);
+\draw[blueedge] (w)--(z1) (w)--(z3);
+\draw[blueedge,line width=1.7pt] (w)--(z2);
+\draw[rededge] (z1)--(z2)--(z3);
+\foreach \q/\pos/\lab in {w/above/w,z1/left/z_1,z2/below/z_2,z3/right/z_3}
+{\node[dot] at (\q){};\node[\pos,inner sep=2pt] at (\q){$\lab$};}
+\node at (0,-1.65) {(b) Two contacts sharing $wz_2$};
+\end{scope}
+\end{tikzpicture}
+\caption[Two internal contacts through one group center]{Two internal contacts through the same group center.
+In (a), the free pages \(wb_i x\) of the three sources \(wb_i z_i\), for \(i=1,2,3\), share the bold edge \(wx\), the group center.
+In (b), the check triangles \(wz_1z_2\) and \(wz_2z_3\) share the bold gate \(wz_2\).
+The rule of weight three selects \(wz_2\) when it crosses and at least one of \(wz_1,wz_3\) crosses.
+}
+\label{fig:groups}
+\end{figure}
+Every assigned dangerous triangle is met.
+ An unselected source
+in the group supplies its crossing gate.
+ A remaining one-gate
+check is met by step 1.
+ For a remaining two-gate check neither
+source is private.
+ If \(f\ne e\), step 2 applies, and if
+\(f=e\), both sources are selected in the group and step 3
+applies.
+
+For \(d\ge3\), adding \(9\) for the center to the total rule weight gives at most \(9+8(d-3)+3\cdot4+3=8d\).
+ For \(d=2\), the
+maximum remaining degree was two, so each nonprivate source
+has at most one possible partner on its other side.
+ A fixed pair
+of sources determines at most one contact on that side, since its
+two gates determine the triangle.
+ Thus the cost in step 2 is at most two for each nonprivate source.
+ An internal contact costs two and both
+sources are nonprivate, so charge one to each.
+ A private
+source costs three in step 1 and has no two-gate contacts.
+Thus the total including the center is at most \(9+2\cdot3=15\le16\).
+A singleton group has no assigned two-gate contact, since the
+remaining pages have no common sides.
+ Only the rules for private sources with pages in \(L\) remain.
+For \(f\in\mathcal H_L\), let \(n_f\) be the number of these sources with hinge \(f\).
+If \(n_f=1\), keep the weight-three rule.
+ Otherwise, select \(f\)
+when its endpoints have the same color; this rule has weight four.
+In either case, the weight is at most \(n_f+2\).
+Each of the \(b\) private sources is counted once, so \(\sum_{f\in\mathcal H_L}n_f=b\).
+The total weight over the edges in \(\mathcal H_L\) is therefore at most \(b+2j\).
+Each singleton group contributes \(9=8+1\) for its center.
+Adding the bounds for the three group sizes gives \eqref{eq:groupprice}.
+\end{proof}
+
+\begin{proposition}
+\label{pr:colorcover}
+There are covers \(C_{\rm col}\) and \(C_{\rm reg}\) such that
+\begin{equation}
+8|C_{\rm col}|+6|C_{\rm reg}|+8h+9y
+ \le30k+6a+12p+\lambda+b+2j. \label{eq:cutnew}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Choose \(C_{\rm reg}\) and the boundary rule list together as in
+Lemma~\ref{lem:boundarymatch}.
+Fix a vertex coloring \(\chi\) and let \(C(\chi)\) be the union of the edges selected by the four lists of rules.
+These are the initial rules, the rules for the gates of sources without a free page, the boundary rules, and the group rules.
+Suppose that a triangle \(J\) avoids \(C(\chi)\).
+Lemma~\ref{simp:spine} implies that \(J\) contains no position spine, and every edge of \(E(J)\cap B\) crosses \(\chi\) because the initial rules select all noncrossing edges of \(B\).
+Every triangle has a noncrossing edge, so \(E(J)\nsubseteq B\).
+For a source without a free page, the initial rules take its noncrossing gates and the additional gate rules take its crossing gates, so \(J\) contains none of them.
+
+If \(J\notin\operatorname{Tri}(H)\), these properties make \(J\) a boundary triangle, as shown in Section~\ref{sec:boundary-filter}.
+Both protected edges belong to \(E(J)\cap B\), so both cross and the boundary rules meet \(J\).
+
+If \(J\in\operatorname{Tri}(H)\), it is either all-blue or one-red.
+An all-blue triangle and a one-red triangle on a selected base both lie entirely in \(B\), so \(J\) must have one red edge outside the selected bases.
+Thus \(J\) is a check triangle and its two blue edges cross, so the group rules meet it.
+Both cases contradict the choice of \(J\), proving that \(C(\chi)\) is a cover for every \(\chi\).
+Lemma~\ref{lem:localcount} therefore gives a cover \(C_{\rm col}\) with
+\[
+8|C_{\rm col}|\le 4(3k+3a+p)+8(p-s-h)+
+ W_\partial+W_{\mathcal T}.
+\]
+ Substituting
+\eqref{eq:bdnew} and \eqref{eq:groupprice} gives
+\begin{align*}
+ 8|C_{\rm col}|+6|C_{\rm reg}|+8h+9y
+ &\le4(3k+3a+p)+8(p-s-h)+18k-6a\\
+ &\qquad{}+8s+\lambda+b+2j+8h\\
+ &=30k+6a+12p+\lambda+b+2j.
+\end{align*}
+\end{proof}
+
+\section{A cover from page replacements}
+\label{sec:replacement}
+We keep the free pages, groups, and hinges of the original configuration.
+The next cover is chosen so that a triangle it misses would allow us
+to replace sources by free pages and enlarge \(P\).
+\begin{lemma}\label{lem:page-cover}
+There is a cover \(C_{\rm page}\) with
+\begin{equation}
+ |C_{\rm page}|+\lambda+h+b\le 3\ell+j. \label{eq:carnew}
+\end{equation}
+\end{lemma}
+\begin{proof}
+\par\smallskip\noindent\textit{The candidate cover.}
+Let \(S\) be the sources of the pages in \(L\), and let \(Q_{\ge2}\) be the repeated sources.
+For each \(q\in S\cup Q_{\ge2}\), fix a candidate apex set \(X_q^0\subseteq X(q)\), taking \(X_q^0=X(q)\) for \(q\in S\) and \(|X_q^0|=2\) for \(q\in Q_{\ge2}\).
+For a source \(q\in S\) with source apex \(z\) and page apex \(x\), put \(\Delta_q=\{zx\}\cap E(G)\).
+ Set
+\[
+ \begin{aligned} C_0&=\left(E(K)\setminus\bigcup_{q\in S\cup Q_{\ge2}}\operatorname{gates}(q)\right)\cup\bigcup_{q\in S}\Delta_q,\\ D_0&=\{q\in Q_{\ge2}:\operatorname{gates}(q)\cap C_0\ne\varnothing\}. \end{aligned}
+\]
+Two distinct sources \(q,r\in Q_{\ge2}\setminus D_0\) are \emph{reciprocal} if they have the same source apex, \(X_q^0\) is the set of endpoints of the base of \(r\), and \(X_r^0\) is the set of endpoints of the base of \(q\).
+ Such a pair has disjoint base
+endpoint sets, since an apex cannot be its own base endpoint.
+The four edges between the two bases are free blue sides, and the
+four edges to the source apex are gates.
+ These five vertices form
+a \(K_5\).
+ Since the candidate apices of either source determine the other source's base, each source belongs to at most one reciprocal pair.
+ Choose one
+source per pair to form \(D_{\mathrm{rep}}\), and set
+\[
+ C_{\rm page}=C_0\cup\bigcup_{q\in D_0\cup D_{\mathrm{rep}}}\operatorname{gates}(q).
+\]
+Adding gates costs at most one per member of \(D_0\) and two per
+member of \(D_{\mathrm{rep}}\).
+ Since \(2|D_{\mathrm{rep}}|\le h-|D_0|\), this is at most
+\(h\).
+ Removing the gates \(\operatorname{gates}(q)\) for \(q\in S\cup Q_{\ge2}\) from \(E(K)\)
+leaves \(3\ell-2(h+\lambda)\) edges.
+Among the \(\lambda\) sets \(\Delta_q\) with \(q\in S\), those from the \(b\) private sources have union \(\mathcal H_L\), of size \(j\).
+ Thus \(|C_0|\le3\ell-2h-\lambda-(b-j)\), and consequently
+\[
+ |C_{\rm page}|\le |C_0|+h
+ \le 3\ell-h-\lambda-(b-j).
+\]
+
+\par\smallskip\noindent\textit{Usable apex sets.}
+To prove coverage, suppose \(J\) avoids this fixed set.
+ Since
+\(E(A)\) is included, \(J\) lies in \(H\).
+ Its occupied edges
+are omitted gates of sources in \(S\cup Q_{\ge2}\), with at most one gate
+per source because all selected bases are covered.
+ Orient them
+as \(a_i\to z_i\), where the corresponding source is
+\(q_i=a_i b_i z_i\) with base \(a_i b_i\).
+ For each met source \(q_i\), put \(X_i=X_{q_i}^0\setminus V(J)\).
+ An apex differs from both endpoints
+of its gate, so only the third vertex of \(J\) could be deleted from a source's set.
+ A source in \(S\) loses no
+apex, since otherwise its opposite edge \(z_i x_i\) belongs
+to \(J\) and is in \(\Delta_{q_i}\).
+ A repeated source retains at least
+one apex.
+ All remaining pages avoid \(J\).
+
+The only collisions between these pages are the common-tail and
+common-head patterns of Lemma~\ref{lem:arrows}.
+ Two pages of \(L\)
+are edge-disjoint.
+ In the common-head pattern, a page from \(L\)
+also cannot collide with a repeated-base page.
+ Such a collision would
+give the first page's opposite edge \(z_i b_j\), which is a gate
+of the repeated source.
+ This would put the repeated source in
+\(D_0\) and both its gates in the cover.
+The two possible page collisions are illustrated in Figure~\ref{fig:carrier}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small,>=Stealth]
+\begin{scope}[xshift=-2.9cm]
+\coordinate (a) at (0,0);\coordinate (x) at (0,1.45);
+\coordinate (b1) at (-1.48,.98);\coordinate (b2) at (1.48,.98);
+\coordinate (z1) at (-1.0,-.95);\coordinate (z2) at (1.0,-.95);
+\draw[auxedge] (z1)--(z2);
+\draw[blueedge,->] (a)--(z1);\draw[blueedge,->] (a)--(z2);
+\draw[rededge] (b1)--(a)--(b2);
+\draw[blueedge] (b1)--(x)--(b2);\draw[blueedge,line width=1.6pt] (a)--(x);
+\foreach \v/\lab/\pos in {a/a/left,x/y_i=y_j/above,b1/b_i/left,b2/b_j/right,z1/z_i/below left,z2/z_j/below right}{
+\node[dot] at (\v) {};\node[\pos,inner sep=2pt] at (\v) {$\lab$};}
+\node at (0,-1.75) {(a) Common tail $a_i=a_j=a$};
+\end{scope}
+\begin{scope}[xshift=2.9cm]
+\coordinate (u) at (-1.05,.35);\coordinate (v) at (1.05,.35);
+\coordinate (t) at (0,1.45);\coordinate (b1) at (-1.05,-.95);\coordinate (b2) at (1.05,-.95);
+\draw[blueedge,line width=.7pt] (u)--(v);\draw[blueedge,->] (u)--(t);\draw[blueedge,->] (v)--(t);
+\draw[rededge] (u)--(b1);\draw[rededge] (v)--(b2);
+\draw[blueedge] (u)--(b2);\draw[blueedge,preaction={draw=white,line width=3pt}] (v)--(b1);
+\draw[blueedge,line width=1.6pt] (b1)--(b2);
+\foreach \q/\lab/\pos in {u/a_i/left,v/a_j/right,t/z_i=z_j/above,b1/b_i=y_j/below left,b2/b_j=y_i/below right}{
+\node[dot] at (\q) {};\node[\pos,inner sep=2pt] at (\q) {$\lab$};}
+\node at (0,-1.75) {(b) Common head $z_i=z_j$};
+\end{scope}
+\end{tikzpicture}
+\caption[Collisions of blue sides]{The two possible collisions of blue sides, with the common edge in bold.
+Arrows are the occupied gates \(a_i z_i,a_j z_j\) of \(J\).
+The other source gates \(b_i z_i,b_j z_j\) are omitted.
+In (a), the third edge of \(J\) is gray because its color is unspecified.
+In (b), the triangles lie in \(H\), so Lemma~\ref{lem:arrows} forces \(a_i a_j\) to be blue.
+Crossings without a dot are not vertices.
+}
+\label{fig:carrier}
+\end{figure}
+
+\par\smallskip\noindent\textit{Disjoint replacement pages.}
+We now choose an apex from each remaining set \(X_i\).
+ Each set is nonempty.
+There is at most one pair of gates with a common tail: two such pairs
+with different tails would require four gates, whereas three gates with
+the same tail cannot lie in a triangle.
+ Reversing all arrows gives the
+same conclusion for a common head.
+ Distinct gates cannot have both the
+same tail and the same head, so the two pairs, when present, are distinct.
+
+A common-tail pair loses no apex.
+ Indeed, the only possible deleted
+apex would make a free side of one page equal to the other source's
+occupied gate.
+If both sources in the common-tail pair met by \(J\) are single, then both lie in \(S\),
+so their pages belong to \(L\) and are edge-disjoint.
+ Otherwise at least one set has two apices,
+so we can choose different apices on the pair.
+
+For a common-head pair, the only forbidden choice is
+\(y_i=b_j,\ y_j=b_i\).
+ The earlier argument rules out this common-head collision whenever
+one of the sources lies in \(S\).
+ For two repeated sources, the sets cannot
+both be forced to these singletons: their deleted apices would then
+be \(a_j,a_i\), respectively, and their original sets would be the
+endpoint sets of each other's bases.
+ They would be a reciprocal pair,
+so the cover would contain both gates of one of them.
+ Thus the
+common-head pair also has an admissible choice.
+
+If at most one of the two types of pair occurs, satisfy any resulting
+constraint and choose arbitrarily in the remaining sets.
+
+ Suppose now that both types
+occur.
+First choose distinct apices for the two sources with a common tail.
+ The common-head pair has a source
+outside the common-tail pair.
+ Together the two pairs use all three
+edges of \(J\), so all these edges are occupied.
+ Consequently no apex
+has been removed from any set: a page with its apex on \(J\) would
+use an occupied edge as a free side.
+
+If the remaining source is single, take its unique apex, since a common-head collision has already been ruled out in this case.
+If it is repeated, both candidates are still available, so choose one different from the endpoint of its partner's base outside \(J\).
+This choice avoids the forbidden common-head pair and preserves the two choices on the common-tail pair.
+ All possible
+collisions have been excluded, so the chosen pages are pairwise
+edge-disjoint.
+
+\par\smallskip\noindent\textit{The residual packing exchange.}
+Put
+\[
+\begin{aligned}
+ D_J&=\{q\in Q:E(q)\cap E(J)\ne\varnothing\},\\
+ I&=\{a_i b_i y_i:q_i\in D_J\},\\
+ P'&=(P\setminus D_J)\cup I\cup\{J\}.
+\end{aligned}
+\]
+Since every occupied edge of \(J\) is a gate of a source in \(S\cup Q_{\ge2}\), we have \(D_J=D_Q(J)=D_P(J)\subseteq Q\).
+The chosen pages in \(I\) are pairwise edge-disjoint and avoid \(J\).
+The pages use
+only free sides and the removed bases, and \(J\) avoids the
+retained packing.
+Apply Lemma~\ref{lem:exchange-levels}(b) with \(D_J\) as the family of removed sources.
+The resulting packing \(P'\) has size \(m+1\).
+Its number of one-red triangles is \(p+1\) if \(J\) is one-red and \(p\) if \(J\) is all-blue.
+ Either case contradicts lexicographic maximality.
+\end{proof}
+
+\section{A covering lemma for marked packings}
+\label{sec:augmentation}
+By a \emph{tetrahedron} we mean a copy of \(K_4\).
+ Opposite edges have no common
+endpoint.
+ Each face contains precisely one edge from a specified
+opposite pair.
+
+\begin{definition}
+\label{def:mark}
+Let \(N\) be a packing in a finite simple graph \(F\).
+All marks below are subgraphs of \(F\).
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Let \(\mathcal M\) be a family of pairwise edge-disjoint
+triangles.
+ Each \(M\in\mathcal M\) has exactly one edge in
+\(E(N)\).
+ This edge is its spine, and its unique containing
+triangle \(T\in N\) is its owner.
+\item Let \(\mathcal U\) be a family of pairwise edge-disjoint
+tetrahedra.
+For each \(U\in\mathcal U\), the intersection \(E(U)\cap E(N)\) is the edge set of one face \(T\in N\), the owner of \(U\).
+Specify an opposite pair in \(U\), both edges outside
+\(E(\mathcal M)\).
+\end{enumerate}
+The members of \(\mathcal M\) and \(\mathcal U\) are called marks, with total number
+\(\beta=|\mathcal M|+|\mathcal U|\).
+ An edge belongs to at most
+one mark of each type.
+ A triangle mark meets a tetrahedral
+mark in at most one edge, since two shared edges would make
+it a face containing one of the specified edges.
+\end{definition}
+
+\begin{lemma}
+\label{lem:augmentation}
+With \(n=|N|\), there are a cover \(C\subseteq E(F)\) and
+a packing \(R\) in \(F\) with
+\[
+ |C|+9n+\beta\le12|R|.
+\]
+In particular,
+\begin{equation}
+ \tau(F)+9n+\beta\le12\nu(F).\label{eq:d}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Keep \(F\) fixed.
+Discarding a mark means removing it from the retained family; no edge is deleted from \(F\).
+Let \(\mathcal D=\mathcal M\cup\mathcal U\) be the family of original marks, and write \(A_d\) and \(o(d)\) for the edge set and original owner of a mark \(d\), respectively.
+Among all packings \(R\) and subfamilies \(\mathcal D'\subseteq\mathcal D\)
+valid for \(R\), write \(\mathcal M',\mathcal U'\) for the two retained
+mark families and choose a configuration maximizing
+\[
+       \bigl(9|R|+\beta',\,|R|\bigr),
+       \qquad \beta'=|\mathcal D'|=|\mathcal M'|+|\mathcal U'|,
+\]
+in lexicographic order.
+ Retained marks keep their original owners,
+spines, and specified opposite pairs, and satisfy
+Definition~\ref{def:mark} with respect to \(R\).
+There are finitely many choices, and \(N\) with all its original
+marks is admissible.
+ Hence, writing \(r=|R|\),
+\begin{equation}
+                9n+\beta\le9r+\beta'. \label{eq:markedscore}
+\end{equation}
+From now on consider only the retained marks.
+ Call edges in
+\(E(R)\) occupied and all other edges free.
+
+\paragraph{Marks lost in an augmentation}
+Suppose \(X\subseteq R\) has size \(f\), and a packing \(I\) of
+\(f+1\) triangles avoids \(E(R\setminus X)\).
+ Set
+\(R^+=(R\setminus X)\cup I\).
+ Discard every retained mark whose
+owner lies in \(X\), and every remaining mark meeting \(E(I)\).
+ Thus
+\[
+ \mathcal D^+=\{d\in\mathcal D':o(d)\notin X,
+                    \ A_d\cap E(I)=\varnothing\},\qquad
+ \beta^+=|\mathcal D^+|.
+\]
+The surviving marks are valid for \(R^+\).
+ Indeed, each keeps its
+owner in \(R\setminus X\), all its occupied edges lie on that
+owner, and it avoids every edge of \(I\).
+ Thus its intersection
+with \(E(R^+)\) is exactly its intersection with \(E(R)\):
+\[
+ A_d\cap E(R^+)=A_d\cap E(R)\qquad(d\in\mathcal D^+).
+\]
+The marks remain subgraphs of \(F\); same-type disjointness and the
+specified-pair conditions are inherited.
+ Thus the new configuration is
+valid, with \(\mathcal D^+\subseteq\mathcal D\).
+
+If at most nine marks are discarded and \(\beta^+\) remain, then
+\[
+ |R^+|=r+1,\qquad \beta'\le\beta^++9,
+ \qquad 9r+\beta'\le9|R^+|+\beta^+.
+\]
+This contradicts the lexicographic maximality of \((9r+\beta',r)\), so every such augmentation discards at least ten marks.
+To bound discarded marks with retained owners, it suffices to count
+incidences with free edges of \(I\): any occupied edge of such a
+mark is on its retained owner and cannot belong to \(I\).
+ The number of
+such discarded marks is at most
+\[
+ \sum_{e\in E(I)\setminus E(R)}
+ |\{d\in\mathcal D':o(d)\notin X,\ e\in A_d\}|.
+\]
+Every discarded mark whose owner is retained contains a free edge
+of \(I\), so the sum counts it at least once.
+
+\paragraph{At most one retained mark per owner}
+
+An owner has at most three marks.
+ Its triangle marks have
+distinct spines.
+ It has at most one tetrahedral mark, and
+then one edge of the owner is specified in that mark, leaving
+at most two triangle-mark spines.
+If \(T\) owns at least two marks, choose any two distinct marks owned by \(T\).
+If the two chosen marks are triangles, take those triangles as \(I\).
+Otherwise they are a triangle mark \(M\) and a tetrahedral mark \(U\), since \(T\) owns at most one tetrahedral mark.
+Take \(M\) and a face of \(U\) avoiding the spine of \(M\) as the two members of \(I\).
+This face differs from \(T\), meets \(T\) in exactly one edge, and avoids \(M\) because the spine is the only edge common to \(M\) and \(U\).
+In both cases set \(X=\{T\}\).
+Each inserted triangle has two free edges, both in its supplying mark.
+The supplying mark has owner \(T\), which is removed.
+Since marks of each type are pairwise edge-disjoint, a free edge in that mark can belong to at most one mark of the other type and to no other mark of its own type.
+Thus each of the four free edges accounts for at most one discarded mark whose owner is retained.
+At most three marks have owner \(T\), so at most \(3+4=7\) marks are discarded.
+This augmentation contradicts the extremal choice.
+ Thus each
+owner has at most one retained mark.
+
+\paragraph{The candidate cover}
+
+Take all three edges of each triangle of \(R\) that owns no retained mark.
+For a triangle mark, take its spine.
+ Also take the edge, if present,
+joining the two vertices opposite the spine, one in the owner and
+one in the mark.
+ For a tetrahedral mark, take the specified opposite
+pair.
+ The resulting candidate set \(C\) has size at most
+\(3(r-\beta')+2\beta'=3r-\beta'\).
+Suppose that a triangle \(J\) avoids \(C\), and let \(X\) consist of
+the members of \(R\) met by \(J\).
+ Since every member of \(R\)
+is hit by \(C\), \(J\notin R\).
+ Distinct triangles share at
+most one edge, so \(f=|X|\) is the number of occupied edges
+of \(J\), with \(0\le f\le3\).
+ Every member of \(X\) has
+a mark.
+ Choose a replacement \(R_T\) for each \(T\in X\).
+For a triangle mark, take \(R_T\) to be the mark itself.
+ It avoids \(J\) by Lemma~\ref{lem:twofaces}, since
+\(J\) avoids the spine and the opposite edge.
+ For a
+tetrahedral mark, write the owner as \(abz\) and its specified
+pair as \(ab,zx\).
+ Relabel \(a,b\) so that \(J\) meets the owner
+at \(az\).
+ It meets only one edge of the tetrahedron, since
+two would give a face containing one of the specified edges.
+ Use \(R_T=bzx\)
+as the replacement.
+ It avoids \(J\) and meets \(E(R)\) only on
+\(bz\).
+ In either case the replacement has two free edges contained
+in its mark.
+The replacement for a tetrahedral mark is shown in Figure~\ref{fig:sideways}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \n/\paneltitle in {0/Owner $abz$,1/Specified edges,2/Replacement $bzx$}{
+ \begin{scope}[xshift=\n*3.7cm]
+ \coordinate (a) at (-1.03,1.25);\coordinate (b) at (1.03,1.25);
+ \coordinate (z) at (0,-.3);\coordinate (x) at (0,.68);
+ \draw[auxedge] (a)--(z)--(b) (a)--(x)--(b);
+ \draw[auxedge] (a)--(b) (z)--(x);
+ \ifcase\n
+   \draw[draw=teal!72!black,line width=1.3pt] (a)--(z)--(b)--cycle;
+ \or
+   \draw[draw=violet!84!black,dashed,line width=1.3pt] (a)--(b) (z)--(x);
+ \or
+   \draw[draw=teal!72!black,line width=1.3pt] (z)--(b)--(x)--cycle;
+ \fi
+ \foreach \v/\p in {a/above left,b/above right,z/below,x/above}{\node[dot] at (\v) {};\node[\p,inner sep=1.6pt] at (\v) {$\v$};}
+ \node at (0,-1.02) {\paneltitle};
+ \end{scope}}
+\end{tikzpicture}
+\caption[A sideways replacement in a tetrahedron]{The solid teal triangles show the owner \(abz\) and its replacement \(bzx\).
+The dashed violet edges in the middle panel are the specified opposite pair \(ab,zx\).
+If \(J\) avoids this pair and contains \(az\), then \(az\) is its only edge in the tetrahedron.
+Hence \(bzx\) is edge-disjoint from \(J\).
+The edges \(bx\) and \(az\) are opposite, and \(zx\notin E(\mathcal M')\).
+}
+\label{fig:sideways}
+\end{figure}
+
+Replacements from marks of the same type are edge-disjoint.
+Consider a triangle mark \(M\) with owner \(T'\in X\) and
+a tetrahedral replacement \(bzx\) from a mark \(U\) with owner \(T=abz\in X\)
+different from \(T'\).
+ They cannot meet at \(zx\) because it is a specified edge, or at
+\(bz\) because it belongs to the owner \(T\) rather than \(T'\).
+If \(M\) uses \(bx\), its spine is another edge meeting \(bx\)
+at a vertex, so \(T'\) contains \(b\) or \(x\).
+ The triangle \(T'\) has at most one vertex in \(U\).
+ Otherwise
+the edge joining two of its vertices in \(U\) would belong to
+\[
+ E(T')\cap E(U)\subseteq E(R)\cap E(U)=E(T),
+\]
+contrary to \(T'\ne T\) and the edge-disjointness of the packing.
+Thus \(T'\) contains neither \(a\) nor \(z\).
+ Every edge of
+\(J\) has an endpoint in \(\{a,z\}\), because \(J\) contains
+\(az\).
+ This contradicts \(T'\in X\).
+
+The replacements together with \(J\) form the packing
+\(I=\{J\}\cup\{R_T:T\in X\}\), which has size \(f+1\) and avoids \(E(R\setminus X)\).
+ At most \(f\)
+marks have removed owners.
+ Each of the two free edges per
+replacement can discard at most one further mark, and each of
+the \(3-f\) free edges of \(J\) can discard at most two.
+The total is at most \(f+2f+2(3-f)=6+f\le9\).
+This includes \(f=0\) with \(I=\{J\}\).
+ The resulting augmentation
+contradicts the extremal choice.
+ Thus \(C\) is a triangle cover of \(F\).
+Combining its size bound with \eqref{eq:markedscore} gives
+\[
+                  |C|+9n+\beta\le |C|+9r+\beta'\le12r,
+\]
+as required.
+\end{proof}
+
+\begin{corollary}
+\label{cor:mark-cover}
+There is a cover \(C_{\rm mark}\) of \(G\) with
+\begin{equation}
+ |C_{\rm mark}|+2a+p+j\le4k+6\eta. \label{eq:booknew}
+\end{equation}
+\end{corollary}
+\begin{proof}
+Use \(N=K\) in Lemma~\ref{lem:augmentation}.
+ Let \(\mathcal M\)
+be the roots with exactly one edge in \(E(K)\), and set
+\(c_1=|\mathcal M|\).
+ These marks are edge-disjoint because they are
+roots, and each spine has a unique owner in the packing \(K\).
+For each \(f\in\mathcal H_L\), choose a page in \(L\) whose source is private and whose hinge is \(f\).
+ At such a page \(v_1v_2x\)
+with source \(v_1v_2z\), the four vertices form a tetrahedron.
+The three edges of \(v_1v_2z\) are its occupied edges.
+ The
+two blue sides are free, and the unselected red hinge \(zx\)
+is also free.
+ Specify \(v_1v_2,zx\) as its opposite pair.
+ Both
+are red, so they avoid all triangle marks, whose edges lie
+in \(E(O)\).
+
+These tetrahedra are edge-disjoint.
+ Their occupied edges
+come from disjoint sources, their free blue sides from
+the pairwise disjoint pages in \(L\), and their free red
+edges from distinct hinges.
+ The three classes are disjoint.
+Thus \(n=\ell\), \(\beta=c_1+j\) in Lemma~\ref{lem:augmentation}.
+
+Every root meets \(K\), since a root avoiding \(K\) would be an
+all-blue triangle in \(H\) that could enlarge \(P\) at fixed
+\(p\).
+ There are \(a+2p+3(m-p)=3\ell-2a-p\) occupied blue
+edges, partitioned among the roots.
+ Counting occupied blue edges in the roots gives
+\(c_1+2(k-c_1)\le3\ell-2a-p\).
+ Rearranging gives
+\(2k+2a+p\le3\ell+c_1\).
+Lemma~\ref{lem:augmentation} and \(|R|\le k\) give
+\(|C_{\rm mark}|+9\ell+c_1+j\le12k\).
+ Hence
+\[
+\begin{aligned}
+ (|C_{\rm mark}|+2a+p+j)+2k+6\ell
+ &\le |C_{\rm mark}|+9\ell+c_1+j\\
+ &\le12k=(4k+6\eta)+2k+6\ell.
+\end{aligned}
+\]
+Cancel the common terms to obtain \eqref{eq:booknew}.
+\end{proof}
+
+\section{Proof of the main theorem}
+\label{sec:final}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+If \(k=\nu(G)=0\), then \(G\) has no triangle and \(O=C=\varnothing\) satisfies the theorem.
+For \(k>0\), consider the five triangle covers \(C_{\rm res},C_{\rm reg},C_{\rm col},C_{\rm page},C_{\rm mark}\) constructed above.
+
+The four inequalities are
+\[
+\begin{aligned}
+ |C_{\rm res}|+p &\le3\ell+h+y,\\
+ 8|C_{\rm col}|+6|C_{\rm reg}|+8h+9y
+ &\le30k+6a+12p+\lambda+b+2j,\\
+ |C_{\rm page}|+\lambda+h+b &\le3\ell+j,\\
+ |C_{\rm mark}|+2a+p+j &\le4k+6\eta.
+\end{aligned}
+\]
+These are \eqref{eq:resnew}, \eqref{eq:cutnew}, \eqref{eq:carnew}, and
+\eqref{eq:booknew}, respectively.
+ Multiply by \(9,1,1,3\) and add.
+The contributions involving \(a,p,h,y,\lambda,b,j\) cancel, yielding
+\[
+ 9|C_{\rm res}|+8|C_{\rm col}|+6|C_{\rm reg}|
+       +|C_{\rm page}|+3|C_{\rm mark}|
+ \le 30\ell+42k+18\eta.
+\]
+Choose a cover \(C_*\) of minimum size among the five.
+ Their coefficients
+sum to \(27\), so \(k=\ell+\eta\) gives
+\(27|C_*|+12\eta\le72k\).
+ Since \(\eta\ge0\) and \(k=|O|\), dividing by \(9\) gives \(3|C_*|\le8|O|\).
+Since \(\tau(G)\le |C_*|\) and \(|O|=\nu(G)\), the theorem follows.
+\end{proof}
+
+\section*{Funding}
+This research received no external funding.
+
+\section*{Declaration of competing interests}
+The author declares no competing interests.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+The author used GPT-6 Astra (OpenAI) to help simplify parts of the proof.
+The author has read and checked the entire mathematical proof and takes
+full responsibility for the content of this article.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{cui-haxell-ma}
+Q. Cui, P. Haxell, W. Ma, Packing and covering triangles in planar graphs,
+\emph{Graphs Combin.} \textbf{25} (2009), no.~6, 817--824,
+\href{https://doi.org/10.1007/s00373-010-0881-5}{doi:10.1007/s00373-010-0881-5}.
+\bibitem{diestel}
+R. Diestel, \emph{Graph Theory}, 6th ed., Graduate Texts in
+Mathematics, vol.~173, Springer, Berlin, Heidelberg, 2025,
+\href{https://doi.org/10.1007/978-3-662-70107-2}{doi:10.1007/978-3-662-70107-2}.
+\bibitem{haxell}
+P. E. Haxell, Packing and covering triangles in graphs,
+\emph{Discrete Math.} \textbf{195} (1999), no.~1--3, 251--254,
+\href{https://doi.org/10.1016/S0012-365X(98)00183-6}{doi:10.1016/S0012-365X(98)00183-6}.
+\bibitem{haxell-kostochka-thomasse}
+P. Haxell, A. Kostochka, S. Thomass\'e, Packing and covering triangles in
+\(K_4\)-free planar graphs, \emph{Graphs Combin.} \textbf{28} (2012),
+no.~5, 653--662,
+\href{https://doi.org/10.1007/s00373-011-1071-9}{doi:10.1007/s00373-011-1071-9}.
+\bibitem{krivelevich}
+M. Krivelevich, On a conjecture of Tuza about packing and covering of
+triangles, \emph{Discrete Math.} \textbf{142} (1995), no.~1--3, 281--286,
+\href{https://doi.org/10.1016/0012-365X(93)00228-W}{doi:10.1016/0012-365X(93)00228-W}.
+\bibitem{tuza-original}
+Zs. Tuza, problem in the section \emph{Problems}, in
+A. Hajnal, L. Lov\'asz, V.~T. S\'os (eds.), \emph{Finite and Infinite Sets}
+(Eger, 1981), Vol.~II,
+Colloq. Math. Soc. J\'anos Bolyai, vol.~37,
+North-Holland, Amsterdam, 1984,
+\href{https://old.renyi.hu/bolyai_archivum/37-2.PDF#page=451}{p.~888}.
+\bibitem{tuza}
+Zs. Tuza, A conjecture on triangles of graphs,
+\emph{Graphs Combin.} \textbf{6} (1990), no.~4, 373--380,
+\href{https://doi.org/10.1007/BF01787705}{doi:10.1007/BF01787705}.
+\bibitem{wang}
+S. Wang, A bound below 2.8 for Tuza's conjecture,
+\href{https://arxiv.org/abs/2609.13831v1}{arXiv:2609.13831v1} (2026).
+\bibitem{yi}
+L. Yi, An improved upper bound for Tuza's conjecture via 2-colorable triangle families,
+\href{https://arxiv.org/abs/2608.23010v1}{arXiv:2608.23010v1} (2026).
+\end{thebibliography}
+\end{document}
