@@ -1,0 +1,100 @@
+name: Verify Proof & Build Preprint
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lean4-verify:
+    name: Lean 4 (zero Mathlib, -DwarningAsError)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Lean 4 via elan
+        run: |
+          TOOLCHAIN=$(cat formal/tuza_lean4/lean-toolchain)
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain "$TOOLCHAIN"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Build Tuza413 and run AxiomAudit
+        working-directory: formal/tuza_lean4
+        run: |
+          lean --version
+          lake --version
+          lake build
+          lake env lean AxiomAudit.lean | tee /tmp/axiom_audit.txt
+          test -s /tmp/axiom_audit.txt
+          ! grep -qE "sorryAx|ofReduceBool" /tmp/axiom_audit.txt
+          echo "AXIOM_AUDIT_CLEAN ($(wc -l < /tmp/axiom_audit.txt) declarations)"
+
+      - name: Verify zero forbidden tokens in Lean code
+        run: |
+          python3 - <<'EOF'
+          import pathlib, re, sys
+          proj = pathlib.Path("formal/tuza_lean4")
+          files = [proj / "Tuza413.lean", proj / "AxiomAudit.lean"] + sorted((proj / "Tuza413").glob("*.lean"))
+          hits = []
+          for f in files:
+              text = re.sub(r"/-.*?-/", "", f.read_text(encoding="utf-8"), flags=re.S)
+              for ln, line in enumerate(text.splitlines(), 1):
+                  code = re.sub(r"--.*$", "", line)
+                  if re.search(r"\b(sorry|admit|axiom|native_decide|unsafe|implemented_by|extern)\b", code):
+                      hits.append(f"{f}:{ln}: {code.strip()}")
+          if hits:
+              print("\n".join(hits))
+              sys.exit(1)
+          print(f"ZERO_FORBIDDEN_TOKENS across {len(files)} Lean files")
+          EOF
+
+  python-cert-verify:
+    name: Zero-Dependency Python Exact Rational Checker
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run independent stdlib verifier
+        run: python3 certs/verify_proof_independently.py
+
+  latex-pdf-build:
+    name: Compile Preprint PDF (pdflatex)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install TeX Live packages
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends \
+            texlive-latex-base texlive-latex-recommended texlive-latex-extra \
+            texlive-fonts-recommended texlive-science
+
+      - name: Compile tuza_413_155_preprint.tex (2 passes)
+        working-directory: docs
+        run: |
+          pdflatex -interaction=nonstopmode -halt-on-error tuza_413_155_preprint.tex
+          pdflatex -interaction=nonstopmode -halt-on-error tuza_413_155_preprint.tex
+          test -s tuza_413_155_preprint.pdf
+          if grep -E "LaTeX Warning: (Reference|Citation).*undefined|There were undefined references" tuza_413_155_preprint.log; then
+            echo "ERROR: undefined references/citations found!"
+            exit 1
+          fi
+          echo "PDF_OK: $(ls -lh tuza_413_155_preprint.pdf)"
+
+      - name: Upload compiled preprint PDF
+        uses: actions/upload-artifact@v4
+        with:
+          name: tuza_413_155_preprint
+          path: docs/tuza_413_155_preprint.pdf
+          retention-days: 90

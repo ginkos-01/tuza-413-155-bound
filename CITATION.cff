@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this preprint, Lean 4 formalization, or certificate suite in your research, please cite it using the metadata below."
+title: "Unconditionally Breaking the 8/3 Barrier for Tuza's Conjecture: A 413/155 Upper Bound and Cluster Inequality"
+authors:
+  - family-names: "Kwok"
+    given-names: "Chun"
+    alias: "Ginkos"
+type: software
+version: "1.0.0"
+date-released: "2026-12-31"
+repository-code: "https://github.com/ginkos-01/tuza-413-155-bound"
+url: "https://github.com/ginkos-01/tuza-413-155-bound"
+license: "MIT"
+keywords:
+  - "Tuza's conjecture"
+  - "triangle packing"
+  - "triangle transversal"
+  - "extremal graph theory"
+  - "Lean 4"
+  - "formal verification"
+  - "linear programming"
+  - "Farkas certificate"

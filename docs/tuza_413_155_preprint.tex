@@ -39,26 +39,27 @@
 \newcommand{\WT}{W_{\mathcal{T}}}
 
 \title[Unconditionally Breaking the $8/3$ Barrier for Tuza's Conjecture]{Unconditionally Breaking the $8/3$ Barrier for Tuza's Conjecture: A $413/155$ Upper Bound and Cluster Inequality}
-\author{Tuza $8/3$ Breakthrough Workspace}
+\author{Chun Kwok}
+\address{Hong Kong}
 \date{December 31, 2026}
 
 \begin{document}
 
 \begin{abstract}
-Let $\nuG$ be the maximum size of an edge-disjoint triangle packing in a finite simple graph $G$, let $\tauG$ be the minimum size of an edge transversal meeting every triangle of $G$, and let $\cD \ge b_\Delta(G) \ge q(G)$ denote the number of connected components (triangle clusters) of the triangle edge-intersection graph $L_\Delta(G)$. Building on Vuong's breakthrough bound $\tauG \le \frac{8}{3}\nuG$ (\texttt{arXiv:2612.12882}) and Song's cluster strengthening $27\tauG + \cD \le 72\nuG$ (\texttt{hexagon:2612.00916v1}), we unconditionally break the $8/3$ asymptotic barrier for \emph{all} finite simple graphs $G$ without introducing any new vertex-coloring rule templates. Specifically, we prove
+Let $\nuG$ be the maximum size of an edge-disjoint triangle packing in a finite simple graph $G$, let $\tauG$ be the minimum size of an edge transversal meeting every triangle of $G$, and let $\cD \ge b_\Delta(G) \ge q(G)$ denote the number of connected components (triangle clusters) of the triangle edge-intersection graph $L_\Delta(G)$. Building on Vuong's breakthrough bound $\tauG \le \frac{8}{3}\nuG$~\cite{vuong} and Song's cluster strengthening $27\tauG + \cD \le 72\nuG$~\cite{song}, we unconditionally break the $8/3$ asymptotic barrier for \emph{all} finite simple graphs $G$ without introducing any new vertex-coloring rule templates. Specifically, we prove
 \[
   155\,\tauG + 6\,\cD \;\le\; 413\,\nuG,
 \]
 implying $\tauG \le \frac{413}{155}\,\nuG \approx 2.6645161290\,\nuG < \frac{8}{3}\,\nuG$ (gap $\frac{1}{465} \approx 2.1505 \times 10^{-3}$).
 
-The proof rests on three structural results: (i) a \emph{Joint-K\"onig matching theorem} (Lemma~\ref{lem:B1}, Theorem~\ref{thm:B0}, Lemma~\ref{lem:B2}, Lemma~\ref{lem:C1}, Theorem~\ref{thm:C1}) that reintegrates all set-aside paired-root-link boundary triangles into Vuong's full bipartite graph $H_{\mathrm{all}}$, eliminating the $2u$ boundary penalty ($\Wp^{\mathrm{joint}} \le 4\muall + 4u$) and yielding $\frac{845}{317}$; (ii) an exact $P_2$-matching bound $p_2 \le b_2 + a_2$ (Lemma~\ref{lem:D1}), improving $\frac{845}{317}$ to $\frac{485}{182}$; and (iii) an exact hinge-multiplicity identity $\Dhinge = \sum_{f \in \mathcal{H}_L} \max(0, n_f - 2)$ coupled with paired-root tetrahedral marks $\mathcal{U}_{\mathrm{pair}}$ compatible with Vuong's augmentation lemma (Lemma~\ref{lem:D2}), achieving $\frac{413}{155}$. We also record two independent fallback theorems ($\frac{3058}{1147}$ and $\frac{2213}{830}$) and verify every Farkas dual identity over $\mathbb{Q}$ via a zero-dependency standard-library Python certificate checker.
+The proof rests on three structural results: (i) a \emph{Joint-K\"onig matching theorem} (Lemma~\ref{lem:B1}, Theorem~\ref{thm:B0}, Lemma~\ref{lem:B2}, Lemma~\ref{lem:C1}, Theorem~\ref{thm:C1}) that reintegrates all set-aside paired-root-link boundary triangles into Vuong's full bipartite graph $H_{\mathrm{all}}$, eliminating the $2u$ boundary penalty ($\Wp^{\mathrm{joint}} \le 4\muall + 4u$) and yielding $\frac{845}{317}$; (ii) an exact $P_2$-matching bound $p_2 \le b_2 + a_2$ (Lemma~\ref{lem:D1}), improving $\frac{845}{317}$ to $\frac{485}{182}$; and (iii) an exact hinge-multiplicity identity $\Dhinge = \sum_{f \in \mathcal{H}_L} \max(0, n_f - 2)$ coupled with paired-root tetrahedral marks $\mathcal{U}_{\mathrm{pair}}$ compatible with Vuong's augmentation lemma (Lemma~\ref{lem:D2}), achieving $\frac{413}{155}$. We also record two independent fallback theorems ($\frac{3058}{1147}$ and $\frac{2213}{830}$), formalize our new components in Lean~4, and verify every Farkas dual identity over $\mathbb{Q}$ via a zero-dependency standard-library Python certificate checker.
 \end{abstract}
 
 \maketitle
 
 \section{Introduction and Main Results}
 
-Tuza's conjecture asserts that $\tauG \le 2\nuG$ for every finite simple graph $G$, attained sharply by $K_4$ and $K_5$. Following Haxell's $66/23$ bound (1999) and rapid 2026 progress by Yi ($63/22$), Wang ($165/59$), Hughes ($81/29$), and Vuong ($8/3$, \texttt{arXiv:2612.12882}), Song (\texttt{hexagon:2612.00916v1}) proved $27\tauG + \cD \le 72\nuG$ globally and obtained bounds strictly below $8/3$ on paired-link-free ($u = 0$) regimes, compressing the general $u > 0$ barrier to the $6u - 6u = 0$ boundary-weight cancellation in Vuong's Lemma~3.4 (\texttt{lem:boundarymatch}).
+Tuza's conjecture~\cite{tuza} asserts that $\tauG \le 2\nuG$ for every finite simple graph $G$, attained sharply by $K_4$ and $K_5$. Following Haxell's $66/23$ bound~\cite{haxell} and rapid 2026 progress by Yi ($63/22$)~\cite{yi}, Wang ($165/59$)~\cite{wang}, Hughes ($81/29$)~\cite{hughes}, and Vuong ($8/3$)~\cite{vuong}, Song~\cite{song} proved $27\tauG + \cD \le 72\nuG$ globally and obtained bounds strictly below $8/3$ on paired-link-free ($u = 0$) regimes, compressing the general $u > 0$ barrier to the $6u - 6u = 0$ boundary-weight cancellation in Vuong's Lemma~3.4 (\texttt{lem:boundarymatch}).
 
 \begin{theorem}[Main Theorem]\label{thm:main}
 Every finite simple graph $G$ satisfies
@@ -307,7 +308,7 @@ A self-contained, dependency-free Lean~4 formalization (zero Mathlib, compiled u
   \item \texttt{LemmaB0C1\_JointKonig.lean} ($12$ theorems): non-vacuous \texttt{E1Maximality} and \texttt{E2Maximality} predicates parameterized over valid packings, yielding Theorem~\ref{thm:B0}, all four exclusion clauses of Lemma~\ref{lem:C1}, the Lemma~3.3 four-for-three distinctness of unpaired roots in $M_0$, the switch cardinalities and K\"onig boundary weight of Theorem~\ref{thm:C1}, and $\tpair \ge \fpair - u$.
 \end{enumerate}
 
-\noindent\textbf{Scope and upstream inputs.} Upstream results from Vuong (\texttt{arXiv:2612.12882}: Lemmas~2.3, 3.3, 5.2, 6.1, 7.2, Proposition~5.3, Corollary~7.3) and Song (\texttt{hexagon:2612.00916v1}: Lemma~3.1, Theorems~4.2 and~5.1, Section~5.2) are passed as explicit \texttt{structure} hypotheses rather than global axioms, and are not themselves formalized in Lean~4 here. Likewise, the general-graph embedding of the unbranched path in Lemma~\ref{lem:B2} (whose $t = 3$ core is proved symbolically above) and the graph-level construction of the replacement packings fed into \texttt{E1Maximality} in Lemma~\ref{lem:C1} are audited computationally alongside their natural-language proofs.
+\noindent\textbf{Scope and upstream inputs.} Upstream results from Vuong~\cite{vuong} (Lemmas~2.3, 3.3, 5.2, 6.1, 7.2, Proposition~5.3, Corollary~7.3) and Song~\cite{song} (Lemma~3.1, Theorems~4.2 and~5.1, Section~5.2) are passed as explicit \texttt{structure} hypotheses rather than global axioms, and are not themselves formalized in Lean~4 here. Likewise, the general-graph embedding of the unbranched path in Lemma~\ref{lem:B2} (whose $t = 3$ core is proved symbolically above) and the graph-level construction of the replacement packings fed into \texttt{E1Maximality} in Lemma~\ref{lem:C1} are audited computationally alongside their natural-language proofs.
 
 \section*{Declaration of AI Assistance}
 AI systems assisted with literature auditing, primal--dual LP certification, exhaustive combinatorial checks, drafting, and Lean~4 formalization. All machine-checked certificates (\texttt{formal/tuza\_lean4/}, \texttt{certs/unconditional\_below\_8\_3\_cert.json}, and \texttt{certs/verify\_proof\_independently.py}) are deterministic, self-contained, and independently reproducible.

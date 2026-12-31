@@ -1,5 +1,8 @@
 # Unconditionally Breaking the $8/3$ Barrier for Tuza's Conjecture ($413/155$)
 
+[![Verify Proof & Build Preprint](https://github.com/ginkos-01/tuza-413-155-bound/actions/workflows/verify.yml/badge.svg)](https://github.com/ginkos-01/tuza-413-155-bound/actions/workflows/verify.yml)
+**Author:** Chun Kwok (郭鎮 / Ginkos) · **License:** MIT (code) / CC-BY-4.0 (preprint)
+
 This repository accompanies the preprint [docs/tuza_413_155_preprint.tex](docs/tuza_413_155_preprint.tex) proving an **unconditional** sub-$8/3$ upper bound and cluster inequality for Tuza's conjecture across **all finite simple graphs $G$**, without introducing any new vertex-coloring rule templates:
 
 $$155\,\tau(G) + 6\,c_\Delta(G) \;\le\; 413\,\nu(G) \quad\Longrightarrow\quad \tau(G) \;\le\; \frac{413}{155}\,\nu(G) \;\approx\; 2.6645161290\,\nu(G) \;<\; \frac{8}{3}\,\nu(G)$$
@@ -110,3 +113,19 @@ config/                             # Experiment configuration
 ## Declaration of AI Assistance
 
 AI systems assisted with literature auditing, primal–dual LP certification, exhaustive combinatorial checks, drafting, and Lean 4 formalization. Every proof step, certificate, and verification script is deterministic, self-contained, and independently reproducible.
+
+---
+
+## Citation
+
+Machine-readable citation metadata is provided in [CITATION.cff](CITATION.cff) (CFF 1.2.0):
+
+```bibtex
+@misc{kwok2026tuza413,
+  author       = {Kwok, Chun},
+  title        = {Unconditionally Breaking the $8/3$ Barrier for Tuza's Conjecture: A $413/155$ Upper Bound and Cluster Inequality},
+  year         = {2026},
+  howpublished = {\url{https://github.com/ginkos-01/tuza-413-155-bound}},
+  note         = {Lean 4.37.1 formalization and exact rational Farkas certificates (v1.0.0)}
+}
+```
