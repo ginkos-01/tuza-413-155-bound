@@ -1,18 +1,23 @@
-# Unconditionally Breaking the $8/3$ Barrier for Tuza's Conjecture ($413/155$)
+# Unconditionally Breaking the $8/3$ Barrier for Tuza's Conjecture ($365/137$)
 
 [![Verify Proof & Build Preprint](https://github.com/ginkos-01/tuza-413-155-bound/actions/workflows/verify.yml/badge.svg)](https://github.com/ginkos-01/tuza-413-155-bound/actions/workflows/verify.yml)
-**Author:** Chun Kwok (郭鎮 / Ginkos) · **License:** MIT (code) / CC-BY-4.0 (preprint)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25836122.svg)](https://doi.org/10.5281/zenodo.25836122)
 
-This repository accompanies the preprint [docs/tuza_413_155_preprint.pdf](docs/tuza_413_155_preprint.pdf) ([LaTeX source](docs/tuza_413_155_preprint.tex)) proving an **unconditional** sub-$8/3$ upper bound and cluster inequality for Tuza's conjecture across **all finite simple graphs $G$**, without introducing any new vertex-coloring rule templates:
+**Author:** Chun Kwok (郭鎮 / Ginkos) · **License:** MIT (code) / CC-BY-4.0 (preprint) · **Zenodo DOI:** [`10.5281/zenodo.25836122`](https://doi.org/10.5281/zenodo.25836122)
 
-$$155\,\tau(G) + 6\,c_\Delta(G) \;\le\; 413\,\nu(G) \quad\Longrightarrow\quad \tau(G) \;\le\; \frac{413}{155}\,\nu(G) \;\approx\; 2.6645161290\,\nu(G) \;<\; \frac{8}{3}\,\nu(G)$$
+This repository accompanies the preprint [docs/tuza_413_155_preprint.pdf](docs/tuza_413_155_preprint.pdf) ([LaTeX source](docs/tuza_413_155_preprint.tex)) proving an **unconditional** sub-$8/3$ upper bound and cluster inequality for Tuza's conjecture across **all finite simple graphs $G$**:
 
-with strict gap $8/3 - 413/155 = 1/465 \approx 2.1505 \times 10^{-3}$.
+$$411\,\tau(G) + 4\,c_\Delta(G) \;\le\; 1095\,\nu(G) \quad\Longrightarrow\quad \tau(G) \;\le\; \frac{365}{137}\,\nu(G) \;\approx\; 2.6642335766\,\nu(G) \;<\; \frac{8}{3}\,\nu(G)$$
 
-Building on Vuong's breakthrough $\tau(G) \le \frac{8}{3}\nu(G)$ (`arXiv:2612.12882`) and Song's cluster strengthening $27\tau(G) + c_\Delta(G) \le 72\nu(G)$ (`hexagon:2612.00916v1`), the bound combines three structural results:
+with strict gap $8/3 - 365/137 = 1/411 \approx 2.4331 \times 10^{-3}$. With **zero** new vertex-coloring rule templates (`v1.0.0`, archived at `10.5281/zenodo.25836122`), the same framework proves $155\,\tau(G) + 6\,c_\Delta(G) \le 413\,\nu(G)$ (`413/155 ≈ 2.6645161290`, gap `1/465`).
+
+Building on Vuong's breakthrough $\tau(G) \le \frac{8}{3}\nu(G)$ (`arXiv:2612.12882`) and Song's cluster strengthening $27\tau(G) + c_\Delta(G) \le 72\nu(G)$ (`hexagon:2612.00916v1`), the bound combines four structural results:
 1. **Joint-König Matching Theorem** (Lemma B1, Theorem B0, Lemma B2, Lemma C1, Theorem C1): reintegrates set-aside paired-root-link boundary triangles into Vuong's full bipartite graph $H_{\mathrm{all}}$, eliminating the $2u$ penalty ($W_\partial^{\mathrm{joint}} \le 4\mu_{\mathrm{all}} + 4u$) to reach `845/317`.
 2. **Lemma D1** ($p_2 \le b_2 + a_2$): exact matching bound on the loopless max-degree-$2$ multigraph $G_{P_2}$, tightening `845/317` to `485/182`.
 3. **Lemma D2** (hinge slack $D_{\mathrm{hinge}}$ and paired-root tetrahedral marks $\mathcal{U}_{\mathrm{pair}}$): sharpens Song eq. (5) and Vuong Definition 7.1 marks with zero coloring rule changes, reaching `413/155`.
+4. **Lemma D3** (exact $15/32$ firing probability for $n_f = 2$ singleton hinges + strict weight-$32$ averaging $32\tau + 1 \le W_{32}$): lowers the unconditional bound to **`365/137`** (`411*tau + 4*c_Delta <= 1095*nu`) and the unrestricted $u = 0$ regime to **`269/101`** (`101*tau + c_Delta <= 269*nu`).
+
+We also prove a **sharp non-liftability obstruction** ([experiments/exp_05_prop52b_nonliftability/](experiments/exp_05_prop52b_nonliftability/)): Song Proposition 5.2(b) (`fs + fh <= u_all + fpair` at $\eta = 0$) does **not** lift linearly to `fs + fh <= u_all + fpair + C*eta` for any finite constant $C$ (explicit infinite `Star-chain` family attaining $a = 0, \eta = 1, f_s = M \to \infty$, plus `Tree-glued` $n = 16$ global lex-max witness with `diff = 4`).
 
 ---
 
@@ -23,15 +28,17 @@ Every theorem below is verified over $\mathbb{Q}$ (exact integer Farkas multipli
 | Theorem / Variant | Exact Bound | Decimal | Gap Below $8/3$ | Cluster Inequality |
 | :--- | :---: | :---: | :---: | :---: |
 | Ablation 1 (baseline unmodified) | `8/3` | `2.6666666667` | `0` | $27\tau + c_\Delta \le 72\nu$ |
-| Ablation 2 (baseline + D1 + D2 + `b2tpair`, no B1–C1) | `8/3` | `2.6666666667` | `0` | $27\tau + c_\Delta \le 72\nu$ |
+| Ablation 2 (baseline + D1 + D2 + D3 + `b2tpair`, no B1–C1) | `8/3` | `2.6666666667` | `0` | $27\tau + c_\Delta \le 72\nu$ |
 | Theorem 4 (Separate Pure-König, zero new rules) | `2213/830` | `2.6662650602` | `1/2490` | $830\tau + 31c_\Delta \le 2213\nu$ |
 | Theorem 3 (Separate Model B: $M_B$ + weight-3 rules) | `3058/1147` | `2.6660854403` | `2/3441` | $1147\tau + 43c_\Delta \le 3058\nu$ |
 | Theorem 2 (Joint-König only, Lemma C1) | `845/317` | `2.6656151420` | `1/951` | $317\tau + 12c_\Delta \le 845\nu$ |
 | Theorem 1b (Joint-König + Lemma D1) | `485/182` | `2.6648351648` | `1/546` | $182\tau + 7c_\Delta \le 485\nu$ |
-| **Theorem 1 (PRIMARY: Joint-König + D1 + D2)** | **`413/155`** | **`2.6645161290`** | **`1/465`** | **$155\tau + 6c_\Delta \le 413\nu$** |
-| Bonus corollary ($u = 0$ unrestricted + D1 + D2 + `b2tpair`) | `610/229` | `2.6637554585` | `2/687` | $229\tau + 9c_\Delta \le 610\nu$ |
+| Theorem 1a (`v1.0.0`: Joint-König + D1 + D2, zero new rules) | `413/155` | `2.6645161290` | `1/465` | $155\tau + 6c_\Delta \le 413\nu$ |
+| **Theorem 1 (`v1.1.0` PRIMARY: J-K + D1 + D2 + D3)** | **`365/137`** | **`2.6642335766`** | **`1/411`** | **$411\tau + 4c_\Delta \le 1095\nu$** |
+| Bonus ($u = 0$ unrestricted + D1 + D2 + D3 + `b2tpair`) | `269/101` | `2.6633663366` | `1/303` | $101\tau + c_\Delta \le 269\nu$ |
+| Bonus (`v1.0.0`: $u = 0$ unrestricted + D1 + D2 + `b2tpair`) | `610/229` | `2.6637554585` | `2/687` | $229\tau + 9c_\Delta \le 610\nu$ |
 
-Note: the unproved inequality $y \le f_s$ is **strictly excluded** everywhere (false on general simple triangle-free $D_1$ graphs); only $\lambda \le f_s$ is used.
+Note: the unproved inequality $y \le f_s$ is **strictly excluded** everywhere (false on general simple triangle-free $D_1$ graphs); only $\lambda \le f_s$ is used. Likewise, `fs + fh <= u_all + fpair + C*eta` is refuted for all finite $C$ and never assumed.
 
 ---
 
@@ -39,7 +46,7 @@ Note: the unproved inequality $y \le f_s$ is **strictly excluded** everywhere (f
 
 ### 1. Lean 4 Formal Verification (zero Mathlib, seconds to build)
 
-Project located in [formal/tuza_lean4/](formal/tuza_lean4/), pinned to Lean `v4.37.1` / Lake `5.0.0`, built with `-DwarningAsError=true`. Contains **65 top-level theorems** across 5 modules (**46 major declarations** audited in `AxiomAudit.lean`: **6** depend on *no axioms at all*, all others only on subsets of `{propext, Classical.choice, Quot.sound}`), with **0** `sorry`, **0** `admit`, **0** `native_decide`, and **0** custom axioms:
+Project located in [formal/tuza_lean4/](formal/tuza_lean4/), pinned to Lean `v4.37.1` / Lake `5.0.0`, built with `-DwarningAsError=true`. Contains **84 top-level theorems** across **6 modules** (**65 major declarations** audited in `AxiomAudit.lean`: **10** depend on *no axioms at all*, all others only on subsets of `{propext, Classical.choice, Quot.sound}`), with **0** `sorry`, **0** `admit`, **0** `native_decide`, and **0** custom axioms:
 
 ```bash
 cd formal/tuza_lean4
@@ -47,30 +54,32 @@ lake build
 lake env lean AxiomAudit.lean
 ```
 
-- `FarkasLadder.lean` (25 theorems): exact integer Farkas certificates for all 5 ladder theorems + `610/229`, cluster summation (Song Thm 4.2), Song Remark 5.4 `(12N, 32N)` ablation witness, and `k = 310, tau = 826` primal tightness witness.
+- `FarkasLadder.lean` (33 theorems): faithful `+1` constant-coloring unit encoding (Song Prop. 3.2 verbatim), exact integer Farkas certificates for all 6 unconditional ladder theorems (`365/137`, `413/155`, `485/182`, `845/317`, `3058/1147`, `2213/830`) + both `u=0` bonuses (`269/101`, `610/229`), cluster summation (Song Thm 4.2), Song Remark 5.4 `(12N, 32N)` ablation witness, and primal tightness witnesses for `k = 137, tau = 365` and `k = 310, tau = 826`.
 - `LemmaB1B2_Geometry.lean` (14 theorems): symbolic universal-type (`∀ V`) proofs of Lemma B1 (unique Subcase II-b-2 geometry and `x ≠ v₁`), `|X(q₁)| = 1`, and Lemma B2 `t = 3` impossibility, plus kernel-checked `decide` proofs of all 4 fallback weight-3 coloring rules for Theorem 3.
 - `LemmaD1_P2Matching.lean` (5 theorems): strong-induction proof of `|E(G)| ≤ |M| + v₂(G)` on loopless max-degree-$2$ multigraphs, yielding Lemma D1 (`p₂ ≤ b₂ + a₂`).
 - `LemmaD2_HingesAndMarks.lean` (9 theorems): exact hinge weight identity, summed bounds, faithful Vuong Definition 7.1 `ValidMarkSystem`, proof of Lemma D2(3), and the at-most-one-edge intersection corollary.
+- `LemmaD3_ExactHingeWeight.lean` (11 theorems): 4 axiom-free `decide` proofs (`6/16`, `14/32`, `30/64 = 15/32`, monochromatic zero-firing), universal-type (`∀ V`) coverage across all 4 one-gate check triangles, exact weight-32 partition & sum identities, and strict weight-32 averaging (`32*tau + 1 <= W_32`).
 - `LemmaB0C1_JointKonig.lean` (12 theorems): non-vacuous `E1Maximality`/`E2Maximality` predicates, Theorem B0, all 4 Lemma C1 exclusion clauses, Theorem C1 (including Vuong Lemma 3.3 distinct-`e_b` 4-for-3 exclusion and König boundary weight), and `t_pair ≥ f_pair - u`.
 
-Machine-readable audit record: [audit/lean4_formal_audit.json](audit/lean4_formal_audit.json) (SHA-256: `49737a51acec74e62dc1e46b5f91046156d0ac8807aad6323f26c099f5a96944`).
+Machine-readable audit record: [audit/lean4_formal_audit.json](audit/lean4_formal_audit.json) (SHA-256: `1015f18b59e6ca6e94ca55449fc7f0cef9f03f285e1c08aab1d34c43dc6052e0`).
 
 > **Scope note:** Upstream results from Vuong (`arXiv:2612.12882`: Lemmas 2.3, 3.3, 5.2, 6.1, 7.2, Proposition 5.3, Corollary 7.3) and Song (`hexagon:2612.00916v1`: Lemma 3.1, Theorems 4.2 and 5.1, Section 5.2) are passed as explicit Lean `structure` hypotheses rather than global axioms, and are not re-formalized here.
 
 ### 2. Zero-Dependency Exact Rational Certificate Checker (Python stdlib only)
 
-Verifies all 6 SHA-256 source/audit digests, byte-identity with `artifacts/certificates/`, both `8/3` ablations, and exact primal/dual feasibility over `fractions.Fraction` for all 5 theorems:
+Verifies all 6 SHA-256 source/audit digests, byte-identity with `artifacts/certificates/`, both `8/3` ablations, and exact primal/dual feasibility over `fractions.Fraction` for all 6 unconditional theorems and the `269/101` bonus:
 
 ```bash
 python3 certs/verify_proof_independently.py
 ```
 
-### 3. Full 6-Stage Computational Audit & Re-Certification Suite
+### 3. Full Computational Audit & Re-Certification Suite
 
 ```bash
 python3 -W error -u experiments/exp_01_lemma35_u_coupling/verify_uB_geometry_bell.py
 python3 -u audit/oap_counterexample_hunter.py
 python3 -u experiments/exp_01_lemma35_u_coupling/test_uB_simultaneous_flip.py
+python3 -u experiments/exp_05_prop52b_nonliftability/verify_prop52b_counterexample.py
 python3 -u lp/master_system.py
 python3 -u lp/certify_unconditional_breakthrough.py
 python3 certs/verify_proof_independently.py
@@ -83,12 +92,12 @@ python3 certs/verify_proof_independently.py
 ```text
 docs/
   tuza_413_155_preprint.pdf         # Compiled preprint PDF (CI pdflatex, 2 passes)
-  tuza_413_155_preprint.tex         # Publication-ready amsart LaTeX preprint
+  tuza_413_155_preprint.tex         # Publication-ready amsart LaTeX preprint (365/137 + 413/155)
   TUZA_BELOW_8_3_PROOF.md           # Full proof write-up, Farkas tables, SHA-256 digests
   papers/                           # Archived primary sources & VERBATIM_LP_EXTRACTION.md
 formal/tuza_lean4/                  # Self-contained Lean 4.37.1 project (zero Mathlib)
-  Tuza413/                          # 5 proof modules (65 theorems, 0 sorry)
-  AxiomAudit.lean                   # #print axioms audit on 46 major declarations
+  Tuza413/                          # 6 proof modules (84 theorems, 0 sorry)
+  AxiomAudit.lean                   # #print axioms audit on 65 major declarations (10 axiom-free)
 certs/
   unconditional_below_8_3_cert.json # Signed exact rational & Farkas certificate
   verify_proof_independently.py     # Zero-dependency Python stdlib verifier
@@ -98,9 +107,9 @@ audit/
   baseline_audit_report.json        # 520 global lex-max graphs (0 violations, 200 exact 2^|V|)
   uB_flip_theorem_audit.json        # Constructive flips, C1 refutations & D2 gadgets
   oap_core.py, oap_counterexample_hunter.py
-experiments/exp_01_lemma35_u_coupling/
-  verify_uB_geometry_bell.py        # Bell(7)=877 & Bell(8)=4,140 exhaustive checks
-  test_uB_simultaneous_flip.py      # Weight-3, M_B, joint M_0 ⊔ M_1, C1 & D2 audits
+experiments/
+  exp_01_lemma35_u_coupling/        # Bell(7)=877, Bell(8)=4,140, M_0 u M_1, C1 & D2 audits
+  exp_05_prop52b_nonliftability/    # Star-chain & Tree-glued Prop. 5.2(b) counterexamples
 lp/
   master_system.py                  # Verbatim baseline & bridge LP verifier
   certify_unconditional_breakthrough.py
@@ -122,11 +131,13 @@ AI systems assisted with literature auditing, primal–dual LP certification, ex
 Machine-readable citation metadata is provided in [CITATION.cff](CITATION.cff) (CFF 1.2.0):
 
 ```bibtex
-@misc{kwok2026tuza413,
+@misc{kwok2026tuza365,
   author       = {Kwok, Chun},
-  title        = {Unconditionally Breaking the $8/3$ Barrier for Tuza's Conjecture: A $413/155$ Upper Bound and Cluster Inequality},
+  title        = {Unconditionally Breaking the $8/3$ Barrier for Tuza's Conjecture: A $365/137$ Upper Bound and Cluster Inequality},
   year         = {2026},
+  doi          = {10.5281/zenodo.25836122},
+  url          = {https://doi.org/10.5281/zenodo.25836122},
   howpublished = {\url{https://github.com/ginkos-01/tuza-413-155-bound}},
-  note         = {Lean 4.37.1 formalization and exact rational Farkas certificates (v1.0.0)}
+  note         = {Lean 4.37.1 formalization and exact rational Farkas certificates (v1.1.0; v1.0.0 proved 413/155)}
 }
 ```

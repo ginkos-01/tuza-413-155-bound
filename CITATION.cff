@@ -1,13 +1,18 @@
 cff-version: 1.2.0
 message: "If you use this preprint, Lean 4 formalization, or certificate suite in your research, please cite it using the metadata below."
-title: "Unconditionally Breaking the 8/3 Barrier for Tuza's Conjecture: A 413/155 Upper Bound and Cluster Inequality"
+title: "Unconditionally Breaking the 8/3 Barrier for Tuza's Conjecture: A 365/137 Upper Bound and Cluster Inequality"
 authors:
   - family-names: "Kwok"
     given-names: "Chun"
     alias: "Ginkos"
 type: software
-version: "1.0.0"
+version: "1.1.0"
 date-released: "2026-12-31"
+doi: "10.5281/zenodo.25836122"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25836122"
+    description: "Zenodo archive concept DOI (v1.0.0 minted 10.5281/zenodo.25836122)"
 repository-code: "https://github.com/ginkos-01/tuza-413-155-bound"
 url: "https://github.com/ginkos-01/tuza-413-155-bound"
 license: "MIT"

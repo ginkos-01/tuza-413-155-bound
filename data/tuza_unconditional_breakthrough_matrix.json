@@ -1,6 +1,6 @@
 {
-  "name": "Tuza Unconditional General-Graph < 8/3 Breakthrough LP (Theorem 1: Joint-K\u00f6nig + Lemma D1 + Lemma D2)",
-  "provenance": "VERBATIM_VUONG_SONG_PLUS_JOINT_KONIG_D1_D2_PROVED",
+  "name": "Tuza Unconditional General-Graph < 8/3 Breakthrough LP (Theorem 1: Joint-K\u00f6nig + D1 + D2 + D3)",
+  "provenance": "VERBATIM_VUONG_SONG_PLUS_JOINT_KONIG_D1_D2_D3_PROVED",
   "paper_sha256": {
     "vuong_2612_12882_eprint": "61b70f1be75a5b700586919d3542d642835c09c22ef0154fd54d23891a62b40a",
     "vuong_2612_12882_pdf": "4f7e395f9570b1c9c558333dded14a0e80f8f121a3e1fab7ef49829be64b8b3f",
@@ -44,7 +44,10 @@
     "a2",
     "j_pair",
     "b_pair",
-    "D_hinge"
+    "D_hinge",
+    "j1",
+    "j2",
+    "j3p"
   ],
   "objective": {
     "tau": "1"
@@ -142,6 +145,29 @@
       },
       "rhs": "0",
       "source": "Vuong Sec 5 D1 greedy partition"
+    },
+    {
+      "name": "j_split",
+      "coeffs": {
+        "j1": "1",
+        "j2": "1",
+        "j3p": "1",
+        "j": "-1"
+      },
+      "rhs": "0",
+      "source": "Lemma D3: H_L = {n_f=1} u {n_f=2} u {n_f>=3}"
+    },
+    {
+      "name": "b_split",
+      "coeffs": {
+        "j1": "1",
+        "j2": "2",
+        "j3p": "2",
+        "D_hinge": "1",
+        "b": "-1"
+      },
+      "rhs": "0",
+      "source": "Lemma D3: b = j1 + 2*j2 + 2*j3p + sum_{n_f>=3}(n_f-2)"
     }
   ],
   "ub_constraints": [
@@ -367,10 +393,11 @@
         "lam": "-1",
         "b": "-1",
         "j": "-2",
-        "D_hinge": "1"
+        "D_hinge": "1",
+        "j2": "1/4"
       },
       "rhs": "12",
-      "source": "Vuong Prop 5.3 + Song eq (5) + Lemma C1 Joint K\u00f6nig (4*mu_all+4*u) + Lemma D2 hinge slack D_hinge"
+      "source": "Vuong Prop 5.3 + Song eq (5) + Lemma C1 Joint K\u00f6nig (4*mu_all+4*u) + Lemma D2 hinge slack D_hinge + Lemma D3 exact 15/32 n_f=2 weight (+1/4*j2)"
     },
     {
       "name": "C_reg_joint",
@@ -526,6 +553,15 @@
       },
       "rhs": "3",
       "source": "Lemma D2: Vuong Def 7.1 + Lem 7.2 with M = M_pair u F_nonpair* and U = U_pair"
+    },
+    {
+      "name": "j3p_le_D",
+      "coeffs": {
+        "j3p": "1",
+        "D_hinge": "-1"
+      },
+      "rhs": "0",
+      "source": "Lemma D3: for every hinge with n_f >= 3, n_f - 2 >= 1"
     }
   ],
   "regimes": {
@@ -533,7 +569,7 @@
       "description": "All finite simple graphs (unconditional, arbitrary eta >= 0, u >= 0, P0/P1/P2)",
       "extra_eq": [],
       "extra_ub": [],
-      "expected_bound": "413/155"
+      "expected_bound": "365/137"
     }
   }
 }

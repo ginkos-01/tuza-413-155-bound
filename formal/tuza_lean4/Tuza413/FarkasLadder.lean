@@ -125,12 +125,13 @@ structure BaselineState where
   ub_C_mark : tau + 2 * a + p + j + c3 - 6 * eta ≤ 4 * k
   ub_C_mark_ppp : tau - 9 * eta + c1_pair + fs + fh - fpair ≤ 3 * k
 
-/-- Joint-König hypothesis (Theorem C1): `H_all = (L_∂, R_∂)` with matching `M_all` of size `mu`. -/
+/-- Joint-König hypothesis (Theorem C1): `H_all = (L_∂, R_∂)` with matching `M_all` of size `mu`.
+    Uses Song Proposition 3.2 verbatim (`8 * tau + 1 ≤ W`, represented by `+ s.c_delta_unit`). -/
 structure JointKonigHyp (s : BaselineState) where
   mu : Int
   hmu : 0 ≤ mu
   ub_C_col_joint :
-    8 * s.tau + 8 * s.c_delta_unit + 8 * s.h + 9 * s.y + s.y2
+    8 * s.tau + s.c_delta_unit + 8 * s.h + 9 * s.y + s.y2
       - 12 * s.a - 12 * s.p - 4 * mu - 4 * s.u - s.lam - s.b - 2 * s.j ≤ 12 * s.k
   ub_C_reg_joint : s.tau + s.a + s.u + mu ≤ 3 * s.k
 
@@ -155,18 +156,97 @@ structure LemmaD2Hyp (s : BaselineState) where
   ub_C_mark_ppp_U :
     s.tau - 9 * s.eta + s.c1_pair + s.fs + s.fh - s.fpair + j_pair ≤ 3 * s.k
 
-/-- Joint-König coloring cover sharpened with Lemma D2(1)'s `D_hinge` slack. -/
+/-- Joint-König coloring cover sharpened with Lemma D2(1)'s `D_hinge` slack (`8 * tau + 1 ≤ W`). -/
 structure JointKonigD2ColHyp (s : BaselineState) (jk : JointKonigHyp s) (d2 : LemmaD2Hyp s) where
   ub_C_col_joint_Dhinge :
-    8 * s.tau + 8 * s.c_delta_unit + 8 * s.h + 9 * s.y + s.y2 + d2.D_hinge
+    8 * s.tau + s.c_delta_unit + 8 * s.h + 9 * s.y + s.y2 + d2.D_hinge
       - 12 * s.a - 12 * s.p - 4 * jk.mu - 4 * s.u - s.lam - s.b - 2 * s.j ≤ 12 * s.k
 
-/-! ## Theorem 1 (PRIMARY): `155 * tau + 6 * c_Delta <= 413 * nu` (`413/155`) -/
+/-- Joint-König + Lemma D2 + Lemma D3 exact weight-32 coloring cover (`32 * tau + 1 ≤ W_32`). -/
+structure JointKonigD3ColHyp (s : BaselineState) (jk : JointKonigHyp s) (d2 : LemmaD2Hyp s) where
+  j1 : Int
+  j2 : Int
+  j3p : Int
+  hj1 : 0 ≤ j1
+  hj2 : 0 ≤ j2
+  hj3p : 0 ≤ j3p
+  eq_j_split : j1 + j2 + j3p - s.j = 0
+  eq_b_split : j1 + 2 * j2 + 2 * j3p + d2.D_hinge - s.b = 0
+  ub_j3p_le_D : j3p - d2.D_hinge ≤ 0
+  ub_C_col_joint_D3 :
+    32 * s.tau + s.c_delta_unit + 32 * s.h + 36 * s.y + 4 * s.y2 + 4 * d2.D_hinge + j2
+      - 48 * s.a - 48 * s.p - 16 * jk.mu - 16 * s.u - 4 * s.lam - 4 * s.b - 8 * s.j ≤ 48 * s.k
+
+/-! ## Theorem 1 (PRIMARY v1.1.0, Joint-König + D1 + D2 + D3): `411 * tau + 4 * c_Delta <= 1095 * nu` (`365/137`) -/
+
+theorem thm0_primary_365_137_exact_slacks
+    (s : BaselineState) (jk : JointKonigHyp s) (d1 : LemmaD1Hyp s) (d2 : LemmaD2Hyp s)
+    (d3 : JointKonigD3ColHyp s jk d2) :
+    411 * s.tau + 4 * s.c_delta_unit + 89 * s.eta + 25 * s.y2 + 9 * s.y3
+      + 9 * s.y4 + 9 * s.y5 + 43 * s.c3 + 11 * s.p0 + 6 * d3.j3p ≤ 1095 * s.k := by
+  have hc1 : 135 * (s.tau + s.p + 3 * s.eta - s.h - s.y)
+      + 3 * (s.tau + s.p + 3 * s.eta - 2 * s.fs - 3 * s.fh)
+      ≤ 138 * (3 * s.k) := by
+    have := s.ub_C_res; have := s.ub_C_res_star_2fs3fh; omega
+  have hc2 : 4 * (32 * s.tau + s.c_delta_unit + 32 * s.h + 36 * s.y + 4 * s.y2 + 4 * d2.D_hinge + d3.j2
+        - 48 * s.a - 48 * s.p - 16 * jk.mu - 16 * s.u - 4 * s.lam - 4 * s.b - 8 * s.j)
+      + 64 * (s.tau + s.a + s.u + jk.mu)
+      ≤ 4 * (48 * s.k) + 64 * (3 * s.k) := by
+    have := d3.ub_C_col_joint_D3; have := jk.ub_C_reg_joint; omega
+  have hc3 : 11 * (s.tau + s.a + s.u + s.b2)
+      + 9 * (s.tau + s.a + s.u + s.tpair)
+      + 7 * (s.tau + s.lam + s.h + s.b + 3 * s.eta - s.j)
+      ≤ 27 * (3 * s.k) := by
+    have := s.ub_C_reg_b2; have := s.ub_C_reg_tpair; have := s.ub_C_page; omega
+  have hc4 : 43 * (s.tau + 2 * s.a + s.p + s.j + s.c3 - 6 * s.eta)
+      + 7 * (s.tau - 9 * s.eta + s.c1_pair + s.fs + s.fh - s.fpair)
+      + 4 * (s.tau - 9 * s.eta + s.c1_pair + s.fs + s.fh - s.fpair + d2.j_pair)
+      ≤ 43 * (4 * s.k) + 11 * (3 * s.k) := by
+    have := s.ub_C_mark; have := s.ub_C_mark_ppp; have := d2.ub_C_mark_ppp_U; omega
+  have hc5 : 11 * (s.p2 - s.b2 - s.a2)
+      + 2 * (s.fpair - s.fs + s.b - s.fh - d2.b_pair)
+      + 2 * (d2.b_pair - 2 * d2.j_pair - d2.D_hinge)
+      + 3 * (s.b - s.lam) + 3 * (s.lam - s.fs)
+      + 9 * (s.fpair - s.u - s.tpair) + 10 * (d3.j3p - d2.D_hinge) ≤ 0 := by
+    have := d1.ub_p2_le_b2_plus_a2
+    have := d2.ub_b_pair_ge_fpair_minus_nonL
+    have := d2.ub_b_pair_le_2jpair_plus_D
+    have := s.ub_b_le_lam; have := s.ub_lam_le_fs
+    have := s.ub_tpair_ge_fpair_minus_u; have := d3.ub_j3p_le_D
+    omega
+  have heq : 11 * (s.a + s.m + s.eta - s.k)
+      - 11 * (s.c1_pair + s.u_all - s.a)
+      - 11 * (s.a1 + s.a2 - s.u_all)
+      + 11 * (s.p + s.p0 + s.p1 + s.p2 - s.m)
+      + 11 * (s.a1 + 2 * s.a2 - s.u - s.p1 - 2 * s.p2)
+      + 9 * (s.lam + s.y2 + s.y3 + s.y4 + s.y5 - s.y)
+      + 4 * (d3.j1 + d3.j2 + d3.j3p - s.j)
+      - 4 * (d3.j1 + 2 * d3.j2 + 2 * d3.j3p + d2.D_hinge - s.b) = 0 := by
+    have := s.eq_k_partition; have := s.eq_paired_root_touch_split
+    have := s.eq_a1_a2_eq_u_all; have := s.eq_residual_partition
+    have := s.eq_wing_hit_balance; have := s.eq_greedy_group_partition
+    have := d3.eq_j_split; have := d3.eq_b_split
+    omega
+  omega
+
+/-- Primary Theorem 1 (`v1.1.0`): `411 * tau + 4 * c_Delta <= 1095 * nu` (`365/137`, gap `1/411`). -/
+theorem thm0_primary_365_137
+    (s : BaselineState) (jk : JointKonigHyp s) (d1 : LemmaD1Hyp s) (d2 : LemmaD2Hyp s)
+    (d3 : JointKonigD3ColHyp s jk d2) :
+    411 * s.tau + 4 * s.c_delta_unit ≤ 1095 * s.k := by
+  have h := thm0_primary_365_137_exact_slacks s jk d1 d2 d3
+  have _ := s.hc_delta_unit; have _ := s.heta; have _ := s.hy2; have _ := s.hy3
+  have _ := s.hy4; have _ := s.hy5; have _ := s.hc3; have _ := s.hp0; have _ := d3.hj3p
+  omega
+
+theorem gap_365_137_strictly_below_8_3 : 3 * 365 = 8 * 137 - 1 := by omega
+
+/-! ## Theorem 1a (`v1.0.0`, zero new coloring rules): `155 * tau + 6 * c_Delta <= 413 * nu` (`413/155`) -/
 
 theorem thm1_main_exact_slacks
     (s : BaselineState) (jk : JointKonigHyp s) (d1 : LemmaD1Hyp s) (d2 : LemmaD2Hyp s)
     (col : JointKonigD2ColHyp s jk d2) :
-    155 * s.tau + 48 * s.c_delta_unit + 35 * s.eta + 9 * s.y2 + 3 * s.y3
+    155 * s.tau + 6 * s.c_delta_unit + 35 * s.eta + 9 * s.y2 + 3 * s.y3
       + 3 * s.y4 + 3 * s.y5 + 15 * s.c3 + 5 * s.p0 + 4 * d2.D_hinge ≤ 413 * s.k := by
   have _h1 := s.ub_C_res
   have _h2 := s.ub_C_res_star_2fs3fh
@@ -209,7 +289,7 @@ theorem gap_413_155_strictly_below_8_3 : 3 * 413 = 8 * 155 - 1 := by omega
 
 theorem thm1b_exact_slacks
     (s : BaselineState) (jk : JointKonigHyp s) (d1 : LemmaD1Hyp s) :
-    182 * s.tau + 56 * s.c_delta_unit + 47 * s.eta + 10 * s.y2 + 3 * s.y3
+    182 * s.tau + 7 * s.c_delta_unit + 47 * s.eta + 10 * s.y2 + 3 * s.y3
       + 3 * s.y4 + 3 * s.y5 + 18 * s.c3 + 2 * s.fh + 5 * s.p0 ≤ 485 * s.k := by
   have _h1 := s.ub_C_res
   have _h2 := s.ub_C_res_star_2fs3fh
@@ -244,7 +324,7 @@ theorem gap_485_182_strictly_below_8_3 : 3 * 485 = 8 * 182 - 1 := by omega
 /-! ## Theorem 2: Joint-König only, Lemma C1 (`845/317`) -/
 
 theorem thm2_exact_slacks (s : BaselineState) (jk : JointKonigHyp s) :
-    317 * s.tau + 96 * s.c_delta_unit + 107 * s.eta + 5 * s.u + 15 * s.y2
+    317 * s.tau + 12 * s.c_delta_unit + 107 * s.eta + 5 * s.u + 15 * s.y2
       + 3 * s.y3 + 3 * s.y4 + 3 * s.y5 + 33 * s.c3 + 2 * s.fh + 5 * s.p0 + 5 * s.a2
       ≤ 845 * s.k := by
   have _h1 := s.ub_C_res
@@ -295,14 +375,14 @@ structure SeparateModelBHyp (s : BaselineState) where
   ub_uB_count : m1 + 2 * m2 + 3 * m3 ≤ s.u
   ub_muB_le_s : mu_B ≤ s.s
   ub_C_col_refined :
-    8 * s.tau + 8 * s.c_delta_unit + 8 * s.h + 9 * s.y + s.y2
+    8 * s.tau + s.c_delta_unit + 8 * s.h + 9 * s.y + s.y2
       - 12 * s.a - 12 * s.p - 4 * mu - 4 * s.u - s.lam - s.b - 2 * s.j
       - 2 * m1 - 3 * m2 - 4 * m3 ≤ 12 * s.k
   ub_C_reg_mu : s.tau + s.a + s.u + mu ≤ 3 * s.k
   ub_C_reg_muB : s.tau + s.a + s.u + mu_B ≤ 3 * s.k
 
 theorem thm3_exact_slacks (s : BaselineState) (mb : SeparateModelBHyp s) :
-    1147 * s.tau + 344 * s.c_delta_unit + 442 * s.eta + 49 * s.y2
+    1147 * s.tau + 43 * s.c_delta_unit + 442 * s.eta + 49 * s.y2
       + 6 * s.y3 + 6 * s.y4 + 6 * s.y5 + 123 * s.c3 + 4 * s.fh
       + 10 * s.p0 + 10 * s.a2 + 5 * mb.m2 + 10 * mb.m3 ≤ 3058 * s.k := by
   have _h1 := s.ub_C_res
@@ -349,16 +429,16 @@ structure SeparatePureKonigHyp (s : BaselineState) where
   ub_muB_le_u : mu_B ≤ s.u
   ub_muB_le_s : mu_B ≤ s.s
   ub_C_col_baseline :
-    8 * s.tau + 8 * s.c_delta_unit + 8 * s.h + 9 * s.y + s.y2
+    8 * s.tau + s.c_delta_unit + 8 * s.h + 9 * s.y + s.y2
       - 12 * s.a - 12 * s.p - 4 * mu - 6 * s.u - s.lam - s.b - 2 * s.j ≤ 12 * s.k
   ub_C_col_konig :
-    8 * s.tau + 8 * s.c_delta_unit + 8 * s.h + 9 * s.y + s.y2
+    8 * s.tau + s.c_delta_unit + 8 * s.h + 9 * s.y + s.y2
       - 12 * s.a - 12 * s.p - 4 * mu - 4 * s.u - s.lam - s.b - 2 * s.j - 4 * mu_B ≤ 12 * s.k
   ub_C_reg_mu : s.tau + s.a + s.u + mu ≤ 3 * s.k
   ub_C_reg_muB : s.tau + s.a + s.u + mu_B ≤ 3 * s.k
 
 theorem thm4_exact_slacks (s : BaselineState) (pk : SeparatePureKonigHyp s) :
-    1660 * s.tau + 496 * s.c_delta_unit + 670 * s.eta + 68 * s.y2
+    1660 * s.tau + 62 * s.c_delta_unit + 670 * s.eta + 68 * s.y2
       + 6 * s.y3 + 6 * s.y4 + 6 * s.y5 + 180 * s.c3 + 4 * s.fh
       + 10 * s.p0 + 10 * s.a2 ≤ 4426 * s.k := by
   have _h1 := s.ub_C_res
@@ -394,12 +474,67 @@ theorem thm4_2213_830 (s : BaselineState) (pk : SeparatePureKonigHyp s) :
 
 theorem gap_2213_830_strictly_below_8_3 : 3 * 2213 = 8 * 830 - 1 := by omega
 
+/-! ## Bonus Corollary (`u = 0` + `C_reg_b2_tpair` + D1 + D2 + D3): `101 * tau + c_Delta <= 269 * nu` -/
+
+theorem bonus_u0_269_101
+    (s : BaselineState) (jk : JointKonigHyp s) (d1 : LemmaD1Hyp s) (d2 : LemmaD2Hyp s)
+    (d3 : JointKonigD3ColHyp s jk d2)
+    (hu0 : s.u = 0)
+    (hreg_bt : s.tau + s.a + s.u + s.b2 + s.tpair ≤ 3 * s.k) :
+    101 * s.tau + s.c_delta_unit ≤ 269 * s.k := by
+  have hc1 : 33 * (s.tau + s.p + 3 * s.eta - s.h - s.y)
+      + (s.tau + s.p + 3 * s.eta - 2 * s.fs - 3 * s.fh) ≤ 34 * (3 * s.k) := by
+    have := s.ub_C_res; have := s.ub_C_res_star_2fs3fh; omega
+  have hc2 : (32 * s.tau + s.c_delta_unit + 32 * s.h + 36 * s.y + 4 * s.y2 + 4 * d2.D_hinge + d3.j2
+        - 48 * s.a - 48 * s.p - 16 * jk.mu - 16 * s.u - 4 * s.lam - 4 * s.b - 8 * s.j)
+      + 16 * (s.tau + s.a + s.u + jk.mu) ≤ 48 * s.k + 16 * (3 * s.k) := by
+    have := d3.ub_C_col_joint_D3; have := jk.ub_C_reg_joint; omega
+  have hc3 : (s.tau + s.a + s.u + s.b2)
+      + 3 * (s.tau + s.a + s.u + s.b2 + s.tpair)
+      + (s.tau + s.lam + s.h + s.b + 3 * s.eta - s.j) ≤ 5 * (3 * s.k) := by
+    have := s.ub_C_reg_b2; have := s.ub_C_page; omega
+  have hc4 : 10 * (s.tau + 2 * s.a + s.p + s.j + s.c3 - 6 * s.eta)
+      + 2 * (s.tau - 9 * s.eta + s.c1_pair + s.fs + s.fh - s.fpair)
+      + 2 * (s.tau - 9 * s.eta + s.c1_pair + s.fs + s.fh - s.fpair + d2.j_pair)
+      ≤ 10 * (4 * s.k) + 4 * (3 * s.k) := by
+    have := s.ub_C_mark; have := s.ub_C_mark_ppp; have := d2.ub_C_mark_ppp_U; omega
+  have hc5 : 4 * (s.p2 - s.b2 - s.a2)
+      + (s.fpair - s.fs + s.b - s.fh - d2.b_pair)
+      + (d2.b_pair - 2 * d2.j_pair - d2.D_hinge)
+      + (s.b - s.lam) + (s.lam - s.fs)
+      + 3 * (s.fpair - s.u - s.tpair) + 2 * (d3.j3p - d2.D_hinge) ≤ 0 := by
+    have := d1.ub_p2_le_b2_plus_a2
+    have := d2.ub_b_pair_ge_fpair_minus_nonL
+    have := d2.ub_b_pair_le_2jpair_plus_D
+    have := s.ub_b_le_lam; have := s.ub_lam_le_fs
+    have := s.ub_tpair_ge_fpair_minus_u; have := d3.ub_j3p_le_D
+    omega
+  have heq : 4 * (s.a + s.m + s.eta - s.k)
+      - 4 * (s.c1_pair + s.u_all - s.a)
+      - 4 * (s.a1 + s.a2 - s.u_all)
+      + 4 * (s.p + s.p0 + s.p1 + s.p2 - s.m)
+      + 4 * (s.a1 + 2 * s.a2 - s.u - s.p1 - 2 * s.p2)
+      + 3 * (s.lam + s.y2 + s.y3 + s.y4 + s.y5 - s.y)
+      + (d3.j1 + d3.j2 + d3.j3p - s.j)
+      - (d3.j1 + 2 * d3.j2 + 2 * d3.j3p + d2.D_hinge - s.b)
+      + 3 * s.u = 0 := by
+    have := s.eq_k_partition; have := s.eq_paired_root_touch_split
+    have := s.eq_a1_a2_eq_u_all; have := s.eq_residual_partition
+    have := s.eq_wing_hit_balance; have := s.eq_greedy_group_partition
+    have := d3.eq_j_split; have := d3.eq_b_split
+    omega
+  have _ := s.hc_delta_unit; have _ := s.heta; have _ := s.hy2; have _ := s.hy3
+  have _ := s.hy4; have _ := s.hy5; have _ := s.hc3; have _ := s.hp0; have _ := d3.hj3p
+  omega
+
+theorem gap_269_101_strictly_below_8_3 : 3 * 269 = 8 * 101 - 1 := by omega
+
 /-! ## Bonus Corollary (`u = 0` + `C_reg_b2_tpair` + D1 + D2): `229 * tau + 9 * c_Delta <= 610 * nu` -/
 
 theorem bonus_u0_610_229
     (s : BaselineState) (d1 : LemmaD1Hyp s) (d2 : LemmaD2Hyp s)
     (mu : Int) (hu0 : s.u = 0)
-    (hcol : 8 * s.tau + 8 * s.c_delta_unit + 8 * s.h + 9 * s.y + s.y2 + d2.D_hinge
+    (hcol : 8 * s.tau + s.c_delta_unit + 8 * s.h + 9 * s.y + s.y2 + d2.D_hinge
               - 12 * s.a - 12 * s.p - 4 * mu - 6 * s.u - s.lam - s.b - 2 * s.j ≤ 12 * s.k)
     (hreg_mu : s.tau + s.a + s.u + mu ≤ 3 * s.k)
     (hreg_bt : s.tau + s.a + s.u + s.b2 + s.tpair ≤ 3 * s.k) :
@@ -461,6 +596,18 @@ theorem cluster_summation (A B C tau_G nu_G : Int) (clusters : List (Int × Int)
   have h1 : A * tau_G ≤ A * sumFst clusters := Int.mul_le_mul_of_nonneg_left htau hA
   have h2 : C * sumSnd clusters ≤ C * nu_G := Int.mul_le_mul_of_nonneg_left hnu hC
   omega
+
+theorem tuza_365_137_cluster_theorem (tau_G nu_G : Int) (clusters : List (Int × Int))
+    (htau : tau_G ≤ sumFst clusters) (hnu : sumSnd clusters ≤ nu_G)
+    (h : ∀ p, p ∈ clusters → 411 * p.1 + 4 ≤ 1095 * p.2) :
+    411 * tau_G + 4 * (clusters.length : Int) ≤ 1095 * nu_G :=
+  cluster_summation 411 4 1095 tau_G nu_G clusters htau hnu (by omega) (by omega) h
+
+theorem tuza_269_101_cluster_theorem (tau_G nu_G : Int) (clusters : List (Int × Int))
+    (htau : tau_G ≤ sumFst clusters) (hnu : sumSnd clusters ≤ nu_G)
+    (h : ∀ p, p ∈ clusters → 101 * p.1 + 1 ≤ 269 * p.2) :
+    101 * tau_G + 1 * (clusters.length : Int) ≤ 269 * nu_G :=
+  cluster_summation 101 1 269 tau_G nu_G clusters htau hnu (by omega) (by omega) h
 
 theorem tuza_413_155_cluster_theorem (tau_G nu_G : Int) (clusters : List (Int × Int))
     (htau : tau_G ≤ sumFst clusters) (hnu : sumSnd clusters ≤ nu_G)
@@ -548,7 +695,66 @@ theorem ablation_song_remark54_witness (N : Int) (hN : 0 ≤ N) :
     3 * st.tau = 8 * st.k := by
   refine ⟨?_, ?_, ?_, ?_⟩ <;> (dsimp [songRemark54State]; omega)
 
-/-- Exact scaled integer primal tightness witness (`k = 310, tau = 826`) for Theorem 1 (`413/155`),
+/-- Exact scaled integer primal tightness witness (`k = 137, tau = 365`) for Theorem 1 (`365/137`),
+    matching `certs/unconditional_below_8_3_cert.json` bit-for-bit. -/
+def thm0PrimalWitness : BaselineState :=
+  { k := 137, tau := 365, a := 42, m := 95, p := 88, eta := 0,
+    c1_pair := 31, c1_unp := 4, c2 := 102, c3 := 0,
+    u := 4, u_all := 11, a1 := 11, a2 := 0, p0 := 0, p1 := 7, p2 := 0,
+    s := 61, h := 27, y := 15, lam := 15,
+    y2 := 0, y3 := 0, y4 := 0, y5 := 0,
+    b := 15, j := 11, fs := 15, fh := 4, fpair := 4, tpair := 0, b2 := 0, c_delta_unit := 0,
+    hk := by omega, htau := by omega, ha := by omega, hm := by omega, hp := by omega,
+    heta := by omega, hc1_pair := by omega, hc1_unp := by omega, hc2 := by omega,
+    hc3 := by omega, hu := by omega, hu_all := by omega, ha1 := by omega, ha2 := by omega,
+    hp0 := by omega, hp1 := by omega, hp2 := by omega, hs := by omega, hh := by omega,
+    hy := by omega, hlam := by omega, hy2 := by omega, hy3 := by omega, hy4 := by omega,
+    hy5 := by omega, hb := by omega, hj := by omega, hfs := by omega, hfh := by omega,
+    hfpair := by omega, htpair := by omega, hb2 := by omega, hc_delta_unit := by omega,
+    eq_k_partition := by omega, eq_root_occupancy_sum := by omega,
+    eq_blue_edge_balance := by omega, eq_paired_root_touch_split := by omega,
+    eq_a1_a2_eq_u_all := by omega, eq_residual_partition := by omega,
+    eq_wing_hit_balance := by omega, eq_greedy_group_partition := by omega,
+    ub_s_h_le_p := by omega, ub_b_le_lam := by omega, ub_j_le_b := by omega,
+    ub_group_size_sum_le_s := by omega, ub_y_le_s := by omega, ub_u_le_p := by omega,
+    ub_O_prime_flip := by omega, ub_p2_minus_u_le_3b2 := by omega,
+    ub_two_b2_le_a_minus_u := by omega, ub_b2_le_p2 := by omega,
+    ub_fs_le_s := by omega, ub_fh_le_h := by omega, ub_lam_le_fs := by omega,
+    ub_fpair_le_c1_pair := by omega, ub_fpair_le_fs_fh := by omega,
+    ub_tpair_ge_fpair_minus_u := by omega, ub_tpair_le_fpair := by omega,
+    ub_tpair_le_c1_pair := by omega,
+    ub_C_res := by omega, ub_C_res_star_2fs3fh := by omega, ub_C_res_star_h2fs := by omega,
+    ub_C_reg_b2 := by omega, ub_C_reg_tpair := by omega, ub_C_page := by omega,
+    ub_C_mark := by omega, ub_C_mark_ppp := by omega }
+
+theorem thm0_primal_tightness_witness :
+    let st := thm0PrimalWitness
+    let jk : JointKonigHyp st :=
+      { mu := 0, hmu := by omega,
+        ub_C_col_joint := by dsimp [st, thm0PrimalWitness]; omega,
+        ub_C_reg_joint := by dsimp [st, thm0PrimalWitness]; omega }
+    let _d1 : LemmaD1Hyp st := ⟨by dsimp [st, thm0PrimalWitness]; omega⟩
+    let d2 : LemmaD2Hyp st :=
+      { j_pair := 0, b_pair := 0, D_hinge := 0,
+        hj_pair := by omega, hb_pair := by omega, hD_hinge := by omega,
+        ub_j_pair_le_j := by dsimp [st, thm0PrimalWitness]; omega,
+        ub_b_pair_le_b := by dsimp [st, thm0PrimalWitness]; omega,
+        ub_b_pair_le_fpair := by dsimp [st, thm0PrimalWitness]; omega,
+        ub_b_pair_ge_fpair_minus_nonL := by dsimp [st, thm0PrimalWitness]; omega,
+        ub_b_pair_le_2jpair_plus_D := by omega,
+        ub_D_hinge_le_b_minus_j := by dsimp [st, thm0PrimalWitness]; omega,
+        ub_C_mark_ppp_U := by dsimp [st, thm0PrimalWitness]; omega }
+    let _d3 : JointKonigD3ColHyp st jk d2 :=
+      { j1 := 7, j2 := 4, j3p := 0,
+        hj1 := by omega, hj2 := by omega, hj3p := by omega,
+        eq_j_split := by dsimp [st, thm0PrimalWitness],
+        eq_b_split := by dsimp [st, d2, thm0PrimalWitness],
+        ub_j3p_le_D := by dsimp [d2]; omega,
+        ub_C_col_joint_D3 := by dsimp [st, jk, d2, thm0PrimalWitness]; omega }
+    137 * st.tau = 365 * st.k := by
+  dsimp [thm0PrimalWitness]
+
+/-- Exact scaled integer primal tightness witness (`k = 310, tau = 826`) for Theorem 1a (`413/155`),
     matching `certs/unconditional_below_8_3_cert.json` bit-for-bit. -/
 def thm1PrimalWitness : BaselineState :=
   { k := 310, tau := 826, a := 95, m := 215, p := 199, eta := 0,

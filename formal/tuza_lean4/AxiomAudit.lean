@@ -1,6 +1,9 @@
 import Tuza413
 
 -- Layer 1: Exact Farkas Ladder, Cluster Summation, Ablation & Primal Witness
+#print axioms Tuza413.thm0_primary_365_137_exact_slacks
+#print axioms Tuza413.thm0_primary_365_137
+#print axioms Tuza413.gap_365_137_strictly_below_8_3
 #print axioms Tuza413.thm1_main_exact_slacks
 #print axioms Tuza413.thm1_main_413_155
 #print axioms Tuza413.gap_413_155_strictly_below_8_3
@@ -12,14 +15,19 @@ import Tuza413
 #print axioms Tuza413.thm3_3058_1147
 #print axioms Tuza413.thm4_exact_slacks
 #print axioms Tuza413.thm4_2213_830
+#print axioms Tuza413.bonus_u0_269_101
+#print axioms Tuza413.gap_269_101_strictly_below_8_3
 #print axioms Tuza413.bonus_u0_610_229
 #print axioms Tuza413.cluster_summation
+#print axioms Tuza413.tuza_365_137_cluster_theorem
+#print axioms Tuza413.tuza_269_101_cluster_theorem
 #print axioms Tuza413.tuza_413_155_cluster_theorem
 #print axioms Tuza413.tuza_485_182_cluster_theorem
 #print axioms Tuza413.tuza_845_317_cluster_theorem
 #print axioms Tuza413.tuza_3058_1147_cluster_theorem
 #print axioms Tuza413.tuza_2213_830_cluster_theorem
 #print axioms Tuza413.ablation_song_remark54_witness
+#print axioms Tuza413.thm0_primal_tightness_witness
 #print axioms Tuza413.thm1_primal_tightness_witness
 
 -- Layer 2: Symbolic Universal-Type Geometry & Kernel-Checked Weight-3 Rules
@@ -55,3 +63,16 @@ import Tuza413
 #print axioms Tuza413.thm_C1_switch_counts_and_weight
 #print axioms Tuza413.lemma_at_most_one_Fstar_per_c1_pair
 #print axioms Tuza413.lemma_tpair_ge_fpair_minus_u
+
+-- Layer 3D: Lemma D3 (Exact 15/32 n_f=2 Hinge Weight & Strict Weight-32 Averaging)
+#print axioms Tuza413.hinge_n1_exact_count_6_of_16
+#print axioms Tuza413.hinge_n2_shared_base_count_14_of_32
+#print axioms Tuza413.hinge_n2_disjoint_base_count_30_of_64
+#print axioms Tuza413.hinge_n2_monochromatic_zero
+#print axioms Tuza413.lemma_D3_n2_rule_covers_all_four_contacts
+#print axioms Tuza413.hinge_weight32_identity
+#print axioms Tuza413.lemma_D3_j_partition
+#print axioms Tuza413.lemma_D3_b_partition
+#print axioms Tuza413.lemma_D3_j3p_le_D
+#print axioms Tuza413.lemma_D3_weight32_sum
+#print axioms Tuza413.strict_weight32_averaging

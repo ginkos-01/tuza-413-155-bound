@@ -8,13 +8,15 @@ Independently checks:
   1. All 6 referenced primary-source and proof-audit SHA-256 hashes on disk, plus
      byte-identity between certs/ and artifacts/certificates/ copies.
   2. Both mandatory baseline ablation flags (unmodified baseline -> 8/3;
-     baseline + D1 + D2 + b2tpair without B1-C1 -> 8/3).
-  3. All 5 embedded unconditional theorems over Fraction:
-       - THM 1  (PRIMARY: Joint-König + D1 + D2) : 155*tau(G)  +  6*c_Delta(G) <=  413*nu(G) (413/155)
-       - THM 1b (Joint-König + D1 only)          : 182*tau(G)  +  7*c_Delta(G) <=  485*nu(G) (485/182)
-       - THM 2  (Joint-König only, Lemma C1)     : 317*tau(G)  + 12*c_Delta(G) <=  845*nu(G) (845/317)
-       - THM 3  (Separate Model B: M_B + w3)     : 1147*tau(G) + 43*c_Delta(G) <= 3058*nu(G) (3058/1147)
-       - THM 4  (Separate Pure-König, /2)        : 830*tau(G)  + 31*c_Delta(G) <= 2213*nu(G) (2213/830)
+     baseline + D1 + D2 + D3 + b2tpair without B1-C1 -> 8/3).
+  3. All 6 embedded unconditional theorems + 1 bonus theorem over Fraction:
+       - THM 1  (PRIMARY: J-K + D1 + D2 + D3)     : 411*tau(G)  +  4*c_Delta(G) <= 1095*nu(G) (365/137)
+       - THM 1a (v1.0.0: J-K + D1 + D2, no new r) : 155*tau(G)  +  6*c_Delta(G) <=  413*nu(G) (413/155)
+       - THM 1b (Joint-König + D1 only)           : 182*tau(G)  +  7*c_Delta(G) <=  485*nu(G) (485/182)
+       - THM 2  (Joint-König only, Lemma C1)      : 317*tau(G)  + 12*c_Delta(G) <=  845*nu(G) (845/317)
+       - THM 3  (Separate Model B: M_B + w3)      : 1147*tau(G) + 43*c_Delta(G) <= 3058*nu(G) (3058/1147)
+       - THM 4  (Separate Pure-König, /2)         : 830*tau(G)  + 31*c_Delta(G) <= 2213*nu(G) (2213/830)
+       - BONUS  (u=0 + D1 + D2 + D3 + b2tpair)    : 101*tau(G)  +  1*c_Delta(G) <=  269*nu(G) (269/101)
 """
 from __future__ import annotations
 
@@ -72,6 +74,7 @@ def verify_theorem_block(
     expected_col_rows: Tuple[str, ...],
     expected_raw_triple: Tuple[int, int, int],
     expected_red_triple: Tuple[int, int, int],
+    expected_col_row_scale: int = 1,
 ) -> None:
     assert block["status"] == "PASS_STRICT_BELOW_8_3"
     assert block["farkas_dual_verified_over_Q"] is True
@@ -186,25 +189,36 @@ def verify_theorem_block(
         assert nm in COL_ROW_NAMES
     m_col = sum(M_ub[nm] for nm in expected_col_rows)
     assert m_col == ip["m_col_cluster_coeff"]
-    assert (P, m_col, Q) == expected_raw_triple, f"[{label}] Raw triple {(P, m_col, Q)} != {expected_raw_triple}"
+    col_row_scale = ip.get("col_row_scale", 1)
+    assert col_row_scale == expected_col_row_scale, f"[{label}] col_row_scale {col_row_scale} != {expected_col_row_scale}"
+    assert m_col % col_row_scale == 0, f"[{label}] m_col={m_col} not divisible by col_row_scale={col_row_scale}"
+    c_delta_coeff = m_col // col_row_scale
+    assert c_delta_coeff == ip.get("c_delta_coeff", m_col)
+    # Also verify that scaling every coefficient of the coloring row by col_row_scale produces integers
+    for nm in expected_col_rows:
+        for v, c in ub_rows[nm]["coeffs"].items():
+            assert (c * col_row_scale).denominator == 1, (
+                f"[{label}] {nm}.{v}={c} is not integer after scaling by {col_row_scale}"
+            )
+    assert (P, c_delta_coeff, Q) == expected_raw_triple, f"[{label}] Raw triple {(P, c_delta_coeff, Q)} != {expected_raw_triple}"
 
-    expected_cluster_str = f"{P}*tau(G) + {m_col}*c_Delta(G) <= {Q}*nu(G)"
+    expected_cluster_str = f"{P}*tau(G) + {c_delta_coeff}*c_Delta(G) <= {Q}*nu(G)"
     assert ip["cluster_inequality"] == expected_cluster_str
 
-    g_c = math.gcd(P, Q, m_col, *slacks.values())
+    g_c = math.gcd(P, Q, c_delta_coeff, *slacks.values())
     assert g_c == ip["cluster_gcd_factor"]
-    assert P % g_c == 0 and Q % g_c == 0 and m_col % g_c == 0
+    assert P % g_c == 0 and Q % g_c == 0 and c_delta_coeff % g_c == 0
     assert all(sv % g_c == 0 for sv in slacks.values())
-    P_red, m_col_red, Q_red = P // g_c, m_col // g_c, Q // g_c
-    assert (P_red, m_col_red, Q_red) == expected_red_triple
+    P_red, c_delta_red, Q_red = P // g_c, c_delta_coeff // g_c, Q // g_c
+    assert (P_red, c_delta_red, Q_red) == expected_red_triple
     assert 3 * Q_red < 8 * P_red
     assert Fraction(Q_red, P_red) == expected_bound
-    expected_red_str = f"{P_red}*tau(G) + {m_col_red}*c_Delta(G) <= {Q_red}*nu(G)"
+    expected_red_str = f"{P_red}*tau(G) + {c_delta_red}*c_Delta(G) <= {Q_red}*nu(G)"
     assert ip["reduced_cluster_inequality"] == expected_red_str
 
     print(f"  [{label}]")
     print(f"    Exact bound : {Q_red}/{P_red} = {expected_bound} ({float(expected_bound):.12f}), gap = {expected_gap} ({float(expected_gap):.6e})")
-    print(f"    Cluster thm : {expected_red_str}  (raw gcd factor {g_c})")
+    print(f"    Cluster thm : {expected_red_str}  (scale={col_row_scale}, m_col={m_col}, raw gcd={g_c})")
     print(f"    Dual & Prim : {len(eq_rows)} eq + {len(ub_rows)} ub rows verified over Q")
 
 
@@ -224,16 +238,24 @@ def verify_certificate(cert_path: Path) -> None:
         assert actual == recorded_hashes[key], f"SHA-256 mismatch for {key}: {actual} != {recorded_hashes[key]}"
 
     assert cert["baseline_ablation_passed"] is True and cert["baseline_ablation_bound"] == "8/3"
-    assert cert["ablation_d1_d2_without_c1_passed"] is True and cert["ablation_d1_d2_without_c1_bound"] == "8/3"
+    assert cert["ablation_d1_d2_d3_without_c1_passed"] is True and cert["ablation_d1_d2_d3_without_c1_bound"] == "8/3"
 
     print("VERIFIED_OK (zero-dependency stdlib checker)")
     print(f"  Certificate : {cert_path}")
     print(f"  SHA-256 ok  : {len(HASH_FILE_MAP)} referenced files + artifact copy matched")
-    print("  Ablations   : baseline=8/3, baseline+D1+D2+b2tpair(no B1-C1)=8/3")
+    print("  Ablations   : baseline=8/3, baseline+D1+D2+D3+b2tpair(no B1-C1)=8/3")
 
     verify_theorem_block(
-        "THM 1 : Joint-König + D1 + D2 (PRIMARY, zero new rules)",
+        "THM 1 : J-K + D1 + D2 + D3 [15/32] (PRIMARY)",
         cert,
+        expected_col_rows=("C_col_unmerged_joint",),
+        expected_raw_triple=(411, 4, 1095),
+        expected_red_triple=(411, 4, 1095),
+        expected_col_row_scale=4,
+    )
+    verify_theorem_block(
+        "THM 1a: J-K + D1 + D2 (v1.0.0, zero new rules)",
+        cert["v1_0_primary_zero_new_rules"],
         expected_col_rows=("C_col_unmerged_joint",),
         expected_raw_triple=(155, 6, 413),
         expected_red_triple=(155, 6, 413),
@@ -265,6 +287,14 @@ def verify_certificate(cert_path: Path) -> None:
         expected_col_rows=("C_col_unmerged", "C_col_unmerged_konig"),
         expected_raw_triple=(1660, 62, 4426),
         expected_red_triple=(830, 31, 2213),
+    )
+    verify_theorem_block(
+        "BONUS : u=0 unrestricted + D1 + D2 + D3 + b2tpair",
+        cert["variants"]["u_zero_unrestricted_D1_D2_D3_b2tpair"],
+        expected_col_rows=("C_col_unmerged_joint",),
+        expected_raw_triple=(101, 1, 269),
+        expected_red_triple=(101, 1, 269),
+        expected_col_row_scale=4,
     )
 
 

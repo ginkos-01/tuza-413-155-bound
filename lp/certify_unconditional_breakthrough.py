@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Exact Rational Farkas Certification of the Unconditional General-Graph < 8/3 Theorems.
 
-Theorem 1 (PRIMARY — Joint-König M_all + Lemma D1 + Lemma D2, ZERO new rule templates):
+Theorem 1 (PRIMARY — Joint-König M_all + Lemma D1 + Lemma D2 + Lemma D3 [15/32]):
+  411 * tau(G) + 4 * c_Delta(G) <= 1095 * nu(G)      (tau/nu <= 365/137, gap 1/411)
+
+Theorem 1a (v1.0.0 — Joint-König M_all + Lemma D1 + Lemma D2, ZERO new rule templates):
   155 * tau(G) + 6 * c_Delta(G) <= 413 * nu(G)       (tau/nu <= 413/155, gap 1/465)
 
 Theorem 1b (Joint-König M_all + Lemma D1 only, 0 extra variables):
@@ -19,9 +22,10 @@ Theorem 4 (Fallback — Separate Pure-König, zero new rule templates):
 Also runs:
   - TWO mandatory ablation regressions (both restore exact 8/3):
       1. Unmodified baseline matrix alone -> 8/3.
-      2. Baseline + Lemma D1 + Lemma D2 + C_reg_b2_tpair WITHOUT Lemma B1-C1 -> 8/3.
-  - Extra variants: u_zero_unrestricted_D1_D2_b2tpair (610/229),
-    legacy_4_degenerate_1_5 (8530/3199), thm1_plus_Creg_b2_tpair_CpageM1_sharp52 (413/155).
+      2. Baseline + Lemma D1 + Lemma D2 + Lemma D3 + C_reg_b2_tpair WITHOUT Lemma B1-C1 -> 8/3.
+  - Extra variants: u_zero_unrestricted_D1_D2_D3_b2tpair (269/101),
+    u_zero_unrestricted_D1_D2_b2tpair (610/229), thm1_pure_3_4_b_9_4_j_no_Dhinge (1921/721),
+    legacy_4_degenerate_1_5 (8530/3199), thm1_plus_Creg_b2_tpair_CpageM1_sharp52 (365/137).
   - Exact integer Farkas clearing + SymPy symbolic verification (diff == 0).
   - Saves data/tuza_unconditional_breakthrough_matrix.json,
     certs/unconditional_below_8_3_cert.json, and artifacts/certificates/ copy.
@@ -106,8 +110,100 @@ def _lemma_d2_rows() -> list[Dict]:
     ]
 
 
+def _lemma_d3_eq_rows() -> list[Dict]:
+    return [
+        {
+            "name": "j_split",
+            "coeffs": {"j1": "1", "j2": "1", "j3p": "1", "j": "-1"},
+            "rhs": "0",
+            "source": "Lemma D3: H_L = {n_f=1} u {n_f=2} u {n_f>=3}",
+        },
+        {
+            "name": "b_split",
+            "coeffs": {"j1": "1", "j2": "2", "j3p": "2", "D_hinge": "1", "b": "-1"},
+            "rhs": "0",
+            "source": "Lemma D3: b = j1 + 2*j2 + 2*j3p + sum_{n_f>=3}(n_f-2)",
+        },
+    ]
+
+
+def _lemma_d3_ub_rows() -> list[Dict]:
+    return [
+        {
+            "name": "j3p_le_D",
+            "coeffs": {"j3p": "1", "D_hinge": "-1"},
+            "rhs": "0",
+            "source": "Lemma D3: for every hinge with n_f >= 3, n_f - 2 >= 1",
+        },
+    ]
+
+
 def build_breakthrough_matrix() -> Path:
-    """Build Primary Theorem 1 LP: Joint-König M_all + Lemma D1 + Lemma D2 (413/155)."""
+    """Build Primary Theorem 1 LP: Joint-König M_all + Lemma D1 + Lemma D2 + Lemma D3 (365/137)."""
+    base, sha_map = _base_with_hashes()
+    new_vars = list(base["variables"]) + ["j_pair", "b_pair", "D_hinge", "j1", "j2", "j3p"]
+    new_eq = list(base["eq_constraints"]) + _lemma_d3_eq_rows()
+    new_ub = []
+    for r in base["ub_constraints"]:
+        if r["name"] == "C_col_unmerged":
+            c = dict(r["coeffs"])
+            c["u"] = "-4"
+            c["mu"] = "-4"
+            c["D_hinge"] = "1"
+            c["j2"] = "1/4"
+            new_ub.append({
+                "name": "C_col_unmerged_joint",
+                "coeffs": c,
+                "rhs": r["rhs"],
+                "source": (
+                    "Vuong Prop 5.3 + Song eq (5) + Lemma C1 Joint König (4*mu_all+4*u) "
+                    "+ Lemma D2 hinge slack D_hinge + Lemma D3 exact 15/32 n_f=2 weight (+1/4*j2)"
+                ),
+            })
+        elif r["name"] == "C_reg_mu":
+            new_ub.append({
+                "name": "C_reg_joint",
+                "coeffs": dict(r["coeffs"]),
+                "rhs": r["rhs"],
+                "source": "Lemma C1: Joint M_all = M_0 u M_1 simultaneous flip + Vuong Lem 2.3 (mu = mu_all)",
+            })
+        else:
+            new_ub.append(r)
+
+    new_ub.append({
+        "name": "p2_le_b2_plus_a2",
+        "coeffs": {"p2": "1", "b2": "-1", "a2": "-1"},
+        "rhs": "0",
+        "source": "Lemma D1: max-deg<=2 multigraph G_{P2} satisfies e_C - nu_C <= v_{2,C}, giving p2 <= b2 + a2",
+    })
+    new_ub.extend(_lemma_d2_rows())
+    new_ub.extend(_lemma_d3_ub_rows())
+
+    data = {
+        "name": "Tuza Unconditional General-Graph < 8/3 Breakthrough LP (Theorem 1: Joint-König + D1 + D2 + D3)",
+        "provenance": "VERBATIM_VUONG_SONG_PLUS_JOINT_KONIG_D1_D2_D3_PROVED",
+        "paper_sha256": sha_map,
+        "variables": new_vars,
+        "objective": {"tau": "1"},
+        "sense": "max",
+        "eq_constraints": new_eq,
+        "ub_constraints": new_ub,
+        "regimes": {
+            "general": {
+                "description": "All finite simple graphs (unconditional, arbitrary eta >= 0, u >= 0, P0/P1/P2)",
+                "extra_eq": [],
+                "extra_ub": [],
+                "expected_bound": "365/137",
+            }
+        },
+    }
+    out_path = WORKSPACE_ROOT / "data" / "tuza_unconditional_breakthrough_matrix.json"
+    out_path.write_text(json.dumps(data, indent=2), encoding="utf-8")
+    return out_path
+
+
+def build_joint_d1_d2_dict() -> Dict:
+    """Build Theorem 1a LP (v1.0.0): Joint-König + D1 + D2, zero new coloring rules (413/155)."""
     base, sha_map = _base_with_hashes()
     new_vars = list(base["variables"]) + ["j_pair", "b_pair", "D_hinge"]
     new_ub = []
@@ -137,12 +233,11 @@ def build_breakthrough_matrix() -> Path:
         "name": "p2_le_b2_plus_a2",
         "coeffs": {"p2": "1", "b2": "-1", "a2": "-1"},
         "rhs": "0",
-        "source": "Lemma D1: max-deg<=2 multigraph G_{P2} satisfies e_C - nu_C <= v_{2,C}, giving p2 <= b2 + a2",
+        "source": "Lemma D1",
     })
     new_ub.extend(_lemma_d2_rows())
-
-    data = {
-        "name": "Tuza Unconditional General-Graph < 8/3 Breakthrough LP (Theorem 1: Joint-König + Lemma D1 + Lemma D2)",
+    return {
+        "name": "Tuza Joint-König + Lemma D1 + Lemma D2 LP (Theorem 1a, v1.0.0 zero new rule templates)",
         "provenance": "VERBATIM_VUONG_SONG_PLUS_JOINT_KONIG_D1_D2_PROVED",
         "paper_sha256": sha_map,
         "variables": new_vars,
@@ -150,18 +245,8 @@ def build_breakthrough_matrix() -> Path:
         "sense": "max",
         "eq_constraints": list(base["eq_constraints"]),
         "ub_constraints": new_ub,
-        "regimes": {
-            "general": {
-                "description": "All finite simple graphs (unconditional, arbitrary eta >= 0, u >= 0, P0/P1/P2)",
-                "extra_eq": [],
-                "extra_ub": [],
-                "expected_bound": "413/155",
-            }
-        },
+        "regimes": {"general": {"description": "Theorem 1a (v1.0.0)", "extra_eq": [], "extra_ub": []}},
     }
-    out_path = WORKSPACE_ROOT / "data" / "tuza_unconditional_breakthrough_matrix.json"
-    out_path.write_text(json.dumps(data, indent=2), encoding="utf-8")
-    return out_path
 
 
 def build_joint_plus_d1_dict() -> Dict:
@@ -275,19 +360,59 @@ def build_pure_konig_matrix_dict() -> Dict:
     }
 
 
-def build_ablation_d1_d2_no_c1_dict() -> Dict:
-    """Baseline + Lemma D1 + Lemma D2 + C_reg_b2_tpair WITHOUT Lemma B1-C1 (must stay 8/3!)."""
+def build_ablation_d1_d2_d3_no_c1_dict() -> Dict:
+    """Baseline + Lemma D1 + Lemma D2 + Lemma D3 + C_reg_b2_tpair WITHOUT Lemma B1-C1 (must stay 8/3!)."""
     base, sha_map = _base_with_hashes()
     d = json.loads(json.dumps(base))
-    d["variables"] += ["j_pair", "b_pair", "D_hinge"]
+    d["variables"] += ["j_pair", "b_pair", "D_hinge", "j1", "j2", "j3p"]
+    d["eq_constraints"].extend(_lemma_d3_eq_rows())
     for r in d["ub_constraints"]:
         if r["name"] == "C_col_unmerged":
             r["coeffs"]["D_hinge"] = "1"
+            r["coeffs"]["j2"] = "1/4"
     d["ub_constraints"].append({"name": "p2_le_b2_plus_a2", "coeffs": {"p2": "1", "b2": "-1", "a2": "-1"}, "rhs": "0"})
     d["ub_constraints"].append({"name": "C_reg_b2_tpair", "coeffs": {"tau": "1", "a": "1", "u": "1", "b2": "1", "tpair": "1"}, "rhs": "3"})
     d["ub_constraints"].extend(_lemma_d2_rows())
+    d["ub_constraints"].extend(_lemma_d3_ub_rows())
     d["paper_sha256"] = sha_map
     return d
+
+
+def build_joint_pure_34_94_dict() -> Dict:
+    """Build variant replacing C_col hinge terms with pure (3/4)*b + (9/4)*j (1921/721, no D_hinge needed)."""
+    base, sha_map = _base_with_hashes()
+    new_vars = list(base["variables"]) + ["j_pair", "b_pair", "D_hinge"]
+    new_ub = []
+    for r in base["ub_constraints"]:
+        if r["name"] == "C_col_unmerged":
+            c = dict(r["coeffs"])
+            c["u"] = "-4"
+            c["mu"] = "-4"
+            c["b"] = "-3/4"
+            c["j"] = "-9/4"
+            new_ub.append({
+                "name": "C_col_unmerged_joint",
+                "coeffs": c,
+                "rhs": r["rhs"],
+                "source": "Joint-König + pure 3/4*b + 9/4*j relaxation (no D_hinge in C_col)",
+            })
+        elif r["name"] == "C_reg_mu":
+            new_ub.append({"name": "C_reg_joint", "coeffs": dict(r["coeffs"]), "rhs": r["rhs"]})
+        else:
+            new_ub.append(r)
+    new_ub.append({"name": "p2_le_b2_plus_a2", "coeffs": {"p2": "1", "b2": "-1", "a2": "-1"}, "rhs": "0"})
+    new_ub.extend(_lemma_d2_rows())
+    return {
+        "name": "Tuza Joint-König + D1 + D2 + pure (3/4*b + 9/4*j) variant",
+        "provenance": "VERBATIM_VUONG_SONG_PLUS_JOINT_KONIG_D1_D2_D3_PROVED",
+        "paper_sha256": sha_map,
+        "variables": new_vars,
+        "objective": {"tau": "1"},
+        "sense": "max",
+        "eq_constraints": list(base["eq_constraints"]),
+        "ub_constraints": new_ub,
+        "regimes": {"general": {"description": "Pure 3/4*b + 9/4*j variant", "extra_eq": [], "extra_ub": []}},
+    }
 
 
 def build_legacy_4deg_matrix_dict() -> Dict:
@@ -330,8 +455,13 @@ def load_spec_from_dict(data: Dict, regime: str = "general") -> Dict:
         tmp_path.unlink(missing_ok=True)
 
 
-def clear_to_integer_proof(spec: Dict, cert: Dict) -> Dict:
-    """Clear denominators of exact Farkas dual and verify symbolically in SymPy (diff == 0)."""
+def clear_to_integer_proof(spec: Dict, cert: Dict, col_row_scale: int = 1) -> Dict:
+    """Clear denominators of exact Farkas dual and verify symbolically in SymPy (diff == 0).
+
+    For weight-32 coloring rows (Lemma D3, where the 8-unit row has quarter-integer coefficients
+    and strict averaging gives 32*tau + 1 <= W_32), pass col_row_scale=4 so that each integer
+    multiplier m_col on the 8-unit row contributes m_col // 4 integer units of c_Delta(G).
+    """
     y_ub = {k: parse_frac(v) for k, v in cert["exact_dual_multipliers"]["ub"].items()}
     y_eq = {k: parse_frac(v) for k, v in cert["exact_dual_multipliers"]["eq"].items()}
 
@@ -395,6 +525,11 @@ def clear_to_integer_proof(spec: Dict, cert: Dict) -> Dict:
 
     m_col = sum(M_ub.get(nm, 0) for nm in COL_ROW_NAMES)
     assert m_col > 0
+    assert m_col % col_row_scale == 0, (
+        f"m_col={m_col} is not divisible by col_row_scale={col_row_scale}; "
+        "exact integer weight-32 clearing would fail"
+    )
+    c_delta_coeff = m_col // col_row_scale
     g_pq = math.gcd(P_int, Q_int)
 
     syms = {v: sp.Symbol(v, nonnegative=True) for v in spec["variables"]}
@@ -414,8 +549,8 @@ def clear_to_integer_proof(spec: Dict, cert: Dict) -> Dict:
     diff = sp.simplify(sp.expand(total - expected_expr))
     assert diff == 0, f"SymPy exact identity check FAILED: diff={diff}"
 
-    g_cluster = math.gcd(P_int, Q_int, m_col, *slack_terms.values())
-    P_red, Q_red, m_col_red = P_int // g_cluster, Q_int // g_cluster, m_col // g_cluster
+    g_cluster = math.gcd(P_int, Q_int, c_delta_coeff, *slack_terms.values())
+    P_red, Q_red, c_delta_red = P_int // g_cluster, Q_int // g_cluster, c_delta_coeff // g_cluster
     assert 3 * Q_red < 8 * P_red
 
     return {
@@ -425,12 +560,15 @@ def clear_to_integer_proof(spec: Dict, cert: Dict) -> Dict:
         "reduced_bound_float": Q_int / P_int,
         "gap_below_8_3": format_frac(Fraction(8, 3) - Fraction(Q_int, P_int)),
         "m_col_cluster_coeff": m_col,
-        "cluster_inequality": f"{P_int}*tau(G) + {m_col}*c_Delta(G) <= {Q_int}*nu(G)",
+        "col_row_scale": col_row_scale,
+        "c_delta_coeff": c_delta_coeff,
+        "cluster_inequality": f"{P_int}*tau(G) + {c_delta_coeff}*c_Delta(G) <= {Q_int}*nu(G)",
         "cluster_gcd_factor": g_cluster,
         "reduced_P": P_red,
         "reduced_Q": Q_red,
-        "reduced_m_col": m_col_red,
-        "reduced_cluster_inequality": f"{P_red}*tau(G) + {m_col_red}*c_Delta(G) <= {Q_red}*nu(G)",
+        "reduced_m_col": c_delta_red,
+        "reduced_c_delta_coeff": c_delta_red,
+        "reduced_cluster_inequality": f"{P_red}*tau(G) + {c_delta_red}*c_Delta(G) <= {Q_red}*nu(G)",
         "integer_ub_multipliers": M_ub,
         "integer_eq_multipliers": M_eq,
         "nonneg_slack_terms": slack_terms,
@@ -484,69 +622,108 @@ def main() -> None:
     assert base_cert["exact_bound"] == "8/3" and base_cert["farkas_dual_verified_over_Q"]
     print(f"[ABLATION 1] Baseline unmodified matrix                     : exact={base_cert['exact_bound']} (OK)")
 
-    abl2_dict = build_ablation_d1_d2_no_c1_dict()
+    abl2_dict = build_ablation_d1_d2_d3_no_c1_dict()
     abl2_spec = load_spec_from_dict(abl2_dict, regime="general")
     abl2_cert = certify_lp(abl2_spec)
     assert abl2_cert["exact_bound"] == "8/3" and abl2_cert["farkas_dual_verified_over_Q"]
-    print(f"[ABLATION 2] Baseline + D1 + D2 + b2tpair WITHOUT B1-C1     : exact={abl2_cert['exact_bound']} (OK)")
+    print(f"[ABLATION 2] Baseline + D1 + D2 + D3 + b2tpair WITHOUT B1-C1: exact={abl2_cert['exact_bound']} (OK)")
 
-    # Step 2: Primary Theorem 1 (Joint-König + D1 + D2 -> 413/155)
+    # Step 2: Primary Theorem 1 (Joint-König + D1 + D2 + D3 [15/32] -> 365/137)
     bt_path = build_breakthrough_matrix()
     bt_spec = load_lp_spec(bt_path, regime="general")
     bt_cert = certify_lp(bt_spec)
     assert bt_cert["farkas_dual_verified_over_Q"] and bt_cert["status"] == "PASS_STRICT_BELOW_8_3"
-    assert bt_cert["exact_bound"] == "413/155", f"Expected 413/155, got {bt_cert['exact_bound']}"
-    int_proof = clear_to_integer_proof(bt_spec, bt_cert)
-    assert (int_proof["P"], int_proof["Q"], int_proof["m_col_cluster_coeff"]) == (155, 413, 6)
-    assert int_proof["cluster_inequality"] == "155*tau(G) + 6*c_Delta(G) <= 413*nu(G)"
+    assert bt_cert["exact_bound"] == "365/137", f"Expected 365/137, got {bt_cert['exact_bound']}"
+    int_proof = clear_to_integer_proof(bt_spec, bt_cert, col_row_scale=4)
+    assert (int_proof["P"], int_proof["Q"], int_proof["m_col_cluster_coeff"], int_proof["c_delta_coeff"]) == (411, 1095, 16, 4)
+    assert int_proof["cluster_inequality"] == "411*tau(G) + 4*c_Delta(G) <= 1095*nu(G)"
     print(f"[THM 1  PRIMARY  ] exact={bt_cert['exact_bound']} ({bt_cert['exact_bound_float']:.10f}) gap={bt_cert['gap_below_8_3']}  cluster: {int_proof['cluster_inequality']}  (SymPy diff: 0)")
     print(f"                   Slacks: {int_proof['nonneg_slack_terms']}")
 
-    # Step 3: Theorem 1b (Joint-König + D1 only -> 485/182)
+    # Step 3: Theorem 1a (v1.0.0 — Joint-König + D1 + D2, zero new coloring rules -> 413/155)
+    t1a_spec = load_spec_from_dict(build_joint_d1_d2_dict(), regime="general")
+    t1a_cert = certify_lp(t1a_spec)
+    t1a_int = clear_to_integer_proof(t1a_spec, t1a_cert)
+    assert t1a_cert["exact_bound"] == "413/155"
+    assert (t1a_int["P"], t1a_int["Q"], t1a_int["c_delta_coeff"]) == (155, 413, 6)
+    print(f"[THM 1a v1.0.0   ] exact={t1a_cert['exact_bound']} ({t1a_cert['exact_bound_float']:.10f}) gap={t1a_cert['gap_below_8_3']}  cluster: {t1a_int['cluster_inequality']}")
+
+    # Step 4: Theorem 1b (Joint-König + D1 only -> 485/182)
     t1b_spec = load_spec_from_dict(build_joint_plus_d1_dict(), regime="general")
     t1b_cert = certify_lp(t1b_spec)
     t1b_int = clear_to_integer_proof(t1b_spec, t1b_cert)
     assert t1b_cert["exact_bound"] == "485/182"
-    assert (t1b_int["P"], t1b_int["Q"], t1b_int["m_col_cluster_coeff"]) == (182, 485, 7)
+    assert (t1b_int["P"], t1b_int["Q"], t1b_int["c_delta_coeff"]) == (182, 485, 7)
     print(f"[THM 1b J-K+D1   ] exact={t1b_cert['exact_bound']} ({t1b_cert['exact_bound_float']:.10f}) gap={t1b_cert['gap_below_8_3']}  cluster: {t1b_int['cluster_inequality']}")
 
-    # Step 4: Theorem 2 (Joint-König only -> 845/317)
+    # Step 5: Theorem 2 (Joint-König only -> 845/317)
     t2_spec = load_spec_from_dict(build_joint_only_dict(), regime="general")
     t2_cert = certify_lp(t2_spec)
     t2_int = clear_to_integer_proof(t2_spec, t2_cert)
     assert t2_cert["exact_bound"] == "845/317"
-    assert (t2_int["P"], t2_int["Q"], t2_int["m_col_cluster_coeff"]) == (317, 845, 12)
+    assert (t2_int["P"], t2_int["Q"], t2_int["c_delta_coeff"]) == (317, 845, 12)
     print(f"[THM 2  J-K ONLY ] exact={t2_cert['exact_bound']} ({t2_cert['exact_bound_float']:.10f}) gap={t2_cert['gap_below_8_3']}  cluster: {t2_int['cluster_inequality']}")
 
-    # Step 5: Theorem 3 (Separate Model B -> 3058/1147)
+    # Step 6: Theorem 3 (Separate Model B -> 3058/1147)
     t3_spec = load_spec_from_dict(build_model_b_matrix_dict(), regime="general")
     t3_cert = certify_lp(t3_spec)
     t3_int = clear_to_integer_proof(t3_spec, t3_cert)
     assert t3_cert["exact_bound"] == "3058/1147"
-    assert (t3_int["P"], t3_int["Q"], t3_int["m_col_cluster_coeff"]) == (1147, 3058, 43)
+    assert (t3_int["P"], t3_int["Q"], t3_int["c_delta_coeff"]) == (1147, 3058, 43)
     print(f"[THM 3  MODEL B  ] exact={t3_cert['exact_bound']} ({t3_cert['exact_bound_float']:.10f}) gap={t3_cert['gap_below_8_3']}  cluster: {t3_int['cluster_inequality']}")
 
-    # Step 6: Theorem 4 (Separate Pure-König -> 2213/830)
+    # Step 7: Theorem 4 (Separate Pure-König -> 2213/830)
     t4_spec = load_spec_from_dict(build_pure_konig_matrix_dict(), regime="general")
     t4_cert = certify_lp(t4_spec)
     t4_int = clear_to_integer_proof(t4_spec, t4_cert)
     assert t4_cert["exact_bound"] == "2213/830"
-    assert (t4_int["P"], t4_int["Q"], t4_int["m_col_cluster_coeff"]) == (1660, 4426, 62)
+    assert (t4_int["P"], t4_int["Q"], t4_int["c_delta_coeff"]) == (1660, 4426, 62)
     assert t4_int["reduced_cluster_inequality"] == "830*tau(G) + 31*c_Delta(G) <= 2213*nu(G)"
     print(f"[THM 4  P-KÖNIG  ] exact={t4_cert['exact_bound']} ({t4_cert['exact_bound_float']:.10f}) gap={t4_cert['gap_below_8_3']}  cluster: {t4_int['reduced_cluster_inequality']}")
 
-    # Step 7: Extra variants
+    # Step 8: Extra variants (including 269/101 bonus with exact integer Farkas clearing!)
     variants = {}
-    u0_spec = load_spec_from_dict(abl2_dict, regime="u_zero_unrestricted")
-    u0_cert = certify_lp(u0_spec)
-    assert u0_cert["exact_bound"] == "610/229"
+
+    u0_d3_spec = load_lp_spec(
+        bt_path,
+        regime="general",
+        extra_eq=[{"name": "reg_u_zero", "coeffs": {"u": "1"}, "rhs": "0"}],
+        extra_ub=[{"name": "C_reg_b2_tpair", "coeffs": {"tau": "1", "a": "1", "u": "1", "b2": "1", "tpair": "1"}, "rhs": "3"}],
+    )
+    u0_d3_cert = certify_lp(u0_d3_spec)
+    u0_d3_int = clear_to_integer_proof(u0_d3_spec, u0_d3_cert, col_row_scale=4)
+    assert u0_d3_cert["exact_bound"] == "269/101"
+    variants["u_zero_unrestricted_D1_D2_D3_b2tpair"] = pack_theorem_block(u0_d3_spec, u0_d3_cert, u0_d3_int)
+    print(f"[variant u=0 D1+D2+D3+b2tp   ] exact={u0_d3_cert['exact_bound']} ({u0_d3_cert['exact_bound_float']:.10f}) gap={u0_d3_cert['gap_below_8_3']}  cluster: {u0_d3_int['reduced_cluster_inequality']}  (raw P={u0_d3_int['P']}, Q={u0_d3_int['Q']}, m_col={u0_d3_int['m_col_cluster_coeff']}, c_delta={u0_d3_int['c_delta_coeff']})")
+
+    abl2_no_d3 = build_joint_d1_d2_dict()
+    abl2_no_d3["ub_constraints"].append({"name": "C_reg_b2_tpair", "coeffs": {"tau": "1", "a": "1", "u": "1", "b2": "1", "tpair": "1"}, "rhs": "3"})
+    u0_d2_spec = load_spec_from_dict(abl2_no_d3, regime="general")
+    u0_d2_spec["eq_rows"].append({"name": "reg_u_zero", "coeffs": {"u": Fraction(1)}, "rhs": Fraction(0), "source": "u=0 regime"})
+    u0_d2_cert = certify_lp(u0_d2_spec)
+    u0_d2_int = clear_to_integer_proof(u0_d2_spec, u0_d2_cert)
+    assert u0_d2_cert["exact_bound"] == "610/229"
     variants["u_zero_unrestricted_D1_D2_b2tpair"] = {
-        "exact_bound": u0_cert["exact_bound"],
-        "exact_bound_float": u0_cert["exact_bound_float"],
-        "gap_below_8_3": u0_cert["gap_below_8_3"],
-        "farkas_dual_verified_over_Q": u0_cert["farkas_dual_verified_over_Q"],
+        "exact_bound": u0_d2_cert["exact_bound"],
+        "exact_bound_float": u0_d2_cert["exact_bound_float"],
+        "gap_below_8_3": u0_d2_cert["gap_below_8_3"],
+        "cluster_inequality": u0_d2_int["reduced_cluster_inequality"],
+        "farkas_dual_verified_over_Q": u0_d2_cert["farkas_dual_verified_over_Q"],
     }
-    print(f"[variant u=0 D1+D2+b2tpair   ] exact={u0_cert['exact_bound']} ({u0_cert['exact_bound_float']:.10f}) gap={u0_cert['gap_below_8_3']}")
+    print(f"[variant u=0 D1+D2+b2tpair   ] exact={u0_d2_cert['exact_bound']} ({u0_d2_cert['exact_bound_float']:.10f}) gap={u0_d2_cert['gap_below_8_3']}  cluster: {u0_d2_int['reduced_cluster_inequality']}")
+
+    v34_spec = load_spec_from_dict(build_joint_pure_34_94_dict(), regime="general")
+    v34_cert = certify_lp(v34_spec)
+    v34_int = clear_to_integer_proof(v34_spec, v34_cert, col_row_scale=4)
+    assert v34_cert["exact_bound"] == "1921/721"
+    variants["thm1_pure_3_4_b_9_4_j_no_Dhinge"] = {
+        "exact_bound": v34_cert["exact_bound"],
+        "exact_bound_float": v34_cert["exact_bound_float"],
+        "gap_below_8_3": v34_cert["gap_below_8_3"],
+        "cluster_inequality": v34_int["reduced_cluster_inequality"],
+        "farkas_dual_verified_over_Q": v34_cert["farkas_dual_verified_over_Q"],
+    }
+    print(f"[variant pure 3/4b+9/4j      ] exact={v34_cert['exact_bound']} ({v34_cert['exact_bound_float']:.10f}) cluster: {v34_int['reduced_cluster_inequality']}")
 
     leg_spec = load_spec_from_dict(build_legacy_4deg_matrix_dict(), regime="general")
     leg_cert = certify_lp(leg_spec)
@@ -572,8 +749,8 @@ def main() -> None:
         if r["name"] == "C_col_unmerged_joint":
             r["coeffs"]["y3"] = Fraction(3); r["coeffs"]["y4"] = Fraction(1); r["coeffs"]["y5"] = Fraction(3)
     ext_cert = certify_lp(ext_spec)
-    ext_int = clear_to_integer_proof(ext_spec, ext_cert)
-    assert ext_cert["exact_bound"] == "413/155"
+    ext_int = clear_to_integer_proof(ext_spec, ext_cert, col_row_scale=4)
+    assert ext_cert["exact_bound"] == "365/137"
     variants["thm1_plus_Creg_b2_tpair_CpageM1_sharp52"] = {
         "exact_bound": ext_cert["exact_bound"],
         "exact_bound_float": ext_cert["exact_bound_float"],
@@ -592,6 +769,8 @@ def main() -> None:
         "baseline_ablation_bound": base_cert["exact_bound"],
         "ablation_d1_d2_without_c1_passed": True,
         "ablation_d1_d2_without_c1_bound": abl2_cert["exact_bound"],
+        "ablation_d1_d2_d3_without_c1_passed": True,
+        "ablation_d1_d2_d3_without_c1_bound": abl2_cert["exact_bound"],
         "exact_bound": bt_cert["exact_bound"],
         "exact_bound_num": bt_cert["exact_bound_num"],
         "exact_bound_den": bt_cert["exact_bound_den"],
@@ -606,6 +785,7 @@ def main() -> None:
         "exact_primal_witness": bt_cert["exact_primal_witness"],
         "active_rows": bt_cert["active_rows"],
         "integer_proof": int_proof,
+        "v1_0_primary_zero_new_rules": pack_theorem_block(t1a_spec, t1a_cert, t1a_int),
         "joint_plus_d1": pack_theorem_block(t1b_spec, t1b_cert, t1b_int),
         "joint_konig_only": pack_theorem_block(t2_spec, t2_cert, t2_int),
         "separate_model_B": pack_theorem_block(t3_spec, t3_cert, t3_int),
