@@ -9,14 +9,19 @@ Independently checks:
      byte-identity between certs/ and artifacts/certificates/ copies.
   2. Both mandatory baseline ablation flags (unmodified baseline -> 8/3;
      baseline + D1 + D2 + D3 + b2tpair without B1-C1 -> 8/3).
-  3. All 6 embedded unconditional theorems + 1 bonus theorem over Fraction:
+  3. All 12 embedded unconditional and sub-regime theorems over Fraction:
        - THM 1  (PRIMARY: J-K + D1 + D2 + D3)     : 411*tau(G)  +  4*c_Delta(G) <= 1095*nu(G) (365/137)
+       - THM 1+D4 (J-K + D1 + D2 + D3 + D4 3*eta) : 411*tau(G)  +  4*c_Delta(G) <= 1095*nu(G) (+131*eta)
        - THM 1a (v1.0.0: J-K + D1 + D2, no new r) : 155*tau(G)  +  6*c_Delta(G) <=  413*nu(G) (413/155)
        - THM 1b (Joint-König + D1 only)           : 182*tau(G)  +  7*c_Delta(G) <=  485*nu(G) (485/182)
        - THM 2  (Joint-König only, Lemma C1)      : 317*tau(G)  + 12*c_Delta(G) <=  845*nu(G) (845/317)
        - THM 3  (Separate Model B: M_B + w3)      : 1147*tau(G) + 43*c_Delta(G) <= 3058*nu(G) (3058/1147)
        - THM 4  (Separate Pure-König, /2)         : 830*tau(G)  + 31*c_Delta(G) <= 2213*nu(G) (2213/830)
        - BONUS  (u=0 + D1 + D2 + D3 + b2tpair)    : 101*tau(G)  +  1*c_Delta(G) <=  269*nu(G) (269/101)
+       - THM 5  (eta=0, all u >= 0, all P0..P2)   : 101*tau(G)  +  1*c_Delta(G) <=  269*nu(G) (269/101)
+       - THM 6  (u=0, eta=0, all P0..P2)          : 296*tau(G)  +  3*c_Delta(G) <=  788*nu(G) (197/74)
+       - THM 7  (Song P2-regime, eta=0)           : 696*tau(G)  +  7*c_Delta(G) <= 1852*nu(G) (463/174 < 157/59)
+       - THM 8  (link-free pure-source, eta=0)    : 200*tau(G)  +  1*c_Delta(G) <=  528*nu(G) (66/25)
 """
 from __future__ import annotations
 
@@ -294,6 +299,53 @@ def verify_certificate(cert_path: Path) -> None:
         expected_col_rows=("C_col_unmerged_joint",),
         expected_raw_triple=(101, 1, 269),
         expected_red_triple=(101, 1, 269),
+        expected_col_row_scale=4,
+    )
+    d4_blk = cert["variants"]["thm1_with_D4_3eta"]
+    verify_theorem_block(
+        "THM 1+D4: J-K + D1 + D2 + D3 + D4 [3*eta]",
+        d4_blk,
+        expected_col_rows=("C_col_unmerged_joint",),
+        expected_raw_triple=(411, 4, 1095),
+        expected_red_triple=(411, 4, 1095),
+        expected_col_row_scale=4,
+    )
+    assert d4_blk["integer_proof"]["nonneg_slack_terms"]["eta"] == 131, (
+        f"Expected eta slack 131 with D4, got {d4_blk['integer_proof']['nonneg_slack_terms'].get('eta')}"
+    )
+    print("    D4 check    : eta remainder slack boosted 89 -> 131 (+42)")
+    verify_theorem_block(
+        "THM 5 : eta=0, all u >= 0, all P0..P2",
+        cert["variants"]["eta0_all_u_269_101"],
+        expected_col_rows=("C_col_unmerged_joint",),
+        expected_raw_triple=(101, 1, 269),
+        expected_red_triple=(101, 1, 269),
+        expected_col_row_scale=4,
+    )
+    verify_theorem_block(
+        "THM 6 : u=0, eta=0, all P0..P2",
+        cert["variants"]["u0_eta0_197_74"],
+        expected_col_rows=("C_col_unmerged_joint",),
+        expected_raw_triple=(296, 3, 788),
+        expected_red_triple=(296, 3, 788),
+        expected_col_row_scale=4,
+    )
+    verify_theorem_block(
+        "THM 7 : Song P2-regime (u=0,p1=0,u_all<=3b2), eta=0",
+        cert["variants"]["song_P2_eta0_463_174"],
+        expected_col_rows=("C_col_unmerged_joint",),
+        expected_raw_triple=(696, 7, 1852),
+        expected_red_triple=(696, 7, 1852),
+        expected_col_row_scale=4,
+    )
+    assert Fraction(463, 174) < Fraction(157, 59)
+    print("    Song check  : 463/174 < 157/59 (463*59=27317 < 27318=157*174)")
+    verify_theorem_block(
+        "THM 8 : link-free pure-source (u_all=0,m=p), eta=0",
+        cert["variants"]["linkfree_puresource_eta0_66_25"],
+        expected_col_rows=("C_col_unmerged_joint",),
+        expected_raw_triple=(200, 1, 528),
+        expected_red_triple=(200, 1, 528),
         expected_col_row_scale=4,
     )
 

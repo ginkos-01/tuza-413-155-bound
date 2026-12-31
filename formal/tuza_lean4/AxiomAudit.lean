@@ -25,6 +25,18 @@ import Tuza413
 #print axioms Tuza413.tuza_485_182_cluster_theorem
 #print axioms Tuza413.tuza_845_317_cluster_theorem
 #print axioms Tuza413.tuza_3058_1147_cluster_theorem
+#print axioms Tuza413.thm0_primary_365_137_D4_exact_slacks
+#print axioms Tuza413.thm5_eta0_all_u_269_101
+#print axioms Tuza413.thm6_u0_eta0_197_74
+#print axioms Tuza413.gap_197_74_strictly_below_8_3
+#print axioms Tuza413.thm7_song_P2_eta0_463_174
+#print axioms Tuza413.gap_463_174_strictly_below_8_3
+#print axioms Tuza413.thm7_strictly_beats_song_157_59
+#print axioms Tuza413.thm8_linkfree_puresource_eta0_66_25
+#print axioms Tuza413.gap_66_25_strictly_below_8_3
+#print axioms Tuza413.tuza_197_74_cluster_theorem
+#print axioms Tuza413.tuza_463_174_cluster_theorem
+#print axioms Tuza413.tuza_66_25_cluster_theorem
 #print axioms Tuza413.tuza_2213_830_cluster_theorem
 #print axioms Tuza413.ablation_song_remark54_witness
 #print axioms Tuza413.thm0_primal_tightness_witness
@@ -76,3 +88,22 @@ import Tuza413
 #print axioms Tuza413.lemma_D3_j3p_le_D
 #print axioms Tuza413.lemma_D3_weight32_sum
 #print axioms Tuza413.strict_weight32_averaging
+
+-- Layer 3E: Lemma D4 (Triangle-Only Marking Strengthening 9*eta -> 3*eta)
+#print axioms Tuza413.mixed_owner_discard_le_7
+#print axioms Tuza413.mixed_J_discard_le_9
+#print axioms Tuza413.mixed_J_discard_eq_6_plus_f
+#print axioms Tuza413.triangle_only_owner_discard_le_3
+#print axioms Tuza413.triangle_only_J_discard_eq_3
+#print axioms Tuza413.lex_score_contradiction
+#print axioms Tuza413.lemma_D4_triangle_only_mark_cover
+#print axioms Tuza413.lemma_D4_C_mark_ppp
+#print axioms Tuza413.lemma_D4_vs_vuong_eta_gain
+
+-- Layer 4: Finite Graph & Triangle-Cluster Foundations (Zero Mathlib)
+#print axioms Tuza413.edge_deletion_cover_valid
+#print axioms Tuza413.cluster_cover_subadditivity
+#print axioms Tuza413.cluster_packing_superadditivity
+#print axioms Tuza413.graph_tuza_365_137_from_clusters
+#print axioms Tuza413.length_ge_of_nodup_subset
+#print axioms Tuza413.component_le_cluster_count

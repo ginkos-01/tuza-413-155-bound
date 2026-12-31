@@ -266,6 +266,22 @@ Partition $\mathcal{H}_L$ by multiplicity $n_f$ into $j_1 := |\{f : n_f = 1\}|$,
 (3) Summing the $32$-unit weight identity $w_{32}(n_f) + 4\max(0, n_f - 2) + \mathbf{1}_{n_f = 2} = 4n_f + 8$ over $f \in \mathcal{H}_L$ gives $\sum_f w_{32}(n_f) = 4b + 8j - 4\Dhinge - j_2$. For $N = |\Omega| = 2^{|V|} > 0$, Song's Lemma~3.1 gives $\tauG + 1 \le |C(\chi^* \equiv 0)|$ while $|C(\chi)| \ge \tauG$ for all $\chi \in \Omega$, so $32 N \tauG + 32 \le 32 \sum_{\chi \in \Omega} |C(\chi)| \le N W_{32}$. Dividing by $N$ gives $32\tauG < W_{32}$, and integrality yields $32\tauG + 1 \le W_{32}$. Substituting $\Wp^{\mathrm{joint}} \le 4\muall + 4u$ (Theorem~\ref{thm:C1}) gives \eqref{eq:Ccol-32}.
 \end{proof}
 
+\begin{lemma}[Lemma D4: Triangle-Only Augmentation Marking Strengthening]\label{lem:D4}
+Restrict Vuong's augmentation lemma~\cite[Lemma~7.2]{vuong} to a triangle-only mark family ($\mathcal{U} = \varnothing$), as in Song's cover $\Cmark'''$~\cite{song}. Because triangle marks are pairwise edge-disjoint across the entire retained family, every free edge lies in at most one retained mark (rather than two). Consequently:
+\begin{enumerate}
+  \item Every owner with at least two marks discards at most $3 + 0 = 3$ marks, so each owner retains at most one mark.
+  \item Every cover-avoiding triangle $J$ sharing $f \in \{0, 1, 2, 3\}$ occupied edges with $R$ discards at most $f + 0 + (3 - f) = 3$ marks (versus $6 + f \le 9$ in the mixed $\mathcal{M} \cup \mathcal{U}$ case).
+  \item Maximizing $(3|R| + \beta', |R|)$ lexicographically yields $|\Cmark'''| + 3n + \beta \le 6|R| \le 6k$. Setting $n = k - \eta$ and $\beta = c_1^{\mathrm{pair}} + f_s + f_h - \fpair$ yields
+  \begin{equation}\label{eq:D4-mark}
+    \tau - 3\eta + c_1^{\mathrm{pair}} + f_s + f_h - \fpair \;\le\; 3k,
+  \end{equation}
+  a $3\times$ reduction in the deficit penalty from $9\eta$ to $3\eta$ (saving $6\eta$).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Immediate by repeating the proof of~\cite[Lemma~7.2]{vuong} with $\mathcal{U} = \varnothing$: cross-type free-edge incidences vanish identically, giving the exact loss bound $3$ for both owner reduction and $f$-for-$(f+1)$ augmentation. From $|C| \le 3r - \beta'$, the extremal inequality $3n + \beta \le 3r + \beta'$, $r \le k$, and $n = k - \eta$, adding inequalities gives $|C| + \beta \le 3k + 3\eta$.
+\end{proof}
+
 \begin{proposition}[Non-Liftability of Song's Proposition~5.2(b) to $\eta > 0$]\label{prop:nonlift}
 Song's zero-deficit inequality $f_s + f_h \le \uall + \fpair$ (at $\eta = 0$) does \emph{not} lift linearly to $f_s + f_h \le \uall + \fpair + C\eta$ for any finite constant $C \ge 0$.
 \end{proposition}
@@ -302,16 +318,26 @@ All auxiliary variables cancel identically, leaving the exact integer inequality
 \[
   411\,\tau + 4 + 89\,\eta + 25\,y_2 + 9\,y_3 + 9\,y_4 + 9\,y_5 + 43\,c_3 + 11\,p_0 + 6\,j_{\ge 3} \;\le\; 1095\,\nu.
 \]
-Summing the $+4$ unit (from $4$ copies of \eqref{eq:Ccol-32}) over all $\cD$ pairwise edge-disjoint triangle clusters of $G$ (Song's Theorem~4.2) and dropping the nonnegative slack terms yields $411\tauG + 4\cD \le 1095\nuG$. Since $3 \cdot 365 = 1095 < 1096 = 8 \cdot 137$, we obtain $\tauG \le \frac{365}{137}\nuG < \frac{8}{3}\nuG$ (gap $\frac{1}{411}$).
+Replacing $\Cmark'''$ by Lemma~\ref{lem:D4} (eq.~\eqref{eq:D4-mark}) with the same multipliers boosts the exact deficit remainder slack from $+89\,\eta$ to $+131\,\eta$ ($+42\,\eta$, a $47\%$ increase). Summing the $+4$ unit (from $4$ copies of \eqref{eq:Ccol-32}) over all $\cD$ pairwise edge-disjoint triangle clusters of $G$ (Song's Theorem~4.2) and dropping the nonnegative slack terms yields $411\tauG + 4\cD \le 1095\nuG$. Since $3 \cdot 365 = 1095 < 1096 = 8 \cdot 137$, we obtain $\tauG \le \frac{365}{137}\nuG < \frac{8}{3}\nuG$ (gap $\frac{1}{411}$).
 \end{proof}
 
+\begin{corollary}[Zero-Deficit and Sub-Regime Ladder, Theorems~5--8]\label{cor:subregimes}
+Combining Theorem~\ref{thm:main}'s constraint system with Song's zero-deficit inequality $f_s + f_h \le \uall + \fpair$ (Proposition~5.2(b), valid whenever $\eta = 0$) and strictly excluding the unproved inequality $y \le f_s$ yields four exact sub-regime cluster theorems (all verified over $\mathbb{Q}$ and kernel-checked in Lean~4):
+\begin{enumerate}
+  \item \textbf{Theorem~5} ($\eta = 0$, arbitrary $u \ge 0$, arbitrary $P_0, P_1, P_2$, without $C_{\mathrm{reg},b_2,\tpair}$): $101\tauG + \cD \le 269\nuG$ ($\tauG/\nuG \le 269/101$, gap $1/303$).
+  \item \textbf{Theorem~6} ($u = 0, \eta = 0$, arbitrary $P_0, P_1, P_2$): $296\tauG + 3\cD \le 788\nuG$ ($\tauG/\nuG \le 197/74$, gap $1/222$).
+  \item \textbf{Theorem~7} (Song's Corollary~5.3 $P_2$-regime: $u = 0, \uall \le 3b_2, \eta = 0$, without $y \le f_s$): $696\tauG + 7\cD \le 1852\nuG$ ($\tauG/\nuG \le 463/174 \approx 2.66091954$, gap $1/174$), strictly improving Song's headline $157/59 \approx 2.66101695$ since $463 \cdot 59 = 27317 < 27318 = 157 \cdot 174$.
+  \item \textbf{Theorem~8} (Link-free pure-source: $\uall = 0, m = p, \eta = 0$): $200\tauG + \cD \le 528\nuG$ ($\tauG/\nuG \le 66/25 = 2.64$, gap $2/75$).
+\end{enumerate}
+\end{corollary}
+
 \begin{remark}[Computational Verification, Zero-New-Rule v1.0.0, and Fallback Ladder]
-All six unconditional theorems and the $u = 0$ bonus ($101\tauG + \cD \le 269\nuG$) in Table~\ref{tab:ladder} are certified over $\mathbb{Q}$ in \texttt{certs/unconditional\_below\_8\_3\_cert.json} (with SymPy exact expansion difference~$0$) and independently re-verified over \texttt{fractions.Fraction} by the zero-dependency standard-library script \texttt{certs/verify\_proof\_independently.py}. Retaining only Lemmas~\ref{lem:D1}--\ref{lem:D2} without modifying any coloring rule recovers Theorem~1a ($155\tauG + 6\cD \le 413\nuG$, archived in v1.0.0 at \texttt{doi:10.5281/zenodo.25836122}). Both ablations---the unmodified baseline matrix and baseline~$+$~Lemmas~\ref{lem:D1}--\ref{lem:D3}~$+$~$C_{\mathrm{reg},b_2,\tpair}$ \emph{without} Lemmas~\ref{lem:B1}--\ref{lem:C1}---restore exact $8/3$. In addition, exhaustive checks confirm Lemma~\ref{lem:B1} over $\mathrm{Bell}(7) = 877$ partitions, $t \ge 4$ in Lemma~\ref{lem:B2} over $\mathrm{Bell}(8) = 4{,}140$ partitions, all invariants across $520$ randomized global lexicographically optimal graphs ($200$ verified over all $2^{|V|}$ colorings, $0$ violations), constructive joint $M_0 \sqcup M_1$ and separate $M_B$ simultaneous flips, all four Lemma~\ref{lem:C1} forbidden attachments, constructive Lemma~\ref{lem:D2} gadgets ($\jpair = 1$ and $\Dhinge = 1$), and exact global lex-max counterexamples to Proposition~\ref{prop:nonlift}.
+All $12$ certified theorem blocks in Table~\ref{tab:ladder} (six unconditional theorems, the D4-boosted Theorem~1, the $u = 0$ bonus, and Theorems~5--8) are certified over $\mathbb{Q}$ in \texttt{certs/unconditional\_below\_8\_3\_cert.json} (with SymPy exact expansion difference~$0$) and independently re-verified over \texttt{fractions.Fraction} by the zero-dependency standard-library script \texttt{certs/verify\_proof\_independently.py}. Retaining only Lemmas~\ref{lem:D1}--\ref{lem:D2} without modifying any coloring rule recovers Theorem~1a ($155\tauG + 6\cD \le 413\nuG$, archived in v1.0.0 at \texttt{doi:10.5281/zenodo.25836122}). Both ablations---the unmodified baseline matrix and baseline~$+$~Lemmas~\ref{lem:D1}--\ref{lem:D3}~$+$~$C_{\mathrm{reg},b_2,\tpair}$ \emph{without} Lemmas~\ref{lem:B1}--\ref{lem:C1}---restore exact $8/3$. In addition, exhaustive checks confirm Lemma~\ref{lem:B1} over $\mathrm{Bell}(7) = 877$ partitions, $t \ge 4$ in Lemma~\ref{lem:B2} over $\mathrm{Bell}(8) = 4{,}140$ partitions, all invariants across $520$ randomized global lexicographically optimal graphs ($200$ verified over all $2^{|V|}$ colorings, $0$ violations), constructive joint $M_0 \sqcup M_1$ and separate $M_B$ simultaneous flips, all four Lemma~\ref{lem:C1} forbidden attachments, constructive Lemma~\ref{lem:D2} gadgets ($\jpair = 1$ and $\Dhinge = 1$), and exact global lex-max counterexamples to Proposition~\ref{prop:nonlift}.
 \end{remark}
 
 \begin{table}[htbp]
 \centering
-\caption{Certified unconditional bounds, $u = 0$ bonus, and mandatory ablations.}\label{tab:ladder}
+\caption{Certified unconditional bounds, sub-regime ladder (Corollary~\ref{cor:subregimes}), and mandatory ablations.}\label{tab:ladder}
 \begin{tabular}{@{}lccc@{}}
 \toprule
 Theorem / Variant & Exact bound & Gap $< 8/3$ & Cluster inequality \\
@@ -322,22 +348,28 @@ Theorem~3 (Separate Model~B) & $3058/1147$ & $2/3441$ & $1147\tau + 43\cD \le 30
 Theorem~2 (Joint-K\"onig only) & $845/317$ & $1/951$ & $317\tau + 12\cD \le 845\nu$ \\
 Theorem~1b (Joint-K\"onig + Lemma~\ref{lem:D1}) & $485/182$ & $1/546$ & $182\tau + 7\cD \le 485\nu$ \\
 Theorem~1a (v1.0.0: J-K + D1 + D2, no new rules) & $413/155$ & $1/465$ & $155\tau + 6\cD \le 413\nu$ \\
-\textbf{Theorem~\ref{thm:main} (J-K + D1 + D2 + D3)} & $\mathbf{365/137}$ & $\mathbf{1/411}$ & $\mathbf{411\tau + 4\cD \le 1095\nu}$ \\
+\textbf{Theorem~\ref{thm:main} (J-K + D1--D3; $+131\eta$ w/ D4)} & $\mathbf{365/137}$ & $\mathbf{1/411}$ & $\mathbf{411\tau + 4\cD \le 1095\nu}$ \\
 \midrule
-Bonus ($u = 0$ + D1 + D2 + D3 + $C_{\mathrm{reg},b_2,\tpair}$) & $269/101$ & $1/303$ & $101\tau + \cD \le 269\nu$ \\
+Bonus ($u = 0$ + D1--D3 + $C_{\mathrm{reg},b_2,\tpair}$) & $269/101$ & $1/303$ & $101\tau + \cD \le 269\nu$ \\
+Theorem~5 ($\eta = 0$, all $u \ge 0$, all $P_0..P_2$) & $269/101$ & $1/303$ & $101\tau + \cD \le 269\nu$ \\
+Theorem~6 ($u = 0, \eta = 0$, all $P_0..P_2$) & $197/74$ & $1/222$ & $296\tau + 3\cD \le 788\nu$ \\
+\textbf{Theorem~7 (Song $P_2$-regime, $\eta = 0$)} & $\mathbf{463/174}$ & $\mathbf{1/174}$ & $696\tau + 7\cD \le 1852\nu$ \\
+Theorem~8 ($\uall = 0, m = p, \eta = 0$) & $66/25$ & $2/75$ & $200\tau + \cD \le 528\nu$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \section{Formal Verification in Lean~4}\label{sec:lean4}
 
-A self-contained, dependency-free Lean~4 formalization (zero Mathlib, compiled under Lean~\texttt{v4.37.1} and Lake~\texttt{5.0.0} with \texttt{-DwarningAsError=true}) lives under \texttt{formal/tuza\_lean4/} and builds cleanly with $0$ warnings, $0$ \texttt{sorry}, $0$ \texttt{admit}, $0$ \texttt{native\_decide}, and $0$ custom axioms. The audit script \texttt{AxiomAudit.lean} invokes \texttt{\#print axioms} on $65$ major declarations (out of $84$ top-level theorems across six modules), confirming that $10$ declarations depend on \emph{no axioms at all} and every remaining theorem depends only on a subset of the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound} (machine-readable record in \texttt{audit/lean4\_formal\_audit.json}, SHA-256 \texttt{1015f18b...43dc6052e0}):
+A self-contained, dependency-free Lean~4 formalization (zero Mathlib, compiled under Lean~\texttt{v4.37.1} and Lake~\texttt{5.0.0} with \texttt{-DwarningAsError=true}) lives under \texttt{formal/tuza\_lean4/} and builds cleanly with $0$ warnings, $0$ \texttt{sorry}, $0$ \texttt{admit}, $0$ \texttt{native\_decide}, and $0$ custom axioms. The audit script \texttt{AxiomAudit.lean} invokes \texttt{\#print axioms} on $92$ major declarations (out of $117$ top-level theorems across eight modules), confirming that $11$ declarations depend on \emph{no axioms at all} and every remaining theorem depends only on a subset of the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound} (machine-readable record in \texttt{audit/lean4\_formal\_audit.json}, SHA-256 \texttt{cacefe15...c334218e}):
 \begin{enumerate}
-  \item \texttt{FarkasLadder.lean} ($33$ theorems): faithful $+1$ constant-coloring unit encoding (Song's Proposition~3.2 verbatim, $8\tau + 1 \le W$ and $32\tau + 1 \le W_{32}$); exact integer Farkas certificates (with explicit partial-sum combinations and exact slacks) for Theorem~\ref{thm:main} ($411\tauG + 4\cD \le 1095\nuG$, $\frac{365}{137}$), Theorem~1a ($155\tauG + 6\cD \le 413\nuG$, $\frac{413}{155}$), 1b ($485/182$), 2 ($845/317$), 3 ($3058/1147$), 4 ($2213/830$), and the $u=0$ bonuses ($269/101$ and $610/229$); cluster summation (Song Theorem~4.2); the Song Remark~5.4 $(12N, 32N)$ ablation witness proving $3\tau = 8k$ without Lemmas~\ref{lem:B1}--\ref{lem:C1}; and exact primal tightness witnesses for both $\frac{365}{137}$ ($137 \cdot 365 = 365 \cdot 137$) and $\frac{413}{155}$ ($155 \cdot 826 = 413 \cdot 310$).
+  \item \texttt{FarkasLadder.lean} ($45$ theorems): faithful $+1$ constant-coloring unit encoding (Song's Proposition~3.2 verbatim, $8\tau + 1 \le W$ and $32\tau + 1 \le W_{32}$); exact integer Farkas certificates (with explicit partial-sum combinations and exact slacks) for Theorem~\ref{thm:main} ($411\tauG + 4\cD \le 1095\nuG$, $\frac{365}{137}$, plus the D4-boosted $+131\eta$ slack theorem), Theorem~1a ($155\tauG + 6\cD \le 413\nuG$, $\frac{413}{155}$), 1b ($485/182$), 2 ($845/317$), 3 ($3058/1147$), 4 ($2213/830$), the $u=0$ bonuses ($269/101$ and $610/229$), and Corollary~\ref{cor:subregimes} Theorems~5--8 (including \texttt{thm7\_strictly\_beats\_song\_157\_59}); cluster summation (Song Theorem~4.2); the Song Remark~5.4 $(12N, 32N)$ ablation witness; and exact primal tightness witnesses for both $\frac{365}{137}$ and $\frac{413}{155}$.
+  \item \texttt{GraphClusterFoundations.lean} ($12$ theorems): self-contained finite simple graphs (\texttt{FinGraph n}), canonical ordered edges (\texttt{StdEdge n}) and triangles (\texttt{StdTri n}), edge-deletion cover validity (the $a = 0$ branch of Song's Lemma~3.1), triangle-cover subadditivity and packing superadditivity over pairwise edge-disjoint cluster decompositions, the end-to-end graph-level bridge \texttt{graph\_tuza\_365\_137\_from\_clusters}, and component monotonicity $q(G) \le \cD$.
   \item \texttt{LemmaB1B2\_Geometry.lean} ($14$ theorems): symbolic proofs over an \emph{arbitrary} vertex type $V$ of Lemma~\ref{lem:B1} (unique Subcase~II-b-2 geometry and $x \neq v_1$), the corollary $|X(q_1)| = 1$, and $t = 3$ impossibility in Lemma~\ref{lem:B2}, plus kernel-checked \texttt{decide} verification of all four fallback weight-$3$ coloring rules for Theorem~3 (six theorems depend on \emph{no axioms at all}).
   \item \texttt{LemmaD1\_P2Matching.lean} ($5$ theorems): strong-induction proof that every loopless multigraph of maximum degree $\le 2$ satisfies $|E(G)| \le |M| + v_2(G)$, yielding Lemma~\ref{lem:D1} ($p_2 \le b_2 + a_2$).
   \item \texttt{LemmaD2\_HingesAndMarks.lean} ($9$ theorems): exact hinge weight identity $w_f + \max(0, n_f - 2) = n_f + 2$, all summed bounds of Lemma~\ref{lem:D2}(1)--(2), a faithful formalization of Vuong's Definition~7.1 (\texttt{ValidMarkSystem}), proof that $(\mathcal{M}_{\mathrm{pair}} \cup \Fnonp, \mathcal{U}_{\mathrm{pair}})$ is valid (Lemma~\ref{lem:D2}(3)), and the automatic at-most-one-edge intersection property.
   \item \texttt{LemmaD3\_ExactHingeWeight.lean} ($11$ theorems): four axiom-free \texttt{decide} proofs giving exact firing counts for $n_f = 1$ ($6/16$), $n_f = 2$ with shared base vertex ($14/32$), $n_f = 2$ with disjoint bases ($30/64 = 15/32$), and zero firing on both constant colorings; a symbolic universal-type ($\forall V$) coverage proof across all four one-gate check triangles; exact weight-$32$ per-hinge and list-summed partition identities; and strict weight-$32$ averaging ($32\tau + 1 \le W_{32}$).
+  \item \texttt{LemmaD4\_MarkingBound.lean} ($9$ theorems): exact $3$-discarding versus $9$-discarding augmentation bounds (one theorem axiom-free), lexicographic score contradiction for $(3|R| + \beta', |R|)$, triangle-only marking cover bound ($\tau - 3\eta + c_1^{\mathrm{pair}} + f_s + f_h - \fpair \le 3k$), and exact $6\eta$ gain over Vuong's Lemma~7.2.
   \item \texttt{LemmaB0C1\_JointKonig.lean} ($12$ theorems): non-vacuous \texttt{E1Maximality} and \texttt{E2Maximality} predicates parameterized over valid packings, yielding Theorem~\ref{thm:B0}, all four exclusion clauses of Lemma~\ref{lem:C1}, the Lemma~3.3 four-for-three distinctness of unpaired roots in $M_0$, the switch cardinalities and K\"onig boundary weight of Theorem~\ref{thm:C1}, and $\tpair \ge \fpair - u$.
 \end{enumerate}
 

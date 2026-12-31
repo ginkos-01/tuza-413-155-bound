@@ -153,15 +153,20 @@ yielding **`411*tau(G) + 4*c_Delta(G) <= 1095*nu(G)`**, i.e., **`tau(G)/nu(G) <=
 | **Theorem 1 (`v1.1.0` PRIMARY): J-K + D1 + D2 + D3** | **`365/137`** | **`2.6642335766`** | **`1/411`** | **`411*tau + 4*c_Delta <= 1095*nu`** |
 | Bonus (`v1.1.0`): `u = 0` + D1 + D2 + D3 + `b2tpair` | `269/101` | `2.6633663366` | `1/303` | `101*tau + c_Delta <= 269*nu` |
 | Bonus (`v1.0.0`): `u = 0` + D1 + D2 + `b2tpair` | `610/229` | `2.6637554585` | `2/687` | `229*tau + 9*c_Delta <= 610*nu` |
+| **Theorem 1 + D4 (`v1.2.0`): `3*eta` marking** | **`365/137`** | **`2.6642335766`** | **`1/411`** | **`411*tau + 4*c_Delta <= 1095*nu` (`+131*eta` slack)** |
+| **Theorem 5 (`v1.2.0`): `eta = 0`, all `u >= 0`, all `P0..P2`** | `269/101` | `2.6633663366` | `1/303` | `101*tau + c_Delta <= 269*nu` |
+| **Theorem 6 (`v1.2.0`): `u = 0, eta = 0`, all `P0..P2`** | `197/74` | `2.6621621622` | `1/222` | `296*tau + 3*c_Delta <= 788*nu` |
+| **Theorem 7 (`v1.2.0`): Song `P2`-regime, `eta = 0`** | **`463/174`** | **`2.6609195402`** | **`1/174`** | `696*tau + 7*c_Delta <= 1852*nu` (`< 157/59`) |
+| **Theorem 8 (`v1.2.0`): Link-free pure-source, `eta = 0`** | `66/25` | `2.6400000000` | `2/75` | `200*tau + c_Delta <= 528*nu` |
 
 ---
 
 ## 6. Computational & Formal Audit Summary
 
-- **`certs/verify_proof_independently.py` (zero-dependency Python stdlib):** Exit `0`, `VERIFIED_OK`. Verifies all 6 SHA-256 digests, `artifacts/certificates/` byte-identity, both ablations (`8/3`), all 6 unconditional theorems, and the `269/101` bonus over `Fraction` (including `col_row_scale = 4` integrality).
+- **`certs/verify_proof_independently.py` (zero-dependency Python stdlib):** Exit `0`, `VERIFIED_OK`. Verifies all 6 SHA-256 digests, `artifacts/certificates/` byte-identity, both ablations (`8/3`), and all **12 theorem blocks** over `Fraction` (including `col_row_scale = 4`, Lemma D4 `+131*eta` slack, and `463/174 < 157/59`).
 - **`experiments/exp_05_prop52b_nonliftability/prop52b_nonliftability_cert.json`:** Global lex-max counterexamples (`Tree-glued`, `Star-chain M=2`, `Star-chain M=3`) plus `M = 2..10` canonical family checks refuting `fs + fh <= u_all + fpair + C*eta`.
 - **`audit/baseline_audit_report.json`:** `PASS_ZERO_VIOLATIONS` across 520 global lex-max graphs (`200` exact $2^{|V|}$ colorings, 0 violations).
 - **`experiments/exp_01_lemma35_u_coupling/uB_geometry_bell_cert.json`:** `Bell(7) = 877` & `Bell(8) = 4,140` exhaustive checks (`0` exceptions).
 - **`audit/uB_flip_theorem_audit.json`:** `PASS_ZERO_VIOLATIONS` for joint $M_0 \sqcup M_1$, separate $M_B$, all 4 Lemma C1 refutations, and constructive Lemma D2 gadgets.
-- **`formal/tuza_lean4/` (Lean 4 `v4.37.1`, Lake `5.0.0`, zero Mathlib, `-DwarningAsError=true`):** `84` top-level theorems across `6` modules (`FarkasLadder`, `LemmaB1B2_Geometry`, `LemmaD1_P2Matching`, `LemmaD2_HingesAndMarks`, `LemmaD3_ExactHingeWeight`, `LemmaB0C1_JointKonig`); `65` audited declarations (`10` axiom-free; all others use only `propext`, `Classical.choice`, `Quot.sound`). Audit record: `audit/lean4_formal_audit.json` (SHA-256: `1015f18b59e6ca6e94ca55449fc7f0cef9f03f285e1c08aab1d34c43dc6052e0`).
+- **`formal/tuza_lean4/` (Lean 4 `v4.37.1`, Lake `5.0.0`, zero Mathlib, `-DwarningAsError=true`):** `117` top-level theorems across `8` modules (`FarkasLadder`, `GraphClusterFoundations`, `LemmaB1B2_Geometry`, `LemmaD1_P2Matching`, `LemmaD2_HingesAndMarks`, `LemmaD3_ExactHingeWeight`, `LemmaD4_MarkingBound`, `LemmaB0C1_JointKonig`); `92` audited declarations (`11` axiom-free; all others use only `propext`, `Classical.choice`, `Quot.sound`). Audit record: `audit/lean4_formal_audit.json` (SHA-256: `cacefe15ecc86ba5717ad51532bb50480fdaf15d4ee9e725fb4f3e06c334218e`).
 - **LaTeX preprint:** [tuza_413_155_preprint.tex](tuza_413_155_preprint.tex) (compiled in CI to [tuza_413_155_preprint.pdf](tuza_413_155_preprint.pdf)).

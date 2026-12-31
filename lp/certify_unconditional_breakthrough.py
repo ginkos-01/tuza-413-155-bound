@@ -23,7 +23,10 @@ Also runs:
   - TWO mandatory ablation regressions (both restore exact 8/3):
       1. Unmodified baseline matrix alone -> 8/3.
       2. Baseline + Lemma D1 + Lemma D2 + Lemma D3 + C_reg_b2_tpair WITHOUT Lemma B1-C1 -> 8/3.
-  - Extra variants: u_zero_unrestricted_D1_D2_D3_b2tpair (269/101),
+  - Extra variants: thm1_with_D4_3eta (365/137, +131*eta slack),
+    eta0_all_u_269_101 (269/101), u0_eta0_197_74 (197/74),
+    song_P2_eta0_463_174 (463/174), linkfree_puresource_eta0_66_25 (66/25),
+    u_zero_unrestricted_D1_D2_D3_b2tpair (269/101),
     u_zero_unrestricted_D1_D2_b2tpair (610/229), thm1_pure_3_4_b_9_4_j_no_Dhinge (1921/721),
     legacy_4_degenerate_1_5 (8530/3199), thm1_plus_Creg_b2_tpair_CpageM1_sharp52 (365/137).
   - Exact integer Farkas clearing + SymPy symbolic verification (diff == 0).
@@ -759,6 +762,78 @@ def main() -> None:
         "farkas_dual_verified_over_Q": ext_cert["farkas_dual_verified_over_Q"],
     }
     print(f"[variant thm1+b2tp+M1+sh52   ] exact={ext_cert['exact_bound']} ({ext_cert['exact_bound_float']:.10f}) cluster: {ext_int['cluster_inequality']}")
+
+    # Step 9 (v1.2.0): Lemma D4 (3*eta in C_mark_ppp) + Theorems 5-8 zero-deficit/sub-regime ladder
+    d4_spec = load_lp_spec(bt_path, regime="general")
+    for r in d4_spec["ub_rows"]:
+        if r["name"] == "C_mark_ppp":
+            r["coeffs"]["eta"] = Fraction(-3)
+            r["source"] = "Lemma D4: triangle-only augmentation (U = empty) tightens 9*eta -> 3*eta"
+    d4_cert = certify_lp(d4_spec)
+    d4_int = clear_to_integer_proof(d4_spec, d4_cert, col_row_scale=4)
+    assert d4_cert["exact_bound"] == "365/137"
+    assert (d4_int["P"], d4_int["Q"], d4_int["c_delta_coeff"]) == (411, 1095, 4)
+    assert d4_int["nonneg_slack_terms"]["eta"] == 131
+    variants["thm1_with_D4_3eta"] = pack_theorem_block(d4_spec, d4_cert, d4_int)
+    print(f"[v1.2.0 THM 1 + D4 (3*eta)   ] exact={d4_cert['exact_bound']} ({d4_cert['exact_bound_float']:.10f}) gap={d4_cert['gap_below_8_3']}  cluster: {d4_int['reduced_cluster_inequality']}  eta_slack={d4_int['nonneg_slack_terms']['eta']}")
+
+    prop52b_ub = {"name": "prop52b", "coeffs": {"fs": "1", "fh": "1", "u_all": "-1", "fpair": "-1"}, "rhs": "0"}
+    b2tpair_ub = {"name": "C_reg_b2_tpair", "coeffs": {"tau": "1", "a": "1", "u": "1", "b2": "1", "tpair": "1"}, "rhs": "3"}
+    eta0_eq = {"name": "reg_eta_zero", "coeffs": {"eta": "1"}, "rhs": "0"}
+    u0_eq = {"name": "reg_u_zero", "coeffs": {"u": "1"}, "rhs": "0"}
+
+    # Theorem 5: eta = 0, ALL u >= 0, ALL P0/P1/P2 (NO C_reg_b2_tpair, NO u = 0) -> 269/101
+    t5_spec = load_lp_spec(bt_path, regime="general", extra_eq=[eta0_eq], extra_ub=[prop52b_ub])
+    t5_cert = certify_lp(t5_spec)
+    t5_int = clear_to_integer_proof(t5_spec, t5_cert, col_row_scale=4)
+    assert t5_cert["exact_bound"] == "269/101"
+    assert (t5_int["reduced_P"], t5_int["reduced_c_delta_coeff"], t5_int["reduced_Q"]) == (101, 1, 269)
+    variants["eta0_all_u_269_101"] = pack_theorem_block(t5_spec, t5_cert, t5_int)
+    print(f"[v1.2.0 THM 5 eta=0 all u    ] exact={t5_cert['exact_bound']} ({t5_cert['exact_bound_float']:.10f}) gap={t5_cert['gap_below_8_3']}  cluster: {t5_int['reduced_cluster_inequality']}")
+
+    # Theorem 6: u = 0, eta = 0, ALL P0/P1/P2 -> 197/74
+    t6_spec = load_lp_spec(bt_path, regime="general", extra_eq=[u0_eq, eta0_eq], extra_ub=[prop52b_ub, b2tpair_ub])
+    t6_cert = certify_lp(t6_spec)
+    t6_int = clear_to_integer_proof(t6_spec, t6_cert, col_row_scale=4)
+    assert t6_cert["exact_bound"] == "197/74"
+    assert (t6_int["reduced_P"], t6_int["reduced_c_delta_coeff"], t6_int["reduced_Q"]) == (296, 3, 788)
+    variants["u0_eta0_197_74"] = pack_theorem_block(t6_spec, t6_cert, t6_int)
+    print(f"[v1.2.0 THM 6 u=0, eta=0     ] exact={t6_cert['exact_bound']} ({t6_cert['exact_bound_float']:.10f}) gap={t6_cert['gap_below_8_3']}  cluster: {t6_int['reduced_cluster_inequality']}")
+
+    # Theorem 7: Song Cor 5.3 P2-regime (u=0, p1=0, u_all<=3*b2), eta = 0, NO y <= fs -> 463/174 (< 157/59!)
+    t7_spec = load_lp_spec(
+        bt_path,
+        regime="general",
+        extra_eq=[u0_eq, {"name": "reg_p1_zero", "coeffs": {"p1": "1"}, "rhs": "0"}, eta0_eq],
+        extra_ub=[{"name": "reg_uall_le_3b2", "coeffs": {"u_all": "1", "b2": "-3"}, "rhs": "0"}, prop52b_ub, b2tpair_ub],
+    )
+    t7_cert = certify_lp(t7_spec)
+    t7_int = clear_to_integer_proof(t7_spec, t7_cert, col_row_scale=4)
+    assert t7_cert["exact_bound"] == "463/174"
+    assert 463 * 59 < 157 * 174
+    assert (t7_int["reduced_P"], t7_int["reduced_c_delta_coeff"], t7_int["reduced_Q"]) == (696, 7, 1852)
+    variants["song_P2_eta0_463_174"] = pack_theorem_block(t7_spec, t7_cert, t7_int)
+    print(f"[v1.2.0 THM 7 Song P2 eta=0  ] exact={t7_cert['exact_bound']} ({t7_cert['exact_bound_float']:.10f}) gap={t7_cert['gap_below_8_3']}  cluster: {t7_int['reduced_cluster_inequality']}  (< 157/59!)")
+
+    # Theorem 8: Link-free pure-source (u_all=0, m=p => p0=p1=p2=0), eta = 0 -> 66/25
+    t8_spec = load_lp_spec(
+        bt_path,
+        regime="general",
+        extra_eq=[
+            {"name": "reg_uall_zero", "coeffs": {"u_all": "1"}, "rhs": "0"},
+            {"name": "reg_p0_zero", "coeffs": {"p0": "1"}, "rhs": "0"},
+            {"name": "reg_p1_zero", "coeffs": {"p1": "1"}, "rhs": "0"},
+            {"name": "reg_p2_zero", "coeffs": {"p2": "1"}, "rhs": "0"},
+            eta0_eq,
+        ],
+        extra_ub=[prop52b_ub, b2tpair_ub],
+    )
+    t8_cert = certify_lp(t8_spec)
+    t8_int = clear_to_integer_proof(t8_spec, t8_cert, col_row_scale=4)
+    assert t8_cert["exact_bound"] == "66/25"
+    assert (t8_int["reduced_P"], t8_int["reduced_c_delta_coeff"], t8_int["reduced_Q"]) == (200, 1, 528)
+    variants["linkfree_puresource_eta0_66_25"] = pack_theorem_block(t8_spec, t8_cert, t8_int)
+    print(f"[v1.2.0 THM 8 pure-src eta=0 ] exact={t8_cert['exact_bound']} ({t8_cert['exact_bound_float']:.10f}) gap={t8_cert['gap_below_8_3']}  cluster: {t8_int['reduced_cluster_inequality']}")
 
     full_cert = {
         "status": "PASS_STRICT_BELOW_8_3",

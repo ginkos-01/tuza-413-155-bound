@@ -6,12 +6,17 @@ Every hypothesis from Vuong (`arXiv:2612.12882`) and Song (`hexagon:2612.00916v1
 is passed explicitly as a `structure` field.
 
 Certified unconditional ladder:
-- Theorem 1  (PRIMARY, Joint-König + D1 + D2): `155 * tau + 6 * c_Delta <= 413 * nu`
-- Theorem 1b (Joint-König + D1):              `182 * tau + 7 * c_Delta <= 485 * nu`
-- Theorem 2  (Joint-König only, Lemma C1):    `317 * tau + 12 * c_Delta <= 845 * nu`
-- Theorem 3  (Separate Model B):              `1147 * tau + 43 * c_Delta <= 3058 * nu`
-- Theorem 4  (Separate Pure-König):           `830 * tau + 31 * c_Delta <= 2213 * nu`
-- Bonus (u = 0, C_reg_b2_tpair + D1 + D2):    `229 * tau + 9 * c_Delta <= 610 * nu`
+- Theorem 1  (PRIMARY, J-K + D1 + D2 + D3):    `411 * tau + 4 * c_Delta <= 1095 * nu` (`365/137`; `+131*eta` with D4)
+- Theorem 1a (v1.0.0, J-K + D1 + D2):          `155 * tau + 6 * c_Delta <= 413 * nu`  (`413/155`)
+- Theorem 1b (Joint-König + D1):               `182 * tau + 7 * c_Delta <= 485 * nu`  (`485/182`)
+- Theorem 2  (Joint-König only, Lemma C1):     `317 * tau + 12 * c_Delta <= 845 * nu` (`845/317`)
+- Theorem 3  (Separate Model B):               `1147 * tau + 43 * c_Delta <= 3058 * nu` (`3058/1147`)
+- Theorem 4  (Separate Pure-König):            `830 * tau + 31 * c_Delta <= 2213 * nu` (`2213/830`)
+- Bonus (u = 0, C_reg_b2_tpair + D1 + D2 + D3): `101 * tau + c_Delta <= 269 * nu`     (`269/101`)
+- Theorem 5 (eta = 0, all u >= 0, all P0..P2): `101 * tau + c_Delta <= 269 * nu`      (`269/101`)
+- Theorem 6 (u = 0, eta = 0, all P0..P2):      `296 * tau + 3 * c_Delta <= 788 * nu`  (`197/74`)
+- Theorem 7 (Song P2-regime, eta = 0):         `696 * tau + 7 * c_Delta <= 1852 * nu` (`463/174 < 157/59`)
+- Theorem 8 (link-free pure-source, eta = 0):  `200 * tau + c_Delta <= 528 * nu`      (`66/25`)
 -/
 
 namespace Tuza413
@@ -529,6 +534,257 @@ theorem bonus_u0_269_101
 
 theorem gap_269_101_strictly_below_8_3 : 3 * 269 = 8 * 101 - 1 := by omega
 
+/-! ## Theorem 1 + Lemma D4 (3η Triangle-Only Marking): `+131 * eta` deficit slack -/
+
+theorem thm0_primary_365_137_D4_exact_slacks
+    (s : BaselineState) (jk : JointKonigHyp s) (d1 : LemmaD1Hyp s) (d2 : LemmaD2Hyp s)
+    (d3 : JointKonigD3ColHyp s jk d2)
+    (hD4 : s.tau - 3 * s.eta + s.c1_pair + s.fs + s.fh - s.fpair ≤ 3 * s.k) :
+    411 * s.tau + 4 * s.c_delta_unit + 131 * s.eta + 25 * s.y2 + 9 * s.y3
+      + 9 * s.y4 + 9 * s.y5 + 43 * s.c3 + 11 * s.p0 + 6 * d3.j3p ≤ 1095 * s.k := by
+  have hc1 : 135 * (s.tau + s.p + 3 * s.eta - s.h - s.y)
+      + 3 * (s.tau + s.p + 3 * s.eta - 2 * s.fs - 3 * s.fh)
+      ≤ 138 * (3 * s.k) := by
+    have := s.ub_C_res; have := s.ub_C_res_star_2fs3fh; omega
+  have hc2 : 4 * (32 * s.tau + s.c_delta_unit + 32 * s.h + 36 * s.y + 4 * s.y2 + 4 * d2.D_hinge + d3.j2
+        - 48 * s.a - 48 * s.p - 16 * jk.mu - 16 * s.u - 4 * s.lam - 4 * s.b - 8 * s.j)
+      + 64 * (s.tau + s.a + s.u + jk.mu)
+      ≤ 4 * (48 * s.k) + 64 * (3 * s.k) := by
+    have := d3.ub_C_col_joint_D3; have := jk.ub_C_reg_joint; omega
+  have hc3 : 11 * (s.tau + s.a + s.u + s.b2)
+      + 9 * (s.tau + s.a + s.u + s.tpair)
+      + 7 * (s.tau + s.lam + s.h + s.b + 3 * s.eta - s.j)
+      ≤ 27 * (3 * s.k) := by
+    have := s.ub_C_reg_b2; have := s.ub_C_reg_tpair; have := s.ub_C_page; omega
+  have hc4 : 43 * (s.tau + 2 * s.a + s.p + s.j + s.c3 - 6 * s.eta)
+      + 7 * (s.tau - 3 * s.eta + s.c1_pair + s.fs + s.fh - s.fpair)
+      + 4 * (s.tau - 9 * s.eta + s.c1_pair + s.fs + s.fh - s.fpair + d2.j_pair)
+      ≤ 43 * (4 * s.k) + 11 * (3 * s.k) := by
+    have := s.ub_C_mark; have := d2.ub_C_mark_ppp_U; omega
+  have hc5 : 11 * (s.p2 - s.b2 - s.a2)
+      + 2 * (s.fpair - s.fs + s.b - s.fh - d2.b_pair)
+      + 2 * (d2.b_pair - 2 * d2.j_pair - d2.D_hinge)
+      + 3 * (s.b - s.lam) + 3 * (s.lam - s.fs)
+      + 9 * (s.fpair - s.u - s.tpair) + 10 * (d3.j3p - d2.D_hinge) ≤ 0 := by
+    have := d1.ub_p2_le_b2_plus_a2
+    have := d2.ub_b_pair_ge_fpair_minus_nonL
+    have := d2.ub_b_pair_le_2jpair_plus_D
+    have := s.ub_b_le_lam; have := s.ub_lam_le_fs
+    have := s.ub_tpair_ge_fpair_minus_u; have := d3.ub_j3p_le_D
+    omega
+  have heq : 11 * (s.a + s.m + s.eta - s.k)
+      - 11 * (s.c1_pair + s.u_all - s.a)
+      - 11 * (s.a1 + s.a2 - s.u_all)
+      + 11 * (s.p + s.p0 + s.p1 + s.p2 - s.m)
+      + 11 * (s.a1 + 2 * s.a2 - s.u - s.p1 - 2 * s.p2)
+      + 9 * (s.lam + s.y2 + s.y3 + s.y4 + s.y5 - s.y)
+      + 4 * (d3.j1 + d3.j2 + d3.j3p - s.j)
+      - 4 * (d3.j1 + 2 * d3.j2 + 2 * d3.j3p + d2.D_hinge - s.b) = 0 := by
+    have := s.eq_k_partition; have := s.eq_paired_root_touch_split
+    have := s.eq_a1_a2_eq_u_all; have := s.eq_residual_partition
+    have := s.eq_wing_hit_balance; have := s.eq_greedy_group_partition
+    have := d3.eq_j_split; have := d3.eq_b_split
+    omega
+  omega
+
+/-! ## Theorem 5 (`η = 0`, ALL `u ≥ 0`, ALL `P₀..P₂`, NO `C_reg_b2_tpair`): `101 * tau + c_Delta <= 269 * nu` -/
+
+theorem thm5_eta0_all_u_269_101
+    (s : BaselineState) (jk : JointKonigHyp s) (d1 : LemmaD1Hyp s) (d2 : LemmaD2Hyp s)
+    (d3 : JointKonigD3ColHyp s jk d2)
+    (h52b : s.fs + s.fh ≤ s.u_all + s.fpair) :
+    101 * s.tau + s.c_delta_unit ≤ 269 * s.k := by
+  have hc1 : 33 * (s.tau + s.p + 3 * s.eta - s.h - s.y)
+      + (s.tau + s.p + 3 * s.eta - 2 * s.fs - 3 * s.fh) ≤ 34 * (3 * s.k) := by
+    have := s.ub_C_res; have := s.ub_C_res_star_2fs3fh; omega
+  have hc2 : (32 * s.tau + s.c_delta_unit + 32 * s.h + 36 * s.y + 4 * s.y2 + 4 * d2.D_hinge + d3.j2
+        - 48 * s.a - 48 * s.p - 16 * jk.mu - 16 * s.u - 4 * s.lam - 4 * s.b - 8 * s.j)
+      + 16 * (s.tau + s.a + s.u + jk.mu) ≤ 48 * s.k + 16 * (3 * s.k) := by
+    have := d3.ub_C_col_joint_D3; have := jk.ub_C_reg_joint; omega
+  have hc3 : 4 * (s.tau + s.a + s.u + s.b2)
+      + 4 * (s.tau + s.a + s.u + s.tpair)
+      + (s.tau + s.lam + s.h + s.b + 3 * s.eta - s.j) ≤ 9 * (3 * s.k) := by
+    have := s.ub_C_reg_b2; have := s.ub_C_reg_tpair; have := s.ub_C_page; omega
+  have hc4 : 10 * (s.tau + 2 * s.a + s.p + s.j + s.c3 - 6 * s.eta) ≤ 10 * (4 * s.k) := by
+    have := s.ub_C_mark; omega
+  have hc5 : 4 * (s.p2 - s.b2 - s.a2)
+      + (d2.b_pair - s.fpair)
+      + (s.fpair - s.fs + s.b - s.fh - d2.b_pair)
+      + (s.b - s.lam) + (s.lam - s.fs)
+      + 4 * (s.fpair - s.u - s.tpair)
+      + 3 * (d3.j3p - d2.D_hinge)
+      + 4 * (s.fs + s.fh - s.u_all - s.fpair) ≤ 0 := by
+    have := d1.ub_p2_le_b2_plus_a2
+    have := d2.ub_b_pair_le_fpair
+    have := d2.ub_b_pair_ge_fpair_minus_nonL
+    have := s.ub_b_le_lam; have := s.ub_lam_le_fs
+    have := s.ub_tpair_ge_fpair_minus_u; have := d3.ub_j3p_le_D
+    omega
+  have heq : 4 * (s.a + s.m + s.eta - s.k)
+      - 4 * (s.a1 + s.a2 - s.u_all)
+      + 4 * (s.p + s.p0 + s.p1 + s.p2 - s.m)
+      + 4 * (s.a1 + 2 * s.a2 - s.u - s.p1 - 2 * s.p2)
+      + 3 * (s.lam + s.y2 + s.y3 + s.y4 + s.y5 - s.y)
+      + (d3.j1 + d3.j2 + d3.j3p - s.j)
+      - (d3.j1 + 2 * d3.j2 + 2 * d3.j3p + d2.D_hinge - s.b) = 0 := by
+    have := s.eq_k_partition; have := s.eq_a1_a2_eq_u_all
+    have := s.eq_residual_partition; have := s.eq_wing_hit_balance
+    have := s.eq_greedy_group_partition; have := d3.eq_j_split; have := d3.eq_b_split
+    omega
+  have _ := s.hc_delta_unit; have _ := s.heta; have _ := s.hy2; have _ := s.hy3
+  have _ := s.hy4; have _ := s.hy5; have _ := s.hc3; have _ := s.hp0; have _ := d3.hj3p
+  omega
+
+/-! ## Theorem 6 (`u = 0, η = 0`, ALL `P₀..P₂`): `296 * tau + 3 * c_Delta <= 788 * nu` (`197/74`) -/
+
+theorem thm6_u0_eta0_197_74
+    (s : BaselineState) (jk : JointKonigHyp s) (d1 : LemmaD1Hyp s) (d2 : LemmaD2Hyp s)
+    (d3 : JointKonigD3ColHyp s jk d2)
+    (hu0 : s.u = 0)
+    (h52b : s.fs + s.fh ≤ s.u_all + s.fpair)
+    (hreg_bt : s.tau + s.a + s.u + s.b2 + s.tpair ≤ 3 * s.k) :
+    296 * s.tau + 3 * s.c_delta_unit ≤ 788 * s.k := by
+  have hc1 : 96 * (s.tau + s.p + 3 * s.eta - s.h - s.y)
+      + 4 * (s.tau + s.p + 3 * s.eta - 2 * s.fs - 3 * s.fh) ≤ 100 * (3 * s.k) := by
+    have := s.ub_C_res; have := s.ub_C_res_star_2fs3fh; omega
+  have hc2 : 3 * (32 * s.tau + s.c_delta_unit + 32 * s.h + 36 * s.y + 4 * s.y2 + 4 * d2.D_hinge + d3.j2
+        - 48 * s.a - 48 * s.p - 16 * jk.mu - 16 * s.u - 4 * s.lam - 4 * s.b - 8 * s.j)
+      + 48 * (s.tau + s.a + s.u + jk.mu) ≤ 3 * (48 * s.k) + 48 * (3 * s.k) := by
+    have := d3.ub_C_col_joint_D3; have := jk.ub_C_reg_joint; omega
+  have hc3 : 17 * (s.tau + s.a + s.u + s.b2 + s.tpair) ≤ 17 * (3 * s.k) := by omega
+  have hc4 : 27 * (s.tau + 2 * s.a + s.p + s.j + s.c3 - 6 * s.eta)
+      + 8 * (s.tau - 9 * s.eta + s.c1_pair + s.fs + s.fh - s.fpair)
+      ≤ 27 * (4 * s.k) + 8 * (3 * s.k) := by
+    have := s.ub_C_mark; have := s.ub_C_mark_ppp; omega
+  have hc5 : 17 * (s.p2 - s.b2 - s.a2)
+      + 5 * (d2.b_pair - s.fpair)
+      + 5 * (s.fpair - s.fs + s.b - s.fh - d2.b_pair)
+      + 4 * (s.b - s.lam) + 4 * (s.lam - s.fs)
+      + 17 * (s.fpair - s.u - s.tpair)
+      + 9 * (d3.j3p - d2.D_hinge)
+      + 9 * (s.fs + s.fh - s.u_all - s.fpair) ≤ 0 := by
+    have := d1.ub_p2_le_b2_plus_a2
+    have := d2.ub_b_pair_le_fpair
+    have := d2.ub_b_pair_ge_fpair_minus_nonL
+    have := s.ub_b_le_lam; have := s.ub_lam_le_fs
+    have := s.ub_tpair_ge_fpair_minus_u; have := d3.ub_j3p_le_D
+    omega
+  have heq : 17 * (s.a + s.m + s.eta - s.k)
+      - 8 * (s.c1_pair + s.u_all - s.a)
+      - 17 * (s.a1 + s.a2 - s.u_all)
+      + 17 * (s.p + s.p0 + s.p1 + s.p2 - s.m)
+      + 17 * (s.a1 + 2 * s.a2 - s.u - s.p1 - 2 * s.p2)
+      + 12 * (s.lam + s.y2 + s.y3 + s.y4 + s.y5 - s.y)
+      + 3 * (d3.j1 + d3.j2 + d3.j3p - s.j)
+      - 3 * (d3.j1 + 2 * d3.j2 + 2 * d3.j3p + d2.D_hinge - s.b)
+      + 17 * s.u = 0 := by
+    have := s.eq_k_partition; have := s.eq_paired_root_touch_split
+    have := s.eq_a1_a2_eq_u_all; have := s.eq_residual_partition
+    have := s.eq_wing_hit_balance; have := s.eq_greedy_group_partition
+    have := d3.eq_j_split; have := d3.eq_b_split
+    omega
+  have _ := s.hc_delta_unit; have _ := s.heta; have _ := s.hy2; have _ := s.hy3
+  have _ := s.hy4; have _ := s.hy5; have _ := s.hc3; have _ := s.hp0; have _ := d3.hj3p
+  omega
+
+theorem gap_197_74_strictly_below_8_3 : 3 * 197 = 8 * 74 - 1 := by omega
+
+/-! ## Theorem 7 (Song Cor 5.3 P₂-regime, `η = 0`, NO `y ≤ fs`): `696 * tau + 7 * c_Delta <= 1852 * nu` (`463/174 < 157/59`) -/
+
+theorem thm7_song_P2_eta0_463_174
+    (s : BaselineState) (jk : JointKonigHyp s) (d1 : LemmaD1Hyp s) (d2 : LemmaD2Hyp s)
+    (d3 : JointKonigD3ColHyp s jk d2)
+    (hu0 : s.u = 0)
+    (huall3b2 : s.u_all ≤ 3 * s.b2)
+    (h52b : s.fs + s.fh ≤ s.u_all + s.fpair)
+    (hreg_bt : s.tau + s.a + s.u + s.b2 + s.tpair ≤ 3 * s.k) :
+    696 * s.tau + 7 * s.c_delta_unit ≤ 1852 * s.k := by
+  have hc1 : 224 * (s.tau + s.p + 3 * s.eta - s.h - s.y)
+      + 12 * (s.tau + s.p + 3 * s.eta - 2 * s.fs - 3 * s.fh) ≤ 236 * (3 * s.k) := by
+    have := s.ub_C_res; have := s.ub_C_res_star_2fs3fh; omega
+  have hc2 : 7 * (32 * s.tau + s.c_delta_unit + 32 * s.h + 36 * s.y + 4 * s.y2 + 4 * d2.D_hinge + d3.j2
+        - 48 * s.a - 48 * s.p - 16 * jk.mu - 16 * s.u - 4 * s.lam - 4 * s.b - 8 * s.j)
+      + 112 * (s.tau + s.a + s.u + jk.mu) ≤ 7 * (48 * s.k) + 112 * (3 * s.k) := by
+    have := d3.ub_C_col_joint_D3; have := jk.ub_C_reg_joint; omega
+  have hc3 : 61 * (s.tau + s.a + s.u + s.b2 + s.tpair) ≤ 61 * (3 * s.k) := by omega
+  have hc4 : 63 * (s.tau + 2 * s.a + s.p + s.j + s.c3 - 6 * s.eta) ≤ 63 * (4 * s.k) := by
+    have := s.ub_C_mark; omega
+  have hc5 : 37 * (s.p2 - s.b2 - s.a2)
+      + 9 * (d2.b_pair - s.fpair)
+      + 9 * (s.fpair - s.fs + s.b - s.fh - d2.b_pair)
+      + 12 * (s.b - s.lam) + 12 * (s.lam - s.fs)
+      + 61 * (s.fpair - s.u - s.tpair)
+      + 21 * (d3.j3p - d2.D_hinge)
+      + 8 * (s.u_all - 3 * s.b2)
+      + 45 * (s.fs + s.fh - s.u_all - s.fpair) ≤ 0 := by
+    have := d1.ub_p2_le_b2_plus_a2
+    have := d2.ub_b_pair_le_fpair
+    have := d2.ub_b_pair_ge_fpair_minus_nonL
+    have := s.ub_b_le_lam; have := s.ub_lam_le_fs
+    have := s.ub_tpair_ge_fpair_minus_u; have := d3.ub_j3p_le_D
+    omega
+  have heq : 37 * (s.a + s.m + s.eta - s.k)
+      - 37 * (s.a1 + s.a2 - s.u_all)
+      + 37 * (s.p + s.p0 + s.p1 + s.p2 - s.m)
+      + 37 * (s.a1 + 2 * s.a2 - s.u - s.p1 - 2 * s.p2)
+      + 28 * (s.lam + s.y2 + s.y3 + s.y4 + s.y5 - s.y)
+      + 7 * (d3.j1 + d3.j2 + d3.j3p - s.j)
+      - 7 * (d3.j1 + 2 * d3.j2 + 2 * d3.j3p + d2.D_hinge - s.b)
+      + 37 * s.u = 0 := by
+    have := s.eq_k_partition; have := s.eq_a1_a2_eq_u_all
+    have := s.eq_residual_partition; have := s.eq_wing_hit_balance
+    have := s.eq_greedy_group_partition; have := d3.eq_j_split; have := d3.eq_b_split
+    omega
+  have _ := s.hc_delta_unit; have _ := s.heta; have _ := s.hy2; have _ := s.hy3
+  have _ := s.hy4; have _ := s.hy5; have _ := s.hc3; have _ := s.hfpair
+  have _ := s.hp0; have _ := d3.hj3p
+  omega
+
+theorem gap_463_174_strictly_below_8_3 : 3 * 463 = 8 * 174 - 3 := by omega
+theorem thm7_strictly_beats_song_157_59 : 463 * 59 < 157 * 174 := by omega
+
+/-! ## Theorem 8 (Link-free pure-source `u_all = 0, m = p`, `η = 0`): `200 * tau + c_Delta <= 528 * nu` (`66/25`) -/
+
+theorem thm8_linkfree_puresource_eta0_66_25
+    (s : BaselineState) (jk : JointKonigHyp s) (d2 : LemmaD2Hyp s)
+    (d3 : JointKonigD3ColHyp s jk d2)
+    (huall0 : s.u_all = 0)
+    (hp0 : s.p0 = 0) (hp1 : s.p1 = 0) (hp2 : s.p2 = 0)
+    (h52b : s.fs + s.fh ≤ s.u_all + s.fpair) :
+    200 * s.tau + s.c_delta_unit ≤ 528 * s.k := by
+  have hc1 : 36 * (s.tau + s.p + 3 * s.eta - s.h - s.y)
+      + 24 * (s.tau + s.p + 3 * s.eta - 2 * s.fs - 3 * s.fh)
+      + 12 * (s.tau + s.p + 3 * s.eta - s.h - 2 * s.fs) ≤ 72 * (3 * s.k) := by
+    have := s.ub_C_res; have := s.ub_C_res_star_2fs3fh; have := s.ub_C_res_star_h2fs; omega
+  have hc2 : (32 * s.tau + s.c_delta_unit + 32 * s.h + 36 * s.y + 4 * s.y2 + 4 * d2.D_hinge + d3.j2
+        - 48 * s.a - 48 * s.p - 16 * jk.mu - 16 * s.u - 4 * s.lam - 4 * s.b - 8 * s.j)
+      + 16 * (s.tau + s.a + s.u + jk.mu) ≤ 48 * s.k + 16 * (3 * s.k) := by
+    have := d3.ub_C_col_joint_D3; have := jk.ub_C_reg_joint; omega
+  have hc3 : 64 * (s.tau + s.a + s.u + s.tpair)
+      + 16 * (s.tau + s.lam + s.h + s.b + 3 * s.eta - s.j) ≤ 80 * (3 * s.k) := by
+    have := s.ub_C_reg_tpair; have := s.ub_C_page; omega
+  have hc5 : 12 * (s.b - s.lam) + 25 * (s.j - s.b)
+      + 8 * (s.fpair - s.c1_pair)
+      + 64 * (s.fpair - s.u - s.tpair)
+      + 3 * (d3.j3p - d2.D_hinge)
+      + 72 * (s.fs + s.fh - s.u_all - s.fpair) ≤ 0 := by
+    have := s.ub_b_le_lam; have := s.ub_j_le_b; have := s.ub_fpair_le_c1_pair
+    have := s.ub_tpair_ge_fpair_minus_u; have := d3.ub_j3p_le_D
+    omega
+  have heq : -24 * (s.a + s.m + s.eta - s.k)
+      + 8 * (s.c1_pair + s.u_all - s.a)
+      - 24 * (s.p + s.p0 + s.p1 + s.p2 - s.m)
+      + (d3.j1 + d3.j2 + d3.j3p - s.j)
+      - (d3.j1 + 2 * d3.j2 + 2 * d3.j3p + d2.D_hinge - s.b)
+      + 64 * s.u_all + 24 * s.p0 + 24 * s.p1 + 24 * s.p2 = 0 := by
+    have := s.eq_k_partition; have := s.eq_paired_root_touch_split
+    have := s.eq_residual_partition; have := d3.eq_j_split; have := d3.eq_b_split
+    omega
+  have _ := s.hc_delta_unit; have _ := s.heta; have _ := s.hy2; have _ := d3.hj3p
+  omega
+
+theorem gap_66_25_strictly_below_8_3 : 3 * 66 = 8 * 25 - 2 := by omega
+
 /-! ## Bonus Corollary (`u = 0` + `C_reg_b2_tpair` + D1 + D2): `229 * tau + 9 * c_Delta <= 610 * nu` -/
 
 theorem bonus_u0_610_229
@@ -638,6 +894,24 @@ theorem tuza_2213_830_cluster_theorem (tau_G nu_G : Int) (clusters : List (Int �
     (h : ∀ p, p ∈ clusters → 830 * p.1 + 31 ≤ 2213 * p.2) :
     830 * tau_G + 31 * (clusters.length : Int) ≤ 2213 * nu_G :=
   cluster_summation 830 31 2213 tau_G nu_G clusters htau hnu (by omega) (by omega) h
+
+theorem tuza_197_74_cluster_theorem (tau_G nu_G : Int) (clusters : List (Int × Int))
+    (htau : tau_G ≤ sumFst clusters) (hnu : sumSnd clusters ≤ nu_G)
+    (h : ∀ p, p ∈ clusters → 296 * p.1 + 3 ≤ 788 * p.2) :
+    296 * tau_G + 3 * (clusters.length : Int) ≤ 788 * nu_G :=
+  cluster_summation 296 3 788 tau_G nu_G clusters htau hnu (by omega) (by omega) h
+
+theorem tuza_463_174_cluster_theorem (tau_G nu_G : Int) (clusters : List (Int × Int))
+    (htau : tau_G ≤ sumFst clusters) (hnu : sumSnd clusters ≤ nu_G)
+    (h : ∀ p, p ∈ clusters → 696 * p.1 + 7 ≤ 1852 * p.2) :
+    696 * tau_G + 7 * (clusters.length : Int) ≤ 1852 * nu_G :=
+  cluster_summation 696 7 1852 tau_G nu_G clusters htau hnu (by omega) (by omega) h
+
+theorem tuza_66_25_cluster_theorem (tau_G nu_G : Int) (clusters : List (Int × Int))
+    (htau : tau_G ≤ sumFst clusters) (hnu : sumSnd clusters ≤ nu_G)
+    (h : ∀ p, p ∈ clusters → 200 * p.1 + 1 ≤ 528 * p.2) :
+    200 * tau_G + 1 * (clusters.length : Int) ≤ 528 * nu_G :=
+  cluster_summation 200 1 528 tau_G nu_G clusters htau hnu (by omega) (by omega) h
 
 /-! ## Primal Tightness & Ablation Witnesses -/
 

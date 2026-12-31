@@ -67,6 +67,11 @@ jobs:
       - name: Run independent stdlib verifier
         run: python3 certs/verify_proof_independently.py
 
+      - name: Verify Prop. 5.2(b) non-liftability counterexamples
+        run: |
+          python3 -m pip install -q networkx numpy scipy
+          python3 experiments/exp_05_prop52b_nonliftability/verify_prop52b_counterexample.py
+
   latex-pdf-build:
     name: Compile Preprint PDF (pdflatex)
     runs-on: ubuntu-latest

@@ -3,4 +3,6 @@ import Tuza413.LemmaB1B2_Geometry
 import Tuza413.LemmaD1_P2Matching
 import Tuza413.LemmaD2_HingesAndMarks
 import Tuza413.LemmaD3_ExactHingeWeight
+import Tuza413.LemmaD4_MarkingBound
 import Tuza413.LemmaB0C1_JointKonig
+import Tuza413.GraphClusterFoundations
