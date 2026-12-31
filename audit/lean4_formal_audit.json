@@ -13,9 +13,9 @@
     "Quot.sound",
     "propext"
   ],
-  "module_count": 8,
-  "audited_theorem_count": 92,
-  "axiom_free_theorem_count": 11,
+  "module_count": 10,
+  "audited_theorem_count": 106,
+  "axiom_free_theorem_count": 13,
   "axiom_free_theorems": [
     "Tuza413.lemma_B1_unique_free_page",
     "Tuza413.lemma_B2_t3_impossible",
@@ -27,14 +27,29 @@
     "Tuza413.hinge_n2_shared_base_count_14_of_32",
     "Tuza413.hinge_n2_disjoint_base_count_30_of_64",
     "Tuza413.hinge_n2_monochromatic_zero",
-    "Tuza413.triangle_only_owner_discard_le_3"
+    "Tuza413.triangle_only_owner_discard_le_3",
+    "Tuza413.starChainM2_edge_count",
+    "Tuza413.boundary_type2_weight3_exact"
   ],
-  "total_theorem_declarations_in_modules": 117,
+  "total_theorem_declarations_in_modules": 135,
   "modules": {
+    "ColoringAveraging.lean": {
+      "theorem_count": 6,
+      "def_structure_count": 3,
+      "sha256": "ce2e1e851a89d783f11915d55a9082a9e2476a00f4e28462ddcc8467240a6e0b",
+      "theorems": [
+        "list_avg_lower_bound",
+        "list_avg_strict_one_witness",
+        "strict_avg_scaled",
+        "song_prop32_strict_avg_8",
+        "lemma_D3_strict_avg_32",
+        "boundary_type2_weight3_exact"
+      ]
+    },
     "FarkasLadder.lean": {
-      "theorem_count": 45,
+      "theorem_count": 46,
       "def_structure_count": 13,
-      "sha256": "fac4145a57f7cff068915d925e32a14aff2588e9d916e096ecb96c86a9a16910",
+      "sha256": "69c0aa5e146d59980ab883c31752be237a699442bf0ffe2a9b70e489c20fc0c2",
       "theorems": [
         "thm0_primary_365_137_exact_slacks",
         "thm0_primary_365_137",
@@ -80,12 +95,13 @@
         "tuza_66_25_cluster_theorem",
         "ablation_song_remark54_witness",
         "thm0_primal_tightness_witness",
-        "thm1_primal_tightness_witness"
+        "thm1_primal_tightness_witness",
+        "thm_optimal_face_365_137_collapse"
       ]
     },
     "GraphClusterFoundations.lean": {
       "theorem_count": 12,
-      "def_structure_count": 15,
+      "def_structure_count": 13,
       "sha256": "4f6988c535faddf53d3bd943a4bf46922e7e7d01045198979591214fca07976d",
       "theorems": [
         "edgeDisjointTri_of_disjoint_subgraphs",
@@ -123,7 +139,7 @@
     },
     "LemmaB1B2_Geometry.lean": {
       "theorem_count": 14,
-      "def_structure_count": 5,
+      "def_structure_count": 16,
       "sha256": "32d13c2b9e81d3b8ae354b6df01022edad65df44d574d4ad42f162e5fe883b6f",
       "theorems": [
         "edgeEq_refl",
@@ -202,6 +218,24 @@
         "lemma_D4_triangle_only_mark_cover",
         "lemma_D4_C_mark_ppp",
         "lemma_D4_vs_vuong_eta_gain"
+      ]
+    },
+    "Prop52b_Counterexample.lean": {
+      "theorem_count": 11,
+      "def_structure_count": 13,
+      "sha256": "abd5b56266c81a785c052020eeebfbaed7be49a75e9bf2c9f41fecca21dc21b0",
+      "theorems": [
+        "isGraphTriB_sound",
+        "edgeDisjointTriB_sound",
+        "pairwiseB_sound",
+        "isTriPackingB_sound",
+        "starChainM2_edge_count",
+        "starChainM2_O_is_packing",
+        "starChainM2_Q_is_packing",
+        "starChainM2_F_is_packing",
+        "starChainM2_Q_one_red",
+        "starChainM2_F_free_pages_check",
+        "prop52b_no_linear_eta_lift"
       ]
     }
   },
@@ -616,6 +650,68 @@
       "propext",
       "Classical.choice",
       "Quot.sound"
-    ]
+    ],
+    "Tuza413.thm_optimal_face_365_137_collapse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Tuza413.starChainM2_edge_count": [],
+    "Tuza413.starChainM2_O_is_packing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Tuza413.starChainM2_Q_is_packing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Tuza413.starChainM2_F_is_packing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Tuza413.starChainM2_Q_one_red": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Tuza413.starChainM2_F_free_pages_check": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Tuza413.prop52b_no_linear_eta_lift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Tuza413.list_avg_lower_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Tuza413.list_avg_strict_one_witness": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Tuza413.strict_avg_scaled": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Tuza413.song_prop32_strict_avg_8": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Tuza413.lemma_D3_strict_avg_32": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Tuza413.boundary_type2_weight3_exact": []
   }
 }

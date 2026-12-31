@@ -6,3 +6,5 @@ import Tuza413.LemmaD3_ExactHingeWeight
 import Tuza413.LemmaD4_MarkingBound
 import Tuza413.LemmaB0C1_JointKonig
 import Tuza413.GraphClusterFoundations
+import Tuza413.Prop52b_Counterexample
+import Tuza413.ColoringAveraging

@@ -1082,4 +1082,349 @@ theorem thm1_primal_tightness_witness :
     155 * st.tau = 413 * st.k := by
   dsimp [thm1PrimalWitness]
 
+private theorem int_sq2 {c1 c2 x1 x2 r1 r2 : Int}
+    (hc1 : 0 < c1) (hc2 : 0 < c2) (hx1 : x1 ≤ r1) (hx2 : x2 ≤ r2)
+    (hsum : c1 * x1 + c2 * x2 = c1 * r1 + c2 * r2) : x1 = r1 ∧ x2 = r2 := by
+  have h1' : c1 * x1 ≤ c1 * r1 := Int.mul_le_mul_of_nonneg_left hx1 (by omega)
+  have h2' : c2 * x2 ≤ c2 * r2 := Int.mul_le_mul_of_nonneg_left hx2 (by omega)
+  have e1 : c1 * (r1 - x1) = 0 := by rw [Int.mul_sub]; omega
+  have e2 : c2 * (r2 - x2) = 0 := by rw [Int.mul_sub]; omega
+  have d1' := (Int.mul_eq_zero.mp e1).resolve_left (by omega)
+  have d2' := (Int.mul_eq_zero.mp e2).resolve_left (by omega)
+  exact ⟨by omega, by omega⟩
+
+private theorem int_sq3 {c1 c2 c3 x1 x2 x3 r1 r2 r3 : Int}
+    (hc1 : 0 < c1) (hc2 : 0 < c2) (hc3 : 0 < c3)
+    (hx1 : x1 ≤ r1) (hx2 : x2 ≤ r2) (hx3 : x3 ≤ r3)
+    (hsum : c1 * x1 + c2 * x2 + c3 * x3 = c1 * r1 + c2 * r2 + c3 * r3) :
+    x1 = r1 ∧ x2 = r2 ∧ x3 = r3 := by
+  have h1' : c1 * x1 ≤ c1 * r1 := Int.mul_le_mul_of_nonneg_left hx1 (by omega)
+  have h2' : c2 * x2 ≤ c2 * r2 := Int.mul_le_mul_of_nonneg_left hx2 (by omega)
+  have h3' : c3 * x3 ≤ c3 * r3 := Int.mul_le_mul_of_nonneg_left hx3 (by omega)
+  have e1 : c1 * (r1 - x1) = 0 := by rw [Int.mul_sub]; omega
+  have e2 : c2 * (r2 - x2) = 0 := by rw [Int.mul_sub]; omega
+  have e3 : c3 * (r3 - x3) = 0 := by rw [Int.mul_sub]; omega
+  have d1' := (Int.mul_eq_zero.mp e1).resolve_left (by omega)
+  have d2' := (Int.mul_eq_zero.mp e2).resolve_left (by omega)
+  have d3' := (Int.mul_eq_zero.mp e3).resolve_left (by omega)
+  exact ⟨by omega, by omega, by omega⟩
+
+private theorem int_sq7 {c1 c2 c3 c4 c5 c6 c7 x1 x2 x3 x4 x5 x6 x7 : Int}
+    (hc1 : 0 < c1) (hc2 : 0 < c2) (hc3 : 0 < c3) (hc4 : 0 < c4)
+    (hc5 : 0 < c5) (hc6 : 0 < c6) (hc7 : 0 < c7)
+    (hx1 : x1 ≤ 0) (hx2 : x2 ≤ 0) (hx3 : x3 ≤ 0) (hx4 : x4 ≤ 0)
+    (hx5 : x5 ≤ 0) (hx6 : x6 ≤ 0) (hx7 : x7 ≤ 0)
+    (hsum : c1 * x1 + c2 * x2 + c3 * x3 + c4 * x4 + c5 * x5 + c6 * x6 + c7 * x7 = 0) :
+    x1 = 0 ∧ x2 = 0 ∧ x3 = 0 ∧ x4 = 0 ∧ x5 = 0 ∧ x6 = 0 ∧ x7 = 0 := by
+  have t1 : c1 * x1 ≤ 0 := by
+    have := Int.mul_le_mul_of_nonneg_left hx1 (by omega : (0 : Int) ≤ c1)
+    rw [Int.mul_zero] at this; exact this
+  have t2 : c2 * x2 ≤ 0 := by
+    have := Int.mul_le_mul_of_nonneg_left hx2 (by omega : (0 : Int) ≤ c2)
+    rw [Int.mul_zero] at this; exact this
+  have t3 : c3 * x3 ≤ 0 := by
+    have := Int.mul_le_mul_of_nonneg_left hx3 (by omega : (0 : Int) ≤ c3)
+    rw [Int.mul_zero] at this; exact this
+  have t4 : c4 * x4 ≤ 0 := by
+    have := Int.mul_le_mul_of_nonneg_left hx4 (by omega : (0 : Int) ≤ c4)
+    rw [Int.mul_zero] at this; exact this
+  have t5 : c5 * x5 ≤ 0 := by
+    have := Int.mul_le_mul_of_nonneg_left hx5 (by omega : (0 : Int) ≤ c5)
+    rw [Int.mul_zero] at this; exact this
+  have t6 : c6 * x6 ≤ 0 := by
+    have := Int.mul_le_mul_of_nonneg_left hx6 (by omega : (0 : Int) ≤ c6)
+    rw [Int.mul_zero] at this; exact this
+  have t7 : c7 * x7 ≤ 0 := by
+    have := Int.mul_le_mul_of_nonneg_left hx7 (by omega : (0 : Int) ≤ c7)
+    rw [Int.mul_zero] at this; exact this
+  exact ⟨(Int.mul_eq_zero.mp (by omega : c1 * x1 = 0)).resolve_left (by omega),
+         (Int.mul_eq_zero.mp (by omega : c2 * x2 = 0)).resolve_left (by omega),
+         (Int.mul_eq_zero.mp (by omega : c3 * x3 = 0)).resolve_left (by omega),
+         (Int.mul_eq_zero.mp (by omega : c4 * x4 = 0)).resolve_left (by omega),
+         (Int.mul_eq_zero.mp (by omega : c5 * x5 = 0)).resolve_left (by omega),
+         (Int.mul_eq_zero.mp (by omega : c6 * x6 = 0)).resolve_left (by omega),
+         (Int.mul_eq_zero.mp (by omega : c7 * x7 = 0)).resolve_left (by omega)⟩
+
+private theorem optimal_face_five_buckets
+    (s : BaselineState) (jk : JointKonigHyp s) (d1 : LemmaD1Hyp s) (d2 : LemmaD2Hyp s)
+    (d3 : JointKonigD3ColHyp s jk d2)
+    (hc0 : s.c_delta_unit = 0) (hk : s.k = 137) (htau : s.tau = 365) :
+    (s.eta = 0 ∧ s.y2 = 0 ∧ s.y3 = 0 ∧ s.y4 = 0 ∧ s.y5 = 0 ∧
+      s.c3 = 0 ∧ s.p0 = 0 ∧ d3.j3p = 0) ∧
+    (135 * (s.tau + s.p + 3 * s.eta - s.h - s.y)
+      + 3 * (s.tau + s.p + 3 * s.eta - 2 * s.fs - 3 * s.fh) = 138 * (3 * s.k)) ∧
+    (4 * (32 * s.tau + s.c_delta_unit + 32 * s.h + 36 * s.y + 4 * s.y2 + 4 * d2.D_hinge + d3.j2
+          - 48 * s.a - 48 * s.p - 16 * jk.mu - 16 * s.u - 4 * s.lam - 4 * s.b - 8 * s.j)
+        + 64 * (s.tau + s.a + s.u + jk.mu) = 4 * (48 * s.k) + 64 * (3 * s.k)) ∧
+    (11 * (s.tau + s.a + s.u + s.b2)
+        + 9 * (s.tau + s.a + s.u + s.tpair)
+        + 7 * (s.tau + s.lam + s.h + s.b + 3 * s.eta - s.j) = 27 * (3 * s.k)) ∧
+    (43 * (s.tau + 2 * s.a + s.p + s.j + s.c3 - 6 * s.eta)
+        + 7 * (s.tau - 9 * s.eta + s.c1_pair + s.fs + s.fh - s.fpair)
+        + 4 * (s.tau - 9 * s.eta + s.c1_pair + s.fs + s.fh - s.fpair + d2.j_pair)
+      = 43 * (4 * s.k) + 11 * (3 * s.k)) ∧
+    (11 * (s.p2 - s.b2 - s.a2)
+        + 2 * (s.fpair - s.fs + s.b - s.fh - d2.b_pair)
+        + 2 * (d2.b_pair - 2 * d2.j_pair - d2.D_hinge)
+        + 3 * (s.b - s.lam) + 3 * (s.lam - s.fs)
+        + 9 * (s.fpair - s.u - s.tpair) + 10 * (d3.j3p - d2.D_hinge) = 0) := by
+  have hslack := thm0_primary_365_137_exact_slacks s jk d1 d2 d3
+  have _ := s.heta; have _ := s.hy2; have _ := s.hy3; have _ := s.hy4; have _ := s.hy5
+  have _ := s.hc3; have _ := s.hp0; have _ := d3.hj3p
+  have heta : s.eta = 0 := by omega
+  have hy2 : s.y2 = 0 := by omega
+  have hy3 : s.y3 = 0 := by omega
+  have hy4 : s.y4 = 0 := by omega
+  have hy5 : s.y5 = 0 := by omega
+  have hc3 : s.c3 = 0 := by omega
+  have hp0 : s.p0 = 0 := by omega
+  have hj3p : d3.j3p = 0 := by omega
+  have hc1_le : 135 * (s.tau + s.p + 3 * s.eta - s.h - s.y)
+      + 3 * (s.tau + s.p + 3 * s.eta - 2 * s.fs - 3 * s.fh) ≤ 138 * (3 * s.k) := by
+    have := s.ub_C_res; have := s.ub_C_res_star_2fs3fh; omega
+  have hc2_le : 4 * (32 * s.tau + s.c_delta_unit + 32 * s.h + 36 * s.y + 4 * s.y2 + 4 * d2.D_hinge + d3.j2
+        - 48 * s.a - 48 * s.p - 16 * jk.mu - 16 * s.u - 4 * s.lam - 4 * s.b - 8 * s.j)
+      + 64 * (s.tau + s.a + s.u + jk.mu) ≤ 4 * (48 * s.k) + 64 * (3 * s.k) := by
+    have := d3.ub_C_col_joint_D3; have := jk.ub_C_reg_joint; omega
+  have hc3_le : 11 * (s.tau + s.a + s.u + s.b2)
+      + 9 * (s.tau + s.a + s.u + s.tpair)
+      + 7 * (s.tau + s.lam + s.h + s.b + 3 * s.eta - s.j) ≤ 27 * (3 * s.k) := by
+    have := s.ub_C_reg_b2; have := s.ub_C_reg_tpair; have := s.ub_C_page; omega
+  have hc4_le : 43 * (s.tau + 2 * s.a + s.p + s.j + s.c3 - 6 * s.eta)
+      + 7 * (s.tau - 9 * s.eta + s.c1_pair + s.fs + s.fh - s.fpair)
+      + 4 * (s.tau - 9 * s.eta + s.c1_pair + s.fs + s.fh - s.fpair + d2.j_pair)
+      ≤ 43 * (4 * s.k) + 11 * (3 * s.k) := by
+    have := s.ub_C_mark; have := s.ub_C_mark_ppp; have := d2.ub_C_mark_ppp_U; omega
+  have hc5_le : 11 * (s.p2 - s.b2 - s.a2)
+      + 2 * (s.fpair - s.fs + s.b - s.fh - d2.b_pair)
+      + 2 * (d2.b_pair - 2 * d2.j_pair - d2.D_hinge)
+      + 3 * (s.b - s.lam) + 3 * (s.lam - s.fs)
+      + 9 * (s.fpair - s.u - s.tpair) + 10 * (d3.j3p - d2.D_hinge) ≤ 0 := by
+    have := d1.ub_p2_le_b2_plus_a2
+    have := d2.ub_b_pair_ge_fpair_minus_nonL
+    have := d2.ub_b_pair_le_2jpair_plus_D
+    have := s.ub_b_le_lam; have := s.ub_lam_le_fs
+    have := s.ub_tpair_ge_fpair_minus_u; have := d3.ub_j3p_le_D
+    omega
+  have heq : 11 * (s.a + s.m + s.eta - s.k)
+      - 11 * (s.c1_pair + s.u_all - s.a)
+      - 11 * (s.a1 + s.a2 - s.u_all)
+      + 11 * (s.p + s.p0 + s.p1 + s.p2 - s.m)
+      + 11 * (s.a1 + 2 * s.a2 - s.u - s.p1 - 2 * s.p2)
+      + 9 * (s.lam + s.y2 + s.y3 + s.y4 + s.y5 - s.y)
+      + 4 * (d3.j1 + d3.j2 + d3.j3p - s.j)
+      - 4 * (d3.j1 + 2 * d3.j2 + 2 * d3.j3p + d2.D_hinge - s.b) = 0 := by
+    have := s.eq_k_partition; have := s.eq_paired_root_touch_split
+    have := s.eq_a1_a2_eq_u_all; have := s.eq_residual_partition
+    have := s.eq_wing_hit_balance; have := s.eq_greedy_group_partition
+    have := d3.eq_j_split; have := d3.eq_b_split
+    omega
+  have hsum_id :
+      (135 * (s.tau + s.p + 3 * s.eta - s.h - s.y)
+        + 3 * (s.tau + s.p + 3 * s.eta - 2 * s.fs - 3 * s.fh))
+      + (4 * (32 * s.tau + s.c_delta_unit + 32 * s.h + 36 * s.y + 4 * s.y2 + 4 * d2.D_hinge + d3.j2
+            - 48 * s.a - 48 * s.p - 16 * jk.mu - 16 * s.u - 4 * s.lam - 4 * s.b - 8 * s.j)
+          + 64 * (s.tau + s.a + s.u + jk.mu))
+      + (11 * (s.tau + s.a + s.u + s.b2)
+          + 9 * (s.tau + s.a + s.u + s.tpair)
+          + 7 * (s.tau + s.lam + s.h + s.b + 3 * s.eta - s.j))
+      + (43 * (s.tau + 2 * s.a + s.p + s.j + s.c3 - 6 * s.eta)
+          + 7 * (s.tau - 9 * s.eta + s.c1_pair + s.fs + s.fh - s.fpair)
+          + 4 * (s.tau - 9 * s.eta + s.c1_pair + s.fs + s.fh - s.fpair + d2.j_pair))
+      + (11 * (s.p2 - s.b2 - s.a2)
+          + 2 * (s.fpair - s.fs + s.b - s.fh - d2.b_pair)
+          + 2 * (d2.b_pair - 2 * d2.j_pair - d2.D_hinge)
+          + 3 * (s.b - s.lam) + 3 * (s.lam - s.fs)
+          + 9 * (s.fpair - s.u - s.tpair) + 10 * (d3.j3p - d2.D_hinge))
+      + (11 * (s.a + s.m + s.eta - s.k)
+          - 11 * (s.c1_pair + s.u_all - s.a)
+          - 11 * (s.a1 + s.a2 - s.u_all)
+          + 11 * (s.p + s.p0 + s.p1 + s.p2 - s.m)
+          + 11 * (s.a1 + 2 * s.a2 - s.u - s.p1 - 2 * s.p2)
+          + 9 * (s.lam + s.y2 + s.y3 + s.y4 + s.y5 - s.y)
+          + 4 * (d3.j1 + d3.j2 + d3.j3p - s.j)
+          - 4 * (d3.j1 + 2 * d3.j2 + 2 * d3.j3p + d2.D_hinge - s.b))
+      = 411 * s.tau + 4 * s.c_delta_unit + 89 * s.eta + 25 * s.y2 + 9 * s.y3
+          + 9 * s.y4 + 9 * s.y5 + 43 * s.c3 + 11 * s.p0 + 6 * d3.j3p - 11 * s.k := by
+    omega
+  have hrhs_eq :
+      138 * (3 * s.k) + (4 * (48 * s.k) + 64 * (3 * s.k)) + 27 * (3 * s.k)
+      + (43 * (4 * s.k) + 11 * (3 * s.k)) + 0
+      = 411 * s.tau + 4 * s.c_delta_unit + 89 * s.eta + 25 * s.y2 + 9 * s.y3
+        + 9 * s.y4 + 9 * s.y5 + 43 * s.c3 + 11 * s.p0 + 6 * d3.j3p - 11 * s.k := by
+    omega
+  exact ⟨⟨heta, hy2, hy3, hy4, hy5, hc3, hp0, hj3p⟩,
+         by omega, by omega, by omega, by omega, by omega⟩
+
+private theorem optimal_face_unpack_bucket5
+    (s : BaselineState) (jk : JointKonigHyp s) (d1 : LemmaD1Hyp s) (d2 : LemmaD2Hyp s)
+    (d3 : JointKonigD3ColHyp s jk d2)
+    (hc5_eq :
+      11 * (s.p2 - s.b2 - s.a2)
+        + 2 * (s.fpair - s.fs + s.b - s.fh - d2.b_pair)
+        + 2 * (d2.b_pair - 2 * d2.j_pair - d2.D_hinge)
+        + 3 * (s.b - s.lam) + 3 * (s.lam - s.fs)
+        + 9 * (s.fpair - s.u - s.tpair) + 10 * (d3.j3p - d2.D_hinge) = 0) :
+    s.fpair - s.fs + s.b - s.fh - d2.b_pair = 0 ∧
+    d2.b_pair - 2 * d2.j_pair - d2.D_hinge = 0 ∧
+    s.b - s.lam = 0 ∧
+    s.lam - s.fs = 0 ∧
+    s.fpair - s.u - s.tpair = 0 ∧
+    d3.j3p - d2.D_hinge = 0 := by
+  have hx1 : s.p2 - s.b2 - s.a2 ≤ 0 := by have := d1.ub_p2_le_b2_plus_a2; omega
+  have hx2 : s.fpair - s.fs + s.b - s.fh - d2.b_pair ≤ 0 := by
+    have := d2.ub_b_pair_ge_fpair_minus_nonL; omega
+  have hx3 : d2.b_pair - 2 * d2.j_pair - d2.D_hinge ≤ 0 := by
+    have := d2.ub_b_pair_le_2jpair_plus_D; omega
+  have hx4 : s.b - s.lam ≤ 0 := by have := s.ub_b_le_lam; omega
+  have hx5 : s.lam - s.fs ≤ 0 := by have := s.ub_lam_le_fs; omega
+  have hx6 : s.fpair - s.u - s.tpair ≤ 0 := by have := s.ub_tpair_ge_fpair_minus_u; omega
+  have hx7 : d3.j3p - d2.D_hinge ≤ 0 := by have := d3.ub_j3p_le_D; omega
+  obtain ⟨_, e2, e3, e4, e5, e6, e7⟩ :=
+    int_sq7 (by decide : (0 : Int) < 11) (by decide : (0 : Int) < 2) (by decide : (0 : Int) < 2)
+      (by decide : (0 : Int) < 3) (by decide : (0 : Int) < 3) (by decide : (0 : Int) < 9)
+      (by decide : (0 : Int) < 10)
+      hx1 hx2 hx3 hx4 hx5 hx6 hx7 hc5_eq
+  exact ⟨e2, e3, e4, e5, e6, e7⟩
+
+private theorem optimal_face_linear_solve
+    (a m p c1_pair c1_unp c2 u p1 p2 h y lam b j j1 j2 fs fh fpair tpair b2 mu j_pair b_pair D_hinge : Int)
+    (hb2_nn : 0 ≤ b2) (_htp_nn : 0 ≤ tpair)
+    (hreg_bt : 365 + a + u + b2 + tpair ≤ 3 * 137)
+    (hCres_eq : 365 + p - h - y = 3 * 137)
+    (hCrs_eq : 365 + p - 2 * fs - 3 * fh = 3 * 137)
+    (hCcol_eq : 32 * 365 + 32 * h + 36 * y + 4 * D_hinge + j2
+      - 48 * a - 48 * p - 16 * mu - 16 * u - 4 * lam - 4 * b - 8 * j = 48 * 137)
+    (hCregJ_eq : 365 + a + u + mu = 3 * 137)
+    (hCregb2_eq : 365 + a + u + b2 = 3 * 137)
+    (hCregtp_eq : 365 + a + u + tpair = 3 * 137)
+    (hCpage_eq : 365 + lam + h + b - j = 3 * 137)
+    (hCmark_eq : 365 + 2 * a + p + j = 4 * 137)
+    (hCmkp_eq : 365 + c1_pair + fs + fh - fpair = 3 * 137)
+    (hCmkpU_eq : 365 + c1_pair + fs + fh - fpair + j_pair = 3 * 137)
+    (e2 : fpair - fs + b - fh - b_pair = 0)
+    (e3 : b_pair - 2 * j_pair - D_hinge = 0)
+    (e4 : b - lam = 0)
+    (e5 : lam - fs = 0)
+    (e6 : fpair - u - tpair = 0)
+    (e7 : 0 - D_hinge = 0)
+    (heq_y : lam - y = 0)
+    (heq_j : j1 + j2 - j = 0)
+    (heq_b : j1 + 2 * j2 + D_hinge - b = 0)
+    (heq_occ : c1_pair + c1_unp + c2 = 137)
+    (heq_blue : c1_pair + c1_unp + 2 * c2 + 2 * a + p = 3 * 137)
+    (heq_k : a + m = 137)
+    (heq_res : p + p1 + p2 - m = 0) :
+    b2 = 0 ∧ tpair = 0 ∧ mu = 0 ∧ u = 4 ∧ fpair = 4 ∧ fh = 4 ∧ h = 27 ∧
+    a = 42 ∧ p = 88 ∧ lam = 15 ∧ b = 15 ∧ j = 11 ∧ j1 = 7 ∧ j2 = 4 ∧
+    D_hinge = 0 ∧ c1_pair = 31 ∧ c1_unp = 4 ∧ c2 = 102 ∧ p1 + p2 = 7 := by
+  have htpair0 : tpair = 0 := by omega
+  have hb20 : b2 = 0 := by omega
+  have hmu0 : mu = 0 := by omega
+  have hjp0 : j_pair = 0 := by omega
+  have hD0 : D_hinge = 0 := by omega
+  have hbp0 : b_pair = 0 := by omega
+  have hbeq : b = lam := by omega
+  have hfseq : fs = lam := by omega
+  have hfp_u : fpair = u := by omega
+  have hfh_u : fh = u := by omega
+  have hyeq : y = lam := by omega
+  have h_a_u : a + u = 46 := by omega
+  have h_p_h : p - h - lam = 46 := by omega
+  have h_p_u : p - 2 * lam - 3 * u = 46 := by omega
+  have h_h_u : h = lam + 3 * u := by omega
+  have h_j_u : j = 3 * lam + 3 * u - 46 := by omega
+  have h_j2_u : j2 = 46 - 2 * lam - 3 * u := by omega
+  have h_2a_pj : 2 * a + p + j = 183 := by omega
+  have h_lin1 : 5 * lam + 4 * u = 91 := by omega
+  have h_32col : 32 * 365 + 32 * h + 28 * lam + j2 - 48 * a - 48 * p - 16 * u - 8 * j = 48 * 137 := by omega
+  have h_lin2 : 62 * lam + 43 * u = 1102 := by omega
+  have hu4 : u = 4 := by omega
+  have hlam15 : lam = 15 := by omega
+  have hfp4 : fpair = 4 := by rw [hfp_u, hu4]
+  have hfh4 : fh = 4 := by rw [hfh_u, hu4]
+  have hh27 : h = 27 := by rw [h_h_u, hlam15, hu4]; decide
+  have ha42 : a = 42 := by rw [hu4] at h_a_u; omega
+  have hp88 : p = 88 := by rw [hlam15, hu4] at h_p_u; omega
+  have hb15 : b = 15 := by rw [hbeq, hlam15]
+  have hj11 : j = 11 := by rw [h_j_u, hlam15, hu4]; decide
+  have hj24 : j2 = 4 := by rw [h_j2_u, hlam15, hu4]; decide
+  have hj17 : j1 = 7 := by rw [hj11, hj24] at heq_j; omega
+  have hc1p31 : c1_pair = 31 := by rw [hfseq, hlam15, hfh4, hfp4] at hCmkp_eq; omega
+  have hc2_102 : c2 = 102 := by rw [ha42, hp88] at heq_blue; omega
+  have hc1u4 : c1_unp = 4 := by rw [hc1p31, hc2_102] at heq_occ; omega
+  have hp12 : p1 + p2 = 7 := by rw [ha42] at heq_k; rw [hp88] at heq_res; omega
+  exact ⟨hb20, htpair0, hmu0, hu4, hfp4, hfh4, hh27, ha42, hp88,
+         hlam15, hb15, hj11, hj17, hj24, hD0, hc1p31, hc1u4, hc2_102, hp12⟩
+
+/-- **Complementary-Slackness Collapse of the `365/137` Optimal Face**:
+    Whenever a homogeneous LP state (`c_delta_unit = 0`) attains `k = 137, tau = 365`
+    and satisfies Song Theorem 5.1 (`tau + a + u + b2 + tpair ≤ 3 * k`), every slack
+    and every positive-multiplier Farkas row is pinned to exact equality, rigidly
+    forcing `u = fpair = fh = 4`, `b2 = tpair = mu = eta = 0`, `h = 27`, `a = 42`,
+    `p = 88`, `lam = b = 15`, `j = 11` (`j1 = 7, j2 = 4`), `c1_pair = 31`, `c1_unp = 4`,
+    `c2 = 102`, `c3 = 0`, `p0 = 0`, and `p1 + p2 = 7`. -/
+theorem thm_optimal_face_365_137_collapse
+    (s : BaselineState) (jk : JointKonigHyp s) (d1 : LemmaD1Hyp s) (d2 : LemmaD2Hyp s)
+    (d3 : JointKonigD3ColHyp s jk d2)
+    (hreg_bt : s.tau + s.a + s.u + s.b2 + s.tpair ≤ 3 * s.k)
+    (hc0 : s.c_delta_unit = 0)
+    (hk : s.k = 137) (htau : s.tau = 365) :
+    s.eta = 0 ∧ s.b2 = 0 ∧ s.tpair = 0 ∧ jk.mu = 0 ∧
+    s.u = 4 ∧ s.fpair = 4 ∧ s.fh = 4 ∧ s.h = 27 ∧
+    s.a = 42 ∧ s.p = 88 ∧ s.lam = 15 ∧ s.b = 15 ∧
+    s.j = 11 ∧ d3.j1 = 7 ∧ d3.j2 = 4 ∧ d3.j3p = 0 ∧
+    d2.D_hinge = 0 ∧ s.c1_pair = 31 ∧ s.c1_unp = 4 ∧
+    s.c2 = 102 ∧ s.c3 = 0 ∧ s.p0 = 0 ∧ s.p1 + s.p2 = 7 := by
+  obtain ⟨⟨heta, hy2, hy3, hy4, hy5, hc3, hp0, hj3p⟩,
+          hc1_eq, hc2_eq, hc3_eq, hc4_eq, hc5_eq⟩ :=
+    optimal_face_five_buckets s jk d1 d2 d3 hc0 hk htau
+  obtain ⟨hCres_eq, hCrs_eq⟩ :=
+    int_sq2 (by decide : (0 : Int) < 135) (by decide : (0 : Int) < 3)
+      s.ub_C_res s.ub_C_res_star_2fs3fh (by rw [hc1_eq]; omega)
+  obtain ⟨hCcol_eq, hCregJ_eq⟩ :=
+    int_sq2 (by decide : (0 : Int) < 4) (by decide : (0 : Int) < 64)
+      d3.ub_C_col_joint_D3 jk.ub_C_reg_joint hc2_eq
+  obtain ⟨hCregb2_eq, hCregtp_eq, hCpage_eq⟩ :=
+    int_sq3 (by decide : (0 : Int) < 11) (by decide : (0 : Int) < 9) (by decide : (0 : Int) < 7)
+      s.ub_C_reg_b2 s.ub_C_reg_tpair s.ub_C_page (by rw [hc3_eq]; omega)
+  obtain ⟨hCmark_eq, hCmkp_eq, hCmkpU_eq⟩ :=
+    int_sq3 (by decide : (0 : Int) < 43) (by decide : (0 : Int) < 7) (by decide : (0 : Int) < 4)
+      s.ub_C_mark s.ub_C_mark_ppp d2.ub_C_mark_ppp_U (by rw [hc4_eq]; omega)
+  obtain ⟨e2, e3, e4, e5, e6, e7⟩ := optimal_face_unpack_bucket5 s jk d1 d2 d3 hc5_eq
+  clear hc1_eq hc2_eq hc3_eq hc4_eq hc5_eq
+  have heq_y : s.lam - s.y = 0 := by
+    have h := s.eq_greedy_group_partition
+    rw [hy2, hy3, hy4, hy5] at h
+    simp only [Int.add_zero] at h; exact h
+  have heq_j : d3.j1 + d3.j2 - s.j = 0 := by
+    have h := d3.eq_j_split; rw [hj3p, Int.add_zero] at h; exact h
+  have heq_b : d3.j1 + 2 * d3.j2 + d2.D_hinge - s.b = 0 := by
+    have h := d3.eq_b_split; rw [hj3p] at h
+    simp only [Int.mul_zero, Int.add_zero] at h; exact h
+  have heq_occ : s.c1_pair + s.c1_unp + s.c2 = 137 := by
+    have h := s.eq_root_occupancy_sum; rw [hc3, hk, Int.add_zero] at h; exact h
+  have heq_blue : s.c1_pair + s.c1_unp + 2 * s.c2 + 2 * s.a + s.p = 3 * 137 := by
+    have h := s.eq_blue_edge_balance; rw [hc3, heta, hk] at h
+    simp only [Int.mul_zero, Int.add_zero] at h; exact h
+  have heq_k : s.a + s.m = 137 := by
+    have h := s.eq_k_partition; rw [heta, hk, Int.add_zero] at h; exact h
+  have heq_res : s.p + s.p1 + s.p2 - s.m = 0 := by
+    have h := s.eq_residual_partition; rw [hp0, Int.add_zero] at h; exact h
+  rw [hk, htau] at hreg_bt hCregJ_eq hCregb2_eq hCregtp_eq
+  rw [hk, htau, heta] at hCres_eq hCrs_eq hCpage_eq hCmkp_eq hCmkpU_eq
+  rw [hk, htau, heta, hc3] at hCmark_eq
+  rw [hk, htau, hc0, hy2] at hCcol_eq
+  rw [hj3p] at e7
+  simp only [Int.mul_zero, Int.add_zero, Int.sub_zero] at hCres_eq hCrs_eq hCpage_eq hCmark_eq hCmkp_eq hCmkpU_eq hCcol_eq
+  obtain ⟨hb20, htp0, hmu0, hu4, hfp4, hfh4, hh27, ha42, hp88, hlam15, hb15, hj11, hj17, hj24,
+          hD0, hc1p31, hc1u4, hc2_102, hp12⟩ :=
+    optimal_face_linear_solve s.a s.m s.p s.c1_pair s.c1_unp s.c2 s.u s.p1 s.p2 s.h s.y s.lam s.b
+      s.j d3.j1 d3.j2 s.fs s.fh s.fpair s.tpair s.b2 jk.mu d2.j_pair d2.b_pair d2.D_hinge
+      s.hb2 s.htpair hreg_bt
+      hCres_eq hCrs_eq hCcol_eq hCregJ_eq hCregb2_eq hCregtp_eq hCpage_eq hCmark_eq
+      hCmkp_eq hCmkpU_eq e2 e3 e4 e5 e6 e7 heq_y heq_j heq_b heq_occ heq_blue heq_k heq_res
+  exact ⟨heta, hb20, htp0, hmu0, hu4, hfp4, hfh4, hh27, ha42, hp88, hlam15, hb15,
+         hj11, hj17, hj24, hj3p, hD0, hc1p31, hc1u4, hc2_102, hc3, hp0, hp12⟩
+
 end Tuza413

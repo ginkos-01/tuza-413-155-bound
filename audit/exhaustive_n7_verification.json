@@ -1,0 +1,40 @@
+{
+  "status": "VERIFIED_OK",
+  "song_cross_validation_matched": true,
+  "totals": {
+    "total_graphs": 2131019,
+    "max_nu": 7,
+    "song_strict_drops": 517301,
+    "thm1a_413_155_strict_drops": 517301,
+    "thm1_365_137_strict_drops": 517301,
+    "c_delta_gt_q": 269995,
+    "violations_tuza_bounds": 0,
+    "violations_song": 0,
+    "violations_413_155": 0,
+    "violations_365_137": 0
+  },
+  "by_n": [
+    {"n": 1, "total_graphs": 1, "song_strict_drops": 0, "thm1a_413_155_strict_drops": 0, "thm1_365_137_strict_drops": 0, "c_delta_gt_q": 0, "violations_365_137": 0},
+    {"n": 2, "total_graphs": 2, "song_strict_drops": 0, "thm1a_413_155_strict_drops": 0, "thm1_365_137_strict_drops": 0, "c_delta_gt_q": 0, "violations_365_137": 0},
+    {"n": 3, "total_graphs": 8, "song_strict_drops": 0, "thm1a_413_155_strict_drops": 0, "thm1_365_137_strict_drops": 0, "c_delta_gt_q": 0, "violations_365_137": 0},
+    {"n": 4, "total_graphs": 64, "song_strict_drops": 0, "thm1a_413_155_strict_drops": 0, "thm1_365_137_strict_drops": 0, "c_delta_gt_q": 0, "violations_365_137": 0},
+    {"n": 5, "total_graphs": 1024, "song_strict_drops": 0, "thm1a_413_155_strict_drops": 0, "thm1_365_137_strict_drops": 0, "c_delta_gt_q": 15, "violations_365_137": 0},
+    {"n": 6, "total_graphs": 32768, "song_strict_drops": 2420, "thm1a_413_155_strict_drops": 2420, "thm1_365_137_strict_drops": 2420, "c_delta_gt_q": 2055, "violations_365_137": 0},
+    {"n": 7, "total_graphs": 2097152, "song_strict_drops": 514881, "thm1a_413_155_strict_drops": 514881, "thm1_365_137_strict_drops": 514881, "c_delta_gt_q": 267925, "violations_365_137": 0}
+  ],
+  "grouped_n_1_to_5": {
+    "total_graphs": 1099,
+    "song_strict_drops": 0,
+    "thm1a_413_155_strict_drops": 0,
+    "thm1_365_137_strict_drops": 0,
+    "c_delta_gt_q": 15
+  },
+  "benchmarks": [
+    {"label": "W_{9,1} (Song Rem. 4.3, n=32)", "nu": 11, "c_delta": 10, "q": 1, "floor_8_3": 29, "floor_song": 28, "floor_413_155": 28, "floor_365_137": 29},
+    {"label": "W_{100,1} (n=305)", "nu": 102, "c_delta": 101, "q": 1, "floor_8_3": 272, "floor_song": 268, "floor_413_155": 267, "floor_365_137": 270},
+    {"label": "W_{1000,1} (n=3005)", "nu": 1002, "c_delta": 1001, "q": 1, "floor_8_3": 2672, "floor_song": 2634, "floor_413_155": 2631, "floor_365_137": 2659},
+    {"label": "Single cluster c_Delta=1 at nu=137", "nu": 137, "c_delta": 1, "q": 1, "floor_8_3": 365, "floor_song": 365, "floor_413_155": 365, "floor_365_137": 364},
+    {"label": "Single cluster c_Delta=1 at nu=155", "nu": 155, "c_delta": 1, "q": 1, "floor_8_3": 413, "floor_song": 413, "floor_413_155": 412, "floor_365_137": 412},
+    {"label": "Single cluster c_Delta=1 at nu=1000", "nu": 1000, "c_delta": 1, "q": 1, "floor_8_3": 2666, "floor_song": 2666, "floor_413_155": 2664, "floor_365_137": 2664}
+  ]
+}

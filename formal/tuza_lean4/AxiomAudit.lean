@@ -107,3 +107,23 @@ import Tuza413
 #print axioms Tuza413.graph_tuza_365_137_from_clusters
 #print axioms Tuza413.length_ge_of_nodup_subset
 #print axioms Tuza413.component_le_cluster_count
+
+-- Complementary-Slackness Collapse of 365/137 Optimal Face (under Song Thm 5.1)
+#print axioms Tuza413.thm_optimal_face_365_137_collapse
+
+-- Layer 5: Kernel-Checked Star-chain(2) Prop. 5.2(b) Counterexample
+#print axioms Tuza413.starChainM2_edge_count
+#print axioms Tuza413.starChainM2_O_is_packing
+#print axioms Tuza413.starChainM2_Q_is_packing
+#print axioms Tuza413.starChainM2_F_is_packing
+#print axioms Tuza413.starChainM2_Q_one_red
+#print axioms Tuza413.starChainM2_F_free_pages_check
+#print axioms Tuza413.prop52b_no_linear_eta_lift
+
+-- Layer 6: Finite-List 2-Coloring Strict Averaging & Boundary Rule
+#print axioms Tuza413.list_avg_lower_bound
+#print axioms Tuza413.list_avg_strict_one_witness
+#print axioms Tuza413.strict_avg_scaled
+#print axioms Tuza413.song_prop32_strict_avg_8
+#print axioms Tuza413.lemma_D3_strict_avg_32
+#print axioms Tuza413.boundary_type2_weight3_exact

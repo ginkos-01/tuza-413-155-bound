@@ -103,3 +103,34 @@ jobs:
           name: tuza_413_155_preprint
           path: docs/tuza_413_155_preprint.pdf
           retention-days: 90
+
+      - name: Verify arXiv submission bundle compiles cleanly (2 passes)
+        run: |
+          python3 scripts/build_arxiv_bundle.py --out /tmp/arxiv_bundle.tar.gz
+          mkdir -p /tmp/arxiv_test
+          tar -xzf /tmp/arxiv_bundle.tar.gz -C /tmp/arxiv_test
+          cd /tmp/arxiv_test
+          pdflatex -interaction=nonstopmode -halt-on-error tuza_413_155_preprint.tex
+          pdflatex -interaction=nonstopmode -halt-on-error tuza_413_155_preprint.tex
+          test -s tuza_413_155_preprint.pdf
+          if grep -E "LaTeX Warning: (Reference|Citation).*undefined|There were undefined references" tuza_413_155_preprint.log; then
+            echo "ERROR: undefined references/citations found in arXiv bundle build!"
+            exit 1
+          fi
+          echo "ARXIV_BUNDLE_COMPILE_OK: $(ls -lh tuza_413_155_preprint.pdf)"
+
+  cpp-exhaustive-n7:
+    name: C++17 Exhaustive n <= 7 (2,131,019 Graphs)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compile and run exhaustive verifier
+        run: |
+          g++ -O3 -std=c++17 -Wall -Wextra -Werror \
+            experiments/exp_06_exhaustive_n7_cpp/exhaustive_tuza_365_137.cpp \
+            -o /tmp/exhaustive_tuza
+          /tmp/exhaustive_tuza --json /tmp/exhaustive_n7_ci.json
+          diff -u audit/exhaustive_n7_verification.json /tmp/exhaustive_n7_ci.json
+          echo "CPP_EXHAUSTIVE_N7_EXACT_MATCH"
+

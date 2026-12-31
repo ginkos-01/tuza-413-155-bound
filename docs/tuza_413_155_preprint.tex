@@ -331,8 +331,22 @@ Combining Theorem~\ref{thm:main}'s constraint system with Song's zero-deficit in
 \end{enumerate}
 \end{corollary}
 
+\begin{proposition}[Unconditional $C_{\mathrm{reg},b_2,\tpair}$ and Optimal-Face Collapse at $365/137$]\label{prop:optimal-face}
+The combined Song~Theorem~5.1 inequality
+\[
+  \tau + a + u + b_2 + \tpair \;\le\; 3k
+\]
+holds unconditionally for all $u \ge 0$ by applying Song's Theorem~5.1 to the switched packing replacing only the $\tpair$ non-link pages of $\Fpair$ while leaving all $u$ original links $\Qlink$ and all $b_2$ matching triangles $M_2$ untouched (each $F \in \Fpair$ meets one untouched paired root and one unpaired root by~\textbf{(E1)}). Whenever a homogeneous LP state ($c_{\Delta\text{-unit}} = 0$) satisfies $\tau + a + u + b_2 + \tpair \le 3k$ together with all constraints of Theorem~\ref{thm:main} and attains $k = 137, \tau = 365$, complementary slackness rigidly collapses the entire optimal face to a single $1$-dimensional frontier with
+\begin{gather*}
+  \eta = b_2 = \tpair = \muall = 0, \qquad u = \fpair = f_h = 4, \qquad h = 27, \qquad a = 42, \qquad p = 88, \\
+  \lambda = b = 15, \qquad j = 11 \;\; (j_1 = 7,\; j_2 = 4,\; j_{\ge 3} = 0), \qquad \Dhinge = 0, \\
+  \cpair = 31, \qquad \cunp = 4, \qquad c_2 = 102, \qquad c_3 = 0, \qquad p_0 = 0, \qquad p_1 + p_2 = 7.
+\end{gather*}
+This collapse is formalized and verified in Lean~4 as \texttt{thm\_optimal\_face\_365\_137\_collapse}.
+\end{proposition}
+
 \begin{remark}[Computational Verification, Zero-New-Rule v1.0.0, and Fallback Ladder]
-All $12$ certified theorem blocks in Table~\ref{tab:ladder} (six unconditional theorems, the D4-boosted Theorem~1, the $u = 0$ bonus, and Theorems~5--8) are certified over $\mathbb{Q}$ in \texttt{certs/unconditional\_below\_8\_3\_cert.json} (with SymPy exact expansion difference~$0$) and independently re-verified over \texttt{fractions.Fraction} by the zero-dependency standard-library script \texttt{certs/verify\_proof\_independently.py}. Retaining only Lemmas~\ref{lem:D1}--\ref{lem:D2} without modifying any coloring rule recovers Theorem~1a ($155\tauG + 6\cD \le 413\nuG$, archived in v1.0.0 at \texttt{doi:10.5281/zenodo.25836122}). Both ablations---the unmodified baseline matrix and baseline~$+$~Lemmas~\ref{lem:D1}--\ref{lem:D3}~$+$~$C_{\mathrm{reg},b_2,\tpair}$ \emph{without} Lemmas~\ref{lem:B1}--\ref{lem:C1}---restore exact $8/3$. In addition, exhaustive checks confirm Lemma~\ref{lem:B1} over $\mathrm{Bell}(7) = 877$ partitions, $t \ge 4$ in Lemma~\ref{lem:B2} over $\mathrm{Bell}(8) = 4{,}140$ partitions, all invariants across $520$ randomized global lexicographically optimal graphs ($200$ verified over all $2^{|V|}$ colorings, $0$ violations), constructive joint $M_0 \sqcup M_1$ and separate $M_B$ simultaneous flips, all four Lemma~\ref{lem:C1} forbidden attachments, constructive Lemma~\ref{lem:D2} gadgets ($\jpair = 1$ and $\Dhinge = 1$), and exact global lex-max counterexamples to Proposition~\ref{prop:nonlift}.
+All $12$ certified theorem blocks in Table~\ref{tab:ladder} (six unconditional theorems, the D4-boosted Theorem~1, the $u = 0$ bonus, and Theorems~5--8) are certified over $\mathbb{Q}$ in \texttt{certs/unconditional\_below\_8\_3\_cert.json} (with SymPy exact expansion difference~$0$) and independently re-verified over \texttt{fractions.Fraction} by the zero-dependency standard-library script \texttt{certs/verify\_proof\_independently.py}. Retaining only Lemmas~\ref{lem:D1}--\ref{lem:D2} without modifying any coloring rule recovers Theorem~1a ($155\tauG + 6\cD \le 413\nuG$, archived in v1.0.0 at \texttt{doi:10.5281/zenodo.25836122}). Both ablations---the unmodified baseline matrix and baseline~$+$~Lemmas~\ref{lem:D1}--\ref{lem:D3}~$+$~$C_{\mathrm{reg},b_2,\tpair}$ \emph{without} Lemmas~\ref{lem:B1}--\ref{lem:C1}---restore exact $8/3$. In addition, exhaustive checks confirm Lemma~\ref{lem:B1} over $\mathrm{Bell}(7) = 877$ partitions, $t \ge 4$ in Lemma~\ref{lem:B2} over $\mathrm{Bell}(8) = 4{,}140$ partitions, all invariants across $520$ randomized global lexicographically optimal graphs ($200$ verified over all $2^{|V|}$ colorings, $0$ violations), constructive joint $M_0 \sqcup M_1$ and separate $M_B$ simultaneous flips, all four Lemma~\ref{lem:C1} forbidden attachments, constructive Lemma~\ref{lem:D2} gadgets ($\jpair = 1$ and $\Dhinge = 1$), exact global lex-max counterexamples to Proposition~\ref{prop:nonlift}, and exhaustive C++17 verification over all $2{,}131{,}019$ labeled graphs on $n \le 7$ (Section~\ref{sec:exhaustive-cpp}).
 \end{remark}
 
 \begin{table}[htbp]
@@ -361,9 +375,9 @@ Theorem~8 ($\uall = 0, m = p, \eta = 0$) & $66/25$ & $2/75$ & $200\tau + \cD \le
 
 \section{Formal Verification in Lean~4}\label{sec:lean4}
 
-A self-contained, dependency-free Lean~4 formalization (zero Mathlib, compiled under Lean~\texttt{v4.37.1} and Lake~\texttt{5.0.0} with \texttt{-DwarningAsError=true}) lives under \texttt{formal/tuza\_lean4/} and builds cleanly with $0$ warnings, $0$ \texttt{sorry}, $0$ \texttt{admit}, $0$ \texttt{native\_decide}, and $0$ custom axioms. The audit script \texttt{AxiomAudit.lean} invokes \texttt{\#print axioms} on $92$ major declarations (out of $117$ top-level theorems across eight modules), confirming that $11$ declarations depend on \emph{no axioms at all} and every remaining theorem depends only on a subset of the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound} (machine-readable record in \texttt{audit/lean4\_formal\_audit.json}, SHA-256 \texttt{cacefe15...c334218e}):
+A self-contained, dependency-free Lean~4 formalization (zero Mathlib, compiled under Lean~\texttt{v4.37.1} and Lake~\texttt{5.0.0} with \texttt{-DwarningAsError=true}) lives under \texttt{formal/tuza\_lean4/} and builds cleanly with $0$ warnings, $0$ \texttt{sorry}, $0$ \texttt{admit}, $0$ \texttt{native\_decide}, and $0$ custom axioms. The audit script \texttt{AxiomAudit.lean} invokes \texttt{\#print axioms} on $106$ major declarations (out of $135$ top-level theorems across ten modules), confirming that $13$ declarations depend on \emph{no axioms at all} and every remaining theorem depends only on a subset of the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound} (machine-readable record in \texttt{audit/lean4\_formal\_audit.json}, SHA-256 \texttt{b8a0ac9c...01474581b}):
 \begin{enumerate}
-  \item \texttt{FarkasLadder.lean} ($45$ theorems): faithful $+1$ constant-coloring unit encoding (Song's Proposition~3.2 verbatim, $8\tau + 1 \le W$ and $32\tau + 1 \le W_{32}$); exact integer Farkas certificates (with explicit partial-sum combinations and exact slacks) for Theorem~\ref{thm:main} ($411\tauG + 4\cD \le 1095\nuG$, $\frac{365}{137}$, plus the D4-boosted $+131\eta$ slack theorem), Theorem~1a ($155\tauG + 6\cD \le 413\nuG$, $\frac{413}{155}$), 1b ($485/182$), 2 ($845/317$), 3 ($3058/1147$), 4 ($2213/830$), the $u=0$ bonuses ($269/101$ and $610/229$), and Corollary~\ref{cor:subregimes} Theorems~5--8 (including \texttt{thm7\_strictly\_beats\_song\_157\_59}); cluster summation (Song Theorem~4.2); the Song Remark~5.4 $(12N, 32N)$ ablation witness; and exact primal tightness witnesses for both $\frac{365}{137}$ and $\frac{413}{155}$.
+  \item \texttt{FarkasLadder.lean} ($46$ theorems): faithful $+1$ constant-coloring unit encoding (Song's Proposition~3.2 verbatim, $8\tau + 1 \le W$ and $32\tau + 1 \le W_{32}$); exact integer Farkas certificates (with explicit partial-sum combinations and exact slacks) for Theorem~\ref{thm:main} ($411\tauG + 4\cD \le 1095\nuG$, $\frac{365}{137}$, plus the D4-boosted $+131\eta$ slack theorem), Theorem~1a ($155\tauG + 6\cD \le 413\nuG$, $\frac{413}{155}$), 1b ($485/182$), 2 ($845/317$), 3 ($3058/1147$), 4 ($2213/830$), the $u=0$ bonuses ($269/101$ and $610/229$), and Corollary~\ref{cor:subregimes} Theorems~5--8 (including \texttt{thm7\_strictly\_beats\_song\_157\_59}); cluster summation (Song Theorem~4.2); the Song Remark~5.4 $(12N, 32N)$ ablation witness; exact primal tightness witnesses for both $\frac{365}{137}$ and $\frac{413}{155}$; and the complementary-slackness collapse \texttt{thm\_optimal\_face\_365\_137\_collapse} (Proposition~\ref{prop:optimal-face}).
   \item \texttt{GraphClusterFoundations.lean} ($12$ theorems): self-contained finite simple graphs (\texttt{FinGraph n}), canonical ordered edges (\texttt{StdEdge n}) and triangles (\texttt{StdTri n}), edge-deletion cover validity (the $a = 0$ branch of Song's Lemma~3.1), triangle-cover subadditivity and packing superadditivity over pairwise edge-disjoint cluster decompositions, the end-to-end graph-level bridge \texttt{graph\_tuza\_365\_137\_from\_clusters}, and component monotonicity $q(G) \le \cD$.
   \item \texttt{LemmaB1B2\_Geometry.lean} ($14$ theorems): symbolic proofs over an \emph{arbitrary} vertex type $V$ of Lemma~\ref{lem:B1} (unique Subcase~II-b-2 geometry and $x \neq v_1$), the corollary $|X(q_1)| = 1$, and $t = 3$ impossibility in Lemma~\ref{lem:B2}, plus kernel-checked \texttt{decide} verification of all four fallback weight-$3$ coloring rules for Theorem~3 (six theorems depend on \emph{no axioms at all}).
   \item \texttt{LemmaD1\_P2Matching.lean} ($5$ theorems): strong-induction proof that every loopless multigraph of maximum degree $\le 2$ satisfies $|E(G)| \le |M| + v_2(G)$, yielding Lemma~\ref{lem:D1} ($p_2 \le b_2 + a_2$).
@@ -371,12 +385,53 @@ A self-contained, dependency-free Lean~4 formalization (zero Mathlib, compiled u
   \item \texttt{LemmaD3\_ExactHingeWeight.lean} ($11$ theorems): four axiom-free \texttt{decide} proofs giving exact firing counts for $n_f = 1$ ($6/16$), $n_f = 2$ with shared base vertex ($14/32$), $n_f = 2$ with disjoint bases ($30/64 = 15/32$), and zero firing on both constant colorings; a symbolic universal-type ($\forall V$) coverage proof across all four one-gate check triangles; exact weight-$32$ per-hinge and list-summed partition identities; and strict weight-$32$ averaging ($32\tau + 1 \le W_{32}$).
   \item \texttt{LemmaD4\_MarkingBound.lean} ($9$ theorems): exact $3$-discarding versus $9$-discarding augmentation bounds (one theorem axiom-free), lexicographic score contradiction for $(3|R| + \beta', |R|)$, triangle-only marking cover bound ($\tau - 3\eta + c_1^{\mathrm{pair}} + f_s + f_h - \fpair \le 3k$), and exact $6\eta$ gain over Vuong's Lemma~7.2.
   \item \texttt{LemmaB0C1\_JointKonig.lean} ($12$ theorems): non-vacuous \texttt{E1Maximality} and \texttt{E2Maximality} predicates parameterized over valid packings, yielding Theorem~\ref{thm:B0}, all four exclusion clauses of Lemma~\ref{lem:C1}, the Lemma~3.3 four-for-three distinctness of unpaired roots in $M_0$, the switch cardinalities and K\"onig boundary weight of Theorem~\ref{thm:C1}, and $\tpair \ge \fpair - u$.
+  \item \texttt{Prop52b\_Counterexample.lean} ($11$ theorems): kernel-checked \texttt{FinGraph 11} encoding of the $23$-edge $\mathrm{Star\text{-}chain}(2)$ witness (Proposition~\ref{prop:nonlift}), verifying valid packings $O$ ($|O|=6$), $Q$ ($|Q|=5$, one-red), and $F^*$ ($|F^*|=2$, free pages), exact edge count (axiom-free), and the parametric refutation \texttt{prop52b\_no\_linear\_eta\_lift} showing no finite $C$ satisfies $f_s + f_h \le \uall + \fpair + C\eta$.
+  \item \texttt{ColoringAveraging.lean} ($6$ theorems): finite-list $2$-coloring strict averaging (\texttt{list\_avg\_lower\_bound}, \texttt{list\_avg\_strict\_one\_witness}, \texttt{strict\_avg\_scaled}), deriving Song's Proposition~3.2 ($8\tau + 1 \le W$) and Lemma~\ref{lem:D3}'s strict weight-$32$ bound ($32\tau + 1 \le W_{32}$), plus the axiom-free \texttt{decide} check \texttt{boundary\_type2\_weight3\_exact} ($6/16 = 3/8$).
 \end{enumerate}
 
-\noindent\textbf{Scope, archival DOI, and upstream inputs.} Upstream results from Vuong~\cite{vuong} (Lemmas~2.3, 3.3, 5.2, 6.1, 7.2, Proposition~5.3, Corollary~7.3) and Song~\cite{song} (Lemma~3.1, Theorems~4.2 and~5.1, Section~5.2) are passed as explicit \texttt{structure} hypotheses rather than global axioms, and are not themselves formalized in Lean~4 here. Likewise, the general-graph embedding of the unbranched path in Lemma~\ref{lem:B2} (whose $t = 3$ core is proved symbolically above) and the graph-level construction of the replacement packings fed into \texttt{E1Maximality} in Lemma~\ref{lem:C1} are audited computationally alongside their natural-language proofs. The public repository and certificate archive are permanently archived on Zenodo under DOI \href{https://doi.org/10.5281/zenodo.25836122}{\texttt{10.5281/zenodo.25836122}}.
+\noindent\textbf{Scope, archival DOI, and upstream inputs.} Upstream results from Vuong~\cite{vuong} (Lemmas~2.3, 3.3, 5.2, 6.1, 7.2, Proposition~5.3, Corollary~7.3) and Song~\cite{song} (Lemma~3.1, Theorems~4.2 and~5.1, Section~5.2) are passed as explicit \texttt{structure} hypotheses rather than global axioms, and are not themselves formalized in Lean~4 here. Likewise, the general-graph embedding of the unbranched path in Lemma~\ref{lem:B2} (whose $t = 3$ core is proved symbolically above) and the graph-level construction of the replacement packings fed into \texttt{E1Maximality} in Lemma~\ref{lem:C1} are audited computationally alongside their natural-language proofs. The public repository and certificate archive are permanently archived on Zenodo under DOI \href{https://doi.org/10.5281/zenodo.25836122}{\texttt{10.5281/zenodo.25836122}} (v2.0.0 includes a deterministic arXiv submission bundle builder \texttt{scripts/build\_arxiv\_bundle.py}).
+
+\section{Exhaustive C++17 Verification ($n \le 7$) and Cluster Benchmarks}\label{sec:exhaustive-cpp}
+
+A standalone zero-dependency C++17 verifier (\texttt{experiments/exp\_06\_exhaustive\_n7\_cpp/exhaustive\_tuza\_365\_137.cpp}, compiled with \texttt{-O3 -std=c++17 -Wall -Wextra -Werror}) exhaustively evaluates all $2{,}131{,}019$ labeled simple graphs on $n \le 7$ vertices ($\sum_{n=1}^{7} 2^{\binom{n}{2}}$). Every graph is checked against Tuza's bound, Song's $27\tauG + \cD \le 72\nuG$, Theorem~1a ($155\tauG + 6\cD \le 413\nuG$), and Theorem~\ref{thm:main} ($411\tauG + 4\cD \le 1095\nuG$). The deterministic JSON output is saved in \texttt{audit/exhaustive\_n7\_verification.json} and re-checked identically via \texttt{diff -u} in CI.
+
+\begin{table}[htbp]
+\centering
+\caption{Exhaustive C++17 verification over all $2{,}131{,}019$ labeled graphs on $n \le 7$ vertices. The strict count $\cD > q(G) = 269{,}995$ matches Song~\cite{song} Section~6 exactly.}\label{tab:exhaustive-n7}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Vertex range & Labeled graphs & Strict drops (Song / $413$ / $365$) & $\cD > q(G)$ & Violations \\
+\midrule
+$n = 1\text{--}5$ & $1{,}099$ & $0$ & $15$ & $0$ \\
+$n = 6$ & $32{,}768$ & $2{,}420$ & $2{,}055$ & $0$ \\
+$n = 7$ & $2{,}097{,}152$ & $514{,}881$ & $267{,}925$ & $0$ \\
+\midrule
+\textbf{Total} & $\mathbf{2{,}131{,}019}$ & $\mathbf{517{,}301}$ & $\mathbf{269{,}995}$ & $\mathbf{0}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:benchmarks} compares the resulting integer floor upper bounds on $\tauG$ across windmill families $W_{m,1}$ and single-cluster connected graphs ($\cD = 1$), demonstrating the first strict drop below $\lfloor \frac{8}{3}\nuG \rfloor$ on single-cluster graphs at $\nuG = 137$ ($364 < 365$).
+
+\begin{table}[htbp]
+\centering
+\caption{Upper-bound comparisons on windmill families $W_{m,1}$ and single-cluster connected graphs ($\cD = 1$).}\label{tab:benchmarks}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Graph family & $\nuG$ & $\cD$ & $\lfloor \frac{8}{3}\nu \rfloor$ & Song & $413/155$ & $365/137$ \\
+\midrule
+$W_{9,1}$ (Song Rem.~4.3, $n=32$) & $11$ & $10$ & $29$ & $28$ & $28$ & $29$ \\
+$W_{100,1}$ ($n=305$) & $102$ & $101$ & $272$ & $268$ & $267$ & $270$ \\
+$W_{1000,1}$ ($n=3005$) & $1002$ & $1001$ & $2672$ & $2634$ & $2631$ & $2659$ \\
+Single cluster ($\nu=137$) & $137$ & $1$ & $365$ & $365$ & $365$ & $\mathbf{364}$ \\
+Single cluster ($\nu=155$) & $155$ & $1$ & $413$ & $413$ & $\mathbf{412}$ & $\mathbf{412}$ \\
+Single cluster ($\nu=1000$) & $1000$ & $1$ & $2666$ & $2666$ & $\mathbf{2664}$ & $\mathbf{2664}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \section*{Declaration of AI Assistance}
-AI systems assisted with literature auditing, primal--dual LP certification, exhaustive combinatorial checks, drafting, and Lean~4 formalization. All machine-checked certificates (\texttt{formal/tuza\_lean4/}, \texttt{certs/unconditional\_below\_8\_3\_cert.json}, \texttt{certs/verify\_proof\_independently.py}, and \texttt{experiments/exp\_05\_prop52b\_nonliftability/}) are deterministic, self-contained, and independently reproducible.
+AI systems assisted with literature auditing, primal--dual LP certification, exhaustive combinatorial checks, drafting, and Lean~4 formalization. All machine-checked certificates (\texttt{formal/tuza\_lean4/}, \texttt{certs/unconditional\_below\_8\_3\_cert.json}, \texttt{certs/verify\_proof\_independently.py}, \texttt{experiments/exp\_05\_prop52b\_nonliftability/}, \texttt{experiments/exp\_06\_exhaustive\_n7\_cpp/}, and \texttt{scripts/build\_arxiv\_bundle.py}) are deterministic, self-contained, and independently reproducible.
 
 \begin{thebibliography}{9}
 \bibitem{vuong} N.~M.~Vuong, \emph{A third of the way from $3$ to $2$: An improved upper bound for Tuza's conjecture}, \texttt{arXiv:2612.12882}, 2026.
