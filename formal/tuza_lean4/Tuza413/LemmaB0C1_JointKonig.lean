@@ -111,7 +111,7 @@ theorem lemma_C1_zero_collision {R : Type} {IsValidPacking : Nat → Prop}
 /-! ## Theorem C1: Joint Regional Cover Cardinalities & König Boundary Weight -/
 
 /-- Exact 4-for-3 exclusion guaranteeing `U_j ≠ U_{j'}` for distinct `j, j' ∈ M_0`:
-    By Vuong's Lemma 3.3 (`lem:donor`), distinct untouched paired roots `R_2^j ≠ R_2^{j'}`
+    By Vuong's Lemma 3.4 (`lem:donor`), distinct untouched paired roots `R_2^j ≠ R_2^{j'}`
     have distinct donor sources `q_j ≠ q_{j'}`, hence distinct blue edges `e_b(W_j) ≠ e_b(W_{j'})`.
     If `U_j = U_{j'}`, then `{R_2^j, R_2^{j'}, W_j, W_{j'}}` is a valid 4-for-3 replacement for
     `{A_2^j, A_2^{j'}, U_j}` inside `O'`, contradicting `(E1)`. -/
@@ -119,12 +119,12 @@ theorem thm_C1_M0_distinct_unpaired_roots {R S E : Type} {IsValidPacking : Nat �
     (k : Nat) (hk : 3 ≤ k) (hE1 : E1Maximality IsValidPacking k)
     (donor : R → S) (eb : R → E) (U : R → R)
     (r1 r2 : R) (h_ne : r1 ≠ r2)
-    (h_vuong_lem33 : r1 ≠ r2 → donor r1 ≠ donor r2)
+    (h_vuong_lem34 : r1 ≠ r2 → donor r1 ≠ donor r2)
     (h_distinct_source_eb : donor r1 ≠ donor r2 → eb r1 ≠ eb r2)
     (h_4for3_if_eq : eb r1 ≠ eb r2 → U r1 = U r2 → IsValidPacking (k - 3 + 4)) :
     U r1 ≠ U r2 := by
   intro heq
-  have hd := h_vuong_lem33 h_ne
+  have hd := h_vuong_lem34 h_ne
   have heb := h_distinct_source_eb hd
   have hle := hE1 _ (h_4for3_if_eq heb heq)
   omega

@@ -74,6 +74,231 @@ def parse_frac(value: str | int) -> Fraction:
     raise TypeError(f"Floating-point or unsupported rational literal rejected: {value!r}")
 
 
+def _norm_coeffs(coeffs: Dict[str, Fraction]) -> Dict[str, Fraction]:
+    return {k: v for k, v in coeffs.items() if v != 0}
+
+
+CANONICAL_EQ_ROWS: Dict[str, tuple[Dict[str, Fraction], Fraction]] = {
+    "k_partition": ({"a": Fraction(1), "m": Fraction(1), "eta": Fraction(1)}, Fraction(1)),
+    "root_occupancy_sum": (
+        {"c1_pair": Fraction(1), "c1_unp": Fraction(1), "c2": Fraction(1), "c3": Fraction(1)},
+        Fraction(1),
+    ),
+    "blue_edge_balance": (
+        {
+            "c1_pair": Fraction(1),
+            "c1_unp": Fraction(1),
+            "c2": Fraction(2),
+            "c3": Fraction(3),
+            "a": Fraction(2),
+            "p": Fraction(1),
+            "eta": Fraction(3),
+        },
+        Fraction(3),
+    ),
+    "paired_root_touch_split": ({"c1_pair": Fraction(1), "u_all": Fraction(1), "a": Fraction(-1)}, Fraction(0)),
+    "a1_a2_eq_u_all": ({"a1": Fraction(1), "a2": Fraction(1), "u_all": Fraction(-1)}, Fraction(0)),
+    "residual_partition": (
+        {"p": Fraction(1), "p0": Fraction(1), "p1": Fraction(1), "p2": Fraction(1), "m": Fraction(-1)},
+        Fraction(0),
+    ),
+    "wing_hit_balance": (
+        {"a1": Fraction(1), "a2": Fraction(2), "u": Fraction(-1), "p1": Fraction(-1), "p2": Fraction(-2)},
+        Fraction(0),
+    ),
+    "greedy_group_partition": (
+        {
+            "lam": Fraction(1),
+            "y2": Fraction(1),
+            "y3": Fraction(1),
+            "y4": Fraction(1),
+            "y5": Fraction(1),
+            "y": Fraction(-1),
+        },
+        Fraction(0),
+    ),
+    "j_split": ({"j1": Fraction(1), "j2": Fraction(1), "j3p": Fraction(1), "j": Fraction(-1)}, Fraction(0)),
+    "b_split": (
+        {"j1": Fraction(1), "j2": Fraction(2), "j3p": Fraction(2), "D_hinge": Fraction(1), "b": Fraction(-1)},
+        Fraction(0),
+    ),
+}
+
+CANONICAL_UB_ROWS: Dict[str, tuple[Dict[str, Fraction], Fraction]] = {
+    "C_res": ({"tau": Fraction(1), "p": Fraction(1), "eta": Fraction(3), "h": Fraction(-1), "y": Fraction(-1)}, Fraction(3)),
+    "C_res_star_2fs3fh": (
+        {"tau": Fraction(1), "p": Fraction(1), "eta": Fraction(3), "fs": Fraction(-2), "fh": Fraction(-3)},
+        Fraction(3),
+    ),
+    "C_page": (
+        {"tau": Fraction(1), "lam": Fraction(1), "h": Fraction(1), "b": Fraction(1), "eta": Fraction(3), "j": Fraction(-1)},
+        Fraction(3),
+    ),
+    "C_mark": (
+        {"tau": Fraction(1), "a": Fraction(2), "p": Fraction(1), "j": Fraction(1), "c3": Fraction(1), "eta": Fraction(-6)},
+        Fraction(4),
+    ),
+    "C_reg_mu": ({"tau": Fraction(1), "a": Fraction(1), "u": Fraction(1), "mu": Fraction(1)}, Fraction(3)),
+    "C_reg_joint": ({"tau": Fraction(1), "a": Fraction(1), "u": Fraction(1), "mu": Fraction(1)}, Fraction(3)),
+    "C_reg_b2": ({"tau": Fraction(1), "a": Fraction(1), "u": Fraction(1), "b2": Fraction(1)}, Fraction(3)),
+    "C_reg_tpair": ({"tau": Fraction(1), "a": Fraction(1), "u": Fraction(1), "tpair": Fraction(1)}, Fraction(3)),
+    "C_reg_b2_tpair": (
+        {"tau": Fraction(1), "a": Fraction(1), "u": Fraction(1), "b2": Fraction(1), "tpair": Fraction(1)},
+        Fraction(3),
+    ),
+    "p2_le_b2_plus_a2": ({"p2": Fraction(1), "b2": Fraction(-1), "a2": Fraction(-1)}, Fraction(0)),
+    "C_mark_ppp_U": (
+        {
+            "tau": Fraction(1),
+            "eta": Fraction(-9),
+            "c1_pair": Fraction(1),
+            "fs": Fraction(1),
+            "fh": Fraction(1),
+            "fpair": Fraction(-1),
+            "j_pair": Fraction(1),
+        },
+        Fraction(3),
+    ),
+}
+
+
+def verify_canonical_core_rows(
+    label: str,
+    eq_rows: Dict[str, Dict],
+    ub_rows: Dict[str, Dict],
+    col_row_scale: int = 1,
+    is_d4: bool = False,
+) -> None:
+    for nm in (
+        "k_partition",
+        "root_occupancy_sum",
+        "blue_edge_balance",
+        "paired_root_touch_split",
+        "a1_a2_eq_u_all",
+        "residual_partition",
+        "wing_hit_balance",
+        "greedy_group_partition",
+    ):
+        assert nm in eq_rows, f"[{label}] Missing canonical eq row {nm}"
+    for nm, (exp_c, exp_r) in CANONICAL_EQ_ROWS.items():
+        if nm in eq_rows:
+            assert _norm_coeffs(eq_rows[nm]["coeffs"]) == exp_c and eq_rows[nm]["rhs"] == exp_r, (
+                f"[{label}] Canonical eq row {nm} mismatch: {eq_rows[nm]}"
+            )
+    for nm, (exp_c, exp_r) in CANONICAL_UB_ROWS.items():
+        if nm in ub_rows:
+            assert _norm_coeffs(ub_rows[nm]["coeffs"]) == exp_c and ub_rows[nm]["rhs"] == exp_r, (
+                f"[{label}] Canonical ub row {nm} mismatch: {ub_rows[nm]}"
+            )
+    if "C_mark_ppp" in ub_rows:
+        exp_eta = Fraction(-3) if is_d4 else Fraction(-9)
+        exp_c = {
+            "tau": Fraction(1),
+            "eta": exp_eta,
+            "c1_pair": Fraction(1),
+            "fs": Fraction(1),
+            "fh": Fraction(1),
+            "fpair": Fraction(-1),
+        }
+        assert _norm_coeffs(ub_rows["C_mark_ppp"]["coeffs"]) == exp_c and ub_rows["C_mark_ppp"]["rhs"] == Fraction(3), (
+            f"[{label}] Canonical ub row C_mark_ppp mismatch: {ub_rows['C_mark_ppp']}"
+        )
+    if "C_col_unmerged_joint" in ub_rows:
+        base_col = {
+            "tau": Fraction(8),
+            "h": Fraction(8),
+            "y": Fraction(9),
+            "y2": Fraction(1),
+            "a": Fraction(-12),
+            "p": Fraction(-12),
+            "mu": Fraction(-4),
+            "u": Fraction(-4),
+            "lam": Fraction(-1),
+            "b": Fraction(-1),
+            "j": Fraction(-2),
+        }
+        got_c = _norm_coeffs(ub_rows["C_col_unmerged_joint"]["coeffs"])
+        assert ub_rows["C_col_unmerged_joint"]["rhs"] == Fraction(12), f"[{label}] C_col_unmerged_joint rhs mismatch"
+        if col_row_scale == 4:
+            base_col["D_hinge"] = Fraction(1)
+            base_col["j2"] = Fraction(1, 4)
+            assert got_c == base_col, f"[{label}] C_col_unmerged_joint (scale=4) mismatch: {got_c}"
+        else:
+            for k, v in base_col.items():
+                assert got_c.get(k, Fraction(0)) == v, f"[{label}] C_col_unmerged_joint.{k} mismatch"
+            extra = set(got_c) - set(base_col)
+            assert extra <= {"D_hinge"}, f"[{label}] Unexpected extra terms in C_col_unmerged_joint: {extra}"
+            if "D_hinge" in extra:
+                assert got_c["D_hinge"] == Fraction(1)
+    if "C_col_unmerged" in ub_rows:
+        exp_c = {
+            "tau": Fraction(8),
+            "h": Fraction(8),
+            "y": Fraction(9),
+            "y2": Fraction(1),
+            "a": Fraction(-12),
+            "p": Fraction(-12),
+            "mu": Fraction(-4),
+            "u": Fraction(-6),
+            "lam": Fraction(-1),
+            "b": Fraction(-1),
+            "j": Fraction(-2),
+        }
+        if col_row_scale == 4:
+            exp_c["D_hinge"] = Fraction(1)
+            exp_c["j2"] = Fraction(1, 4)
+        assert _norm_coeffs(ub_rows["C_col_unmerged"]["coeffs"]) == exp_c and ub_rows["C_col_unmerged"]["rhs"] == Fraction(12), (
+            f"[{label}] Canonical ub row C_col_unmerged mismatch: {ub_rows['C_col_unmerged']}"
+        )
+
+
+def verify_ablation_block(label: str, block: Dict, col_row_scale: int = 1) -> None:
+    assert block["status"] == "PASS_ABLATION_EXACT_8_3"
+    assert block["farkas_dual_verified_over_Q"] is True
+    assert block["strong_duality_primal_verified_over_Q"] is True
+    lp = block["embedded_lp_spec"]
+    variables = list(lp["variables"])
+    var_set = set(variables)
+    assert len(variables) == len(var_set)
+    objective = {k: parse_frac(v) for k, v in lp["objective"].items()}
+    eq_rows = {
+        r["name"]: {"coeffs": {k: parse_frac(v) for k, v in r["coeffs"].items()}, "rhs": parse_frac(r["rhs"])}
+        for r in lp["eq_rows"]
+    }
+    ub_rows = {
+        r["name"]: {"coeffs": {k: parse_frac(v) for k, v in r["coeffs"].items()}, "rhs": parse_frac(r["rhs"])}
+        for r in lp["ub_rows"]
+    }
+    verify_canonical_core_rows(label, eq_rows, ub_rows, col_row_scale=col_row_scale)
+    expected_bound = Fraction(8, 3)
+    assert Fraction(int(block["exact_bound_num"]), int(block["exact_bound_den"])) == expected_bound
+    assert parse_frac(block["exact_bound"]) == expected_bound
+
+    y_ub = {k: parse_frac(v) for k, v in block["exact_dual_multipliers"]["ub"].items()}
+    y_eq = {k: parse_frac(v) for k, v in block["exact_dual_multipliers"]["eq"].items()}
+    assert set(y_ub) <= set(ub_rows) and set(y_eq) <= set(eq_rows)
+    assert all(val >= 0 for val in y_ub.values())
+    for v in variables:
+        col_sum = sum((y_ub[nm] * ub_rows[nm]["coeffs"].get(v, Fraction(0)) for nm in y_ub), Fraction(0))
+        col_sum += sum((y_eq[nm] * eq_rows[nm]["coeffs"].get(v, Fraction(0)) for nm in y_eq), Fraction(0))
+        assert col_sum >= objective.get(v, Fraction(0)), f"[{label}] Dual feasibility failed on {v}"
+    dual_rhs = sum((y_ub[nm] * ub_rows[nm]["rhs"] for nm in y_ub), Fraction(0))
+    dual_rhs += sum((y_eq[nm] * eq_rows[nm]["rhs"] for nm in y_eq), Fraction(0))
+    assert dual_rhs == expected_bound, f"[{label}] Dual RHS {dual_rhs} != 8/3"
+
+    x = {k: parse_frac(v) for k, v in block["exact_primal_witness"].items()}
+    assert set(x) == var_set and all(val >= 0 for val in x.values())
+    for nm, row in eq_rows.items():
+        lhs = sum((c * x[v] for v, c in row["coeffs"].items()), Fraction(0))
+        assert lhs == row["rhs"], f"[{label}] Primal eq row {nm} violated"
+    for nm, row in ub_rows.items():
+        lhs = sum((c * x[v] for v, c in row["coeffs"].items()), Fraction(0))
+        assert lhs <= row["rhs"], f"[{label}] Primal ub row {nm} violated"
+    primal_obj = sum((c * x[v] for v, c in objective.items()), Fraction(0))
+    assert primal_obj == expected_bound, f"[{label}] Primal obj {primal_obj} != 8/3"
+    print(f"  [ABLATION] {label}: exact=8/3 dual+primal+core-rows verified over Q")
+
+
 def verify_theorem_block(
     label: str,
     block: Dict,
@@ -81,6 +306,7 @@ def verify_theorem_block(
     expected_raw_triple: Tuple[int, int, int],
     expected_red_triple: Tuple[int, int, int],
     expected_col_row_scale: int = 1,
+    is_d4: bool = False,
 ) -> None:
     assert block["status"] == "PASS_STRICT_BELOW_8_3"
     assert block["farkas_dual_verified_over_Q"] is True
@@ -113,6 +339,8 @@ def verify_theorem_block(
         for rname, row in row_map.items():
             unknown = set(row["coeffs"]) - var_set
             assert not unknown, f"[{label}] Row {rname} references unknown variables: {unknown}"
+
+    verify_canonical_core_rows(label, eq_rows, ub_rows, col_row_scale=expected_col_row_scale, is_d4=is_d4)
 
     expected_bound = Fraction(int(block["exact_bound_num"]), int(block["exact_bound_den"]))
     assert expected_bound == parse_frac(block["exact_bound"])
@@ -253,7 +481,14 @@ def verify_certificate(cert_path: Path, anc_mode: bool = False) -> None:
 
     assert cert["baseline_ablation_passed"] is True and cert["baseline_ablation_bound"] == "8/3"
     assert cert["ablation_d1_d2_d3_without_c1_passed"] is True and cert["ablation_d1_d2_d3_without_c1_bound"] == "8/3"
-    print("  Ablations   : baseline=8/3, baseline+D1+D2+D3+b2tpair(no B1-C1)=8/3")
+    abl_certs = cert["ablation_certificates"]
+    verify_ablation_block("baseline_unmodified", abl_certs["baseline_unmodified"], col_row_scale=1)
+    verify_ablation_block(
+        "d1_d2_d3_b2tpair_without_c1",
+        abl_certs["d1_d2_d3_b2tpair_without_c1"],
+        col_row_scale=4,
+    )
+    print("  Ablations   : baseline=8/3, baseline+D1+D2+D3+b2tpair(no B1-C1)=8/3 (primal+dual+core-rows verified)")
 
     verify_theorem_block(
         "THM 1 : J-K + D1 + D2 + D3 [15/32] (PRIMARY)",
@@ -329,6 +564,7 @@ def verify_certificate(cert_path: Path, anc_mode: bool = False) -> None:
         expected_raw_triple=(411, 4, 1095),
         expected_red_triple=(411, 4, 1095),
         expected_col_row_scale=4,
+        is_d4=True,
     )
     assert d4_blk["integer_proof"]["nonneg_slack_terms"]["eta"] == 131, (
         f"Expected eta slack 131 with D4, got {d4_blk['integer_proof']['nonneg_slack_terms'].get('eta')}"
@@ -378,8 +614,8 @@ def main() -> None:
         "cert_path",
         nargs="?",
         type=Path,
-        default=CERT_PATH,
-        help="Path to unconditional_below_8_3_cert.json",
+        default=None,
+        help="Path to unconditional_below_8_3_cert.json (defaults to sibling JSON in --anc mode)",
     )
     parser.add_argument(
         "--anc",
@@ -387,7 +623,13 @@ def main() -> None:
         help="Standalone arXiv ancillary bundle mode (skip external repo source SHA-256 and artifact mirror checks)",
     )
     args = parser.parse_args()
-    verify_certificate(args.cert_path, anc_mode=args.anc)
+    if args.cert_path is not None:
+        cert_path = args.cert_path
+    elif args.anc:
+        cert_path = Path(__file__).resolve().parent / "unconditional_below_8_3_cert.json"
+    else:
+        cert_path = CERT_PATH
+    verify_certificate(cert_path, anc_mode=args.anc)
 
 
 if __name__ == "__main__":

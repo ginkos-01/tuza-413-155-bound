@@ -70,11 +70,13 @@ struct LevelStats {
     int n = 0;
     uint64_t total_graphs = 0;
     uint64_t song_strict_drops = 0;
+    uint64_t thm1c_3895_1461_strict_drops = 0;
     uint64_t thm1a_413_155_strict_drops = 0;
     uint64_t thm1_365_137_strict_drops = 0;
     uint64_t c_delta_gt_q = 0;
     uint64_t violations_tuza_bounds = 0;
     uint64_t violations_song = 0;
+    uint64_t violations_3895_1461 = 0;
     uint64_t violations_413_155 = 0;
     uint64_t violations_365_137 = 0;
     uint64_t max_nu = 0;
@@ -201,11 +203,13 @@ LevelStats run_level(int n) {
         }
 
         if (27 * tv + c_delta > 72 * nv) ++st.violations_song;
+        if (1461 * tv + 15 * c_delta > 3895 * nv) ++st.violations_3895_1461;
         if (155 * tv + 6 * c_delta > 413 * nv) ++st.violations_413_155;
         if (411 * tv + 4 * c_delta > 1095 * nv) ++st.violations_365_137;
 
         const int base_8_3 = (8 * nv) / 3;
         if ((72 * nv - c_delta) / 27 < base_8_3) ++st.song_strict_drops;
+        if ((3895 * nv - 15 * c_delta) / 1461 < base_8_3) ++st.thm1c_3895_1461_strict_drops;
         if ((413 * nv - 6 * c_delta) / 155 < base_8_3) ++st.thm1a_413_155_strict_drops;
         if ((1095 * nv - 4 * c_delta) / 411 < base_8_3) ++st.thm1_365_137_strict_drops;
     }
@@ -220,6 +224,7 @@ struct BenchmarkCase {
     int64_t q;
     int64_t floor_8_3;
     int64_t floor_song;
+    int64_t floor_3895_1461;
     int64_t floor_413_155;
     int64_t floor_365_137;
 };
@@ -232,6 +237,7 @@ BenchmarkCase eval_bench(const std::string& label, int64_t nu, int64_t c_delta, 
         q,
         (8 * nu) / 3,
         (72 * nu - c_delta) / 27,
+        (3895 * nu - 15 * c_delta) / 1461,
         (413 * nu - 6 * c_delta) / 155,
         (1095 * nu - 4 * c_delta) / 411,
     };
@@ -254,21 +260,24 @@ int main(int argc, char** argv) {
         levels.push_back(s);
         totals.total_graphs += s.total_graphs;
         totals.song_strict_drops += s.song_strict_drops;
+        totals.thm1c_3895_1461_strict_drops += s.thm1c_3895_1461_strict_drops;
         totals.thm1a_413_155_strict_drops += s.thm1a_413_155_strict_drops;
         totals.thm1_365_137_strict_drops += s.thm1_365_137_strict_drops;
         totals.c_delta_gt_q += s.c_delta_gt_q;
         totals.violations_tuza_bounds += s.violations_tuza_bounds;
         totals.violations_song += s.violations_song;
+        totals.violations_3895_1461 += s.violations_3895_1461;
         totals.violations_413_155 += s.violations_413_155;
         totals.violations_365_137 += s.violations_365_137;
         if (s.max_nu > totals.max_nu) totals.max_nu = s.max_nu;
     }
 
     // Also compute grouped n=1..5 sum to compare directly with Song Table (Sec. 6)
-    uint64_t n15_total = 0, n15_song = 0, n15_cdq = 0, n15_365 = 0, n15_413 = 0;
+    uint64_t n15_total = 0, n15_song = 0, n15_3895 = 0, n15_cdq = 0, n15_365 = 0, n15_413 = 0;
     for (int i = 0; i < 5; ++i) {
         n15_total += levels[i].total_graphs;
         n15_song += levels[i].song_strict_drops;
+        n15_3895 += levels[i].thm1c_3895_1461_strict_drops;
         n15_cdq += levels[i].c_delta_gt_q;
         n15_365 += levels[i].thm1_365_137_strict_drops;
         n15_413 += levels[i].thm1a_413_155_strict_drops;
@@ -287,22 +296,26 @@ int main(int argc, char** argv) {
 
     std::cout << "EXHAUSTIVE VERIFICATION n=1..7 (C++17, zero external deps)\n";
     std::cout << "  n=1..5: total=" << n15_total << " song_drops=" << n15_song
+              << " 3895_drops=" << n15_3895
               << " 413_drops=" << n15_413 << " 365_drops=" << n15_365 << " c_delta>q=" << n15_cdq << "\n";
     for (int i = 5; i < 7; ++i) {
         const auto& s = levels[i];
         std::cout << "  n=" << s.n << "   : total=" << s.total_graphs
                   << " song_drops=" << s.song_strict_drops
+                  << " 3895_drops=" << s.thm1c_3895_1461_strict_drops
                   << " 413_drops=" << s.thm1a_413_155_strict_drops
                   << " 365_drops=" << s.thm1_365_137_strict_drops
                   << " c_delta>q=" << s.c_delta_gt_q << "\n";
     }
     std::cout << "  TOTAL : total=" << totals.total_graphs
               << " song_drops=" << totals.song_strict_drops
+              << " 3895_drops=" << totals.thm1c_3895_1461_strict_drops
               << " 413_drops=" << totals.thm1a_413_155_strict_drops
               << " 365_drops=" << totals.thm1_365_137_strict_drops
               << " c_delta>q=" << totals.c_delta_gt_q << "\n";
     std::cout << "  VIOLATIONS: tuza=" << totals.violations_tuza_bounds
               << " song=" << totals.violations_song
+              << " 3895/1461=" << totals.violations_3895_1461
               << " 413/155=" << totals.violations_413_155
               << " 365/137=" << totals.violations_365_137 << "\n";
     std::cout << "\nCONNECTED & WINDMILL BENCHMARKS:\n";
@@ -311,6 +324,7 @@ int main(int argc, char** argv) {
                   << " nu=" << b.nu << " c_Delta=" << b.c_delta
                   << " | floor(8/3)=" << b.floor_8_3
                   << " Song=" << b.floor_song
+                  << " 3895/1461=" << b.floor_3895_1461
                   << " 413/155=" << b.floor_413_155
                   << " 365/137=" << b.floor_365_137 << "\n";
     }
@@ -321,6 +335,7 @@ int main(int argc, char** argv) {
     if (totals.song_strict_drops != 517301ULL) { std::cerr << "FAIL song_strict_drops\n"; ok = false; }
     if (totals.c_delta_gt_q != 269995ULL) { std::cerr << "FAIL c_delta_gt_q\n"; ok = false; }
     if (totals.violations_tuza_bounds != 0 || totals.violations_song != 0 ||
+        totals.violations_3895_1461 != 0 ||
         totals.violations_413_155 != 0 || totals.violations_365_137 != 0) {
         std::cerr << "FAIL violations != 0\n"; ok = false;
     }
@@ -338,11 +353,13 @@ int main(int argc, char** argv) {
         f << "    \"total_graphs\": " << totals.total_graphs << ",\n";
         f << "    \"max_nu\": " << totals.max_nu << ",\n";
         f << "    \"song_strict_drops\": " << totals.song_strict_drops << ",\n";
+        f << "    \"thm1c_3895_1461_strict_drops\": " << totals.thm1c_3895_1461_strict_drops << ",\n";
         f << "    \"thm1a_413_155_strict_drops\": " << totals.thm1a_413_155_strict_drops << ",\n";
         f << "    \"thm1_365_137_strict_drops\": " << totals.thm1_365_137_strict_drops << ",\n";
         f << "    \"c_delta_gt_q\": " << totals.c_delta_gt_q << ",\n";
         f << "    \"violations_tuza_bounds\": " << totals.violations_tuza_bounds << ",\n";
         f << "    \"violations_song\": " << totals.violations_song << ",\n";
+        f << "    \"violations_3895_1461\": " << totals.violations_3895_1461 << ",\n";
         f << "    \"violations_413_155\": " << totals.violations_413_155 << ",\n";
         f << "    \"violations_365_137\": " << totals.violations_365_137 << "\n";
         f << "  },\n";
@@ -352,9 +369,11 @@ int main(int argc, char** argv) {
             f << "    {\"n\": " << s.n
               << ", \"total_graphs\": " << s.total_graphs
               << ", \"song_strict_drops\": " << s.song_strict_drops
+              << ", \"thm1c_3895_1461_strict_drops\": " << s.thm1c_3895_1461_strict_drops
               << ", \"thm1a_413_155_strict_drops\": " << s.thm1a_413_155_strict_drops
               << ", \"thm1_365_137_strict_drops\": " << s.thm1_365_137_strict_drops
               << ", \"c_delta_gt_q\": " << s.c_delta_gt_q
+              << ", \"violations_3895_1461\": " << s.violations_3895_1461
               << ", \"violations_365_137\": " << s.violations_365_137
               << "}" << (i + 1 < levels.size() ? "," : "") << "\n";
         }
@@ -362,6 +381,7 @@ int main(int argc, char** argv) {
         f << "  \"grouped_n_1_to_5\": {\n";
         f << "    \"total_graphs\": " << n15_total << ",\n";
         f << "    \"song_strict_drops\": " << n15_song << ",\n";
+        f << "    \"thm1c_3895_1461_strict_drops\": " << n15_3895 << ",\n";
         f << "    \"thm1a_413_155_strict_drops\": " << n15_413 << ",\n";
         f << "    \"thm1_365_137_strict_drops\": " << n15_365 << ",\n";
         f << "    \"c_delta_gt_q\": " << n15_cdq << "\n";
@@ -375,6 +395,7 @@ int main(int argc, char** argv) {
               << ", \"q\": " << b.q
               << ", \"floor_8_3\": " << b.floor_8_3
               << ", \"floor_song\": " << b.floor_song
+              << ", \"floor_3895_1461\": " << b.floor_3895_1461
               << ", \"floor_413_155\": " << b.floor_413_155
               << ", \"floor_365_137\": " << b.floor_365_137
               << "}" << (i + 1 < benches.size() ? "," : "") << "\n";

@@ -1,18 +1,20 @@
 #!/usr/bin/env python3
-"""Build a clean, deterministic arXiv submission tarball for Tuza 365/137 (v2.1.0).
+"""Build a clean, bit-for-bit deterministic arXiv submission tarball for Tuza 365/137 (v2.1.1).
 
 Uses only Python standard library modules. Excludes .lake build caches and binaries.
+Zeroes both tar member metadata and gzip header timestamp/filename for exact reproducibility.
 """
 from __future__ import annotations
 
 import argparse
+import gzip
 import hashlib
 import io
 import tarfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_OUT = Path("/tmp/tuza_365_137_arxiv_v2.1.0.tar.gz")
+DEFAULT_OUT = Path("/tmp/tuza_365_137_arxiv_v2.1.1.tar.gz")
 
 
 def sha256_bytes(data: bytes) -> str:
@@ -52,7 +54,7 @@ def collect_entries() -> list[tuple[str, Path]]:
 
 def build_manifest(entries: list[tuple[str, Path]]) -> bytes:
     lines = [
-        "Ancillary Verification Bundle — Tuza's Conjecture 365/137 Bound (v2.1.0)",
+        "Ancillary Verification Bundle — Tuza's Conjecture 365/137 Bound (v2.1.1)",
         "Author: Chun Kwok (KWOK Chun / Ginkos)",
         "Zenodo Concept DOI: 10.5281/zenodo.25836122",
         "Repository: https://github.com/ginkos-01/tuza-413-155-bound",
@@ -66,8 +68,8 @@ def build_manifest(entries: list[tuple[str, Path]]) -> bytes:
         [
             "",
             "Reproducibility Commands:",
-            "  1. Exact rational Farkas certificate check (Python 3 stdlib only, all 13 blocks):",
-            "       python3 anc/verify_proof_independently.py --anc anc/unconditional_below_8_3_cert.json",
+            "  1. Exact rational Farkas certificate check (Python 3 stdlib only, all 13 blocks + 2 ablations):",
+            "       python3 anc/verify_proof_independently.py --anc",
             "       (In the full GitHub/Zenodo repo, omit --anc to also check upstream source SHA-256 digests.)",
             "  2. Lean 4 formal verification (zero Mathlib, -DwarningAsError=true):",
             "       cd anc/tuza_lean4 && lake build && lake env lean AxiomAudit.lean",
@@ -100,10 +102,12 @@ def build_bundle(out_path: Path) -> None:
     entries = collect_entries()
     manifest = build_manifest(entries)
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    with tarfile.open(out_path, mode="w:gz", format=tarfile.PAX_FORMAT) as tf:
-        for arc_name, src in entries:
-            add_bytes(tf, arc_name, src.read_bytes())
-        add_bytes(tf, "anc/README_ANC.txt", manifest)
+    with out_path.open("wb") as raw_fh:
+        with gzip.GzipFile(filename="", mode="wb", fileobj=raw_fh, mtime=0) as gz_fh:
+            with tarfile.open(fileobj=gz_fh, mode="w", format=tarfile.PAX_FORMAT) as tf:
+                for arc_name, src in entries:
+                    add_bytes(tf, arc_name, src.read_bytes())
+                add_bytes(tf, "anc/README_ANC.txt", manifest)
     size_bytes = out_path.stat().st_size
     digest = sha256_bytes(out_path.read_bytes())
     print(f"ARXIV_BUNDLE_OK path={out_path} files={len(entries) + 1} bytes={size_bytes} sha256={digest}")

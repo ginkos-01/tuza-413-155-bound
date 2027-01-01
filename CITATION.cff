@@ -6,7 +6,7 @@ authors:
     given-names: "Chun"
     alias: "Ginkos"
 type: software
-version: "2.1.0"
+version: "2.1.1"
 date-released: "2027-01-01"
 doi: "10.5281/zenodo.25836122"
 identifiers:

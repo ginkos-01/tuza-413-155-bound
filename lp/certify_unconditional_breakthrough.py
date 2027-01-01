@@ -689,6 +689,23 @@ def pack_theorem_block(spec: Dict, cert: Dict, int_proof: Dict) -> Dict:
     }
 
 
+def pack_ablation_block(spec: Dict, cert: Dict) -> Dict:
+    return {
+        "status": "PASS_ABLATION_EXACT_8_3",
+        "name": spec["name"],
+        "provenance": spec["provenance"],
+        "exact_bound": cert["exact_bound"],
+        "exact_bound_num": cert["exact_bound_num"],
+        "exact_bound_den": cert["exact_bound_den"],
+        "exact_bound_float": cert["exact_bound_float"],
+        "farkas_dual_verified_over_Q": True,
+        "strong_duality_primal_verified_over_Q": cert["strong_duality_primal_verified_over_Q"],
+        "exact_dual_multipliers": cert["exact_dual_multipliers"],
+        "exact_primal_witness": cert["exact_primal_witness"],
+        "embedded_lp_spec": serialize_embedded_spec(spec),
+    }
+
+
 def main() -> None:
     # Step 1: TWO mandatory ablations (both must stay exact 8/3!)
     base_path = WORKSPACE_ROOT / "data" / "verified_vuong_song_matrix.json"
@@ -966,6 +983,10 @@ def main() -> None:
         "ablation_d1_d2_without_c1_bound": abl2_cert["exact_bound"],
         "ablation_d1_d2_d3_without_c1_passed": True,
         "ablation_d1_d2_d3_without_c1_bound": abl2_cert["exact_bound"],
+        "ablation_certificates": {
+            "baseline_unmodified": pack_ablation_block(base_spec, base_cert),
+            "d1_d2_d3_b2tpair_without_c1": pack_ablation_block(abl2_spec, abl2_cert),
+        },
         "exact_bound": bt_cert["exact_bound"],
         "exact_bound_num": bt_cert["exact_bound_num"],
         "exact_bound_den": bt_cert["exact_bound_den"],

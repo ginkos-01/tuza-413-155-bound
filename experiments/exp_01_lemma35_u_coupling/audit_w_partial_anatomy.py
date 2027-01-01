@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Track A Adversarial Anatomy of W_partial <= 4*mu + 6*u (Vuong Lemma 3.4).
+"""Track A Adversarial Anatomy of W_partial <= 4*mu + 6*u (Vuong Lemma 3.5).
 
 1. Constructs explicit synthetic gadgets targeting u_B > 0 (a paired-root link q_i
    on (R_i, U_i) whose free page F_i hits an untouched paired root R'_i, with

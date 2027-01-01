@@ -99,7 +99,6 @@ import Tuza413
 #print axioms Tuza413.lex_score_contradiction
 #print axioms Tuza413.lemma_D4_triangle_only_mark_cover
 #print axioms Tuza413.lemma_D4_C_mark_ppp
-#print axioms Tuza413.lemma_D4_vs_vuong_eta_gain
 
 -- Layer 4: Finite Graph & Triangle-Cluster Foundations (Zero Mathlib)
 #print axioms Tuza413.edge_deletion_cover_valid

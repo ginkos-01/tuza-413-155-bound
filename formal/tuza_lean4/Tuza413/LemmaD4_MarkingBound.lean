@@ -116,8 +116,4 @@ theorem lemma_D4_C_mark_ppp
     hC hscore hrk hn
   omega
 
-/-- Exact deficit-penalty gain of Lemma D4 over Vuong Lemma 7.2 (`9η → 3η`). -/
-theorem lemma_D4_vs_vuong_eta_gain (k eta : Int) :
-    (3 * k + 9 * eta) - (3 * k + 3 * eta) = 6 * eta := by omega
-
 end Tuza413

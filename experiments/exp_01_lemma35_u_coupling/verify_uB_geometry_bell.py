@@ -108,7 +108,7 @@ def verify_lemma_b1() -> Dict:
         if bz in e_R1:
             continue
         # Note: could ax or bx be on R1? (i.e., x == v1 -> ax = av1 on R1! Allowed? Wait:
-        # if x == v1, then F1 hits R1, AND in Vuong Lem 3.3 F1 avoids E(A1) and R1 is touched by q1.
+        # if x == v1, then F1 hits R1, AND in Vuong Lem 3.4 F1 avoids E(A1) and R1 is touched by q1.
         # We allow x == v1 unless R2 collides with R1!)
 
         for f1_side_name, (su, sv) in [("ax", (a, x)), ("bx", (b, x))]:

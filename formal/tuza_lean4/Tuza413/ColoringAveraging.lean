@@ -10,9 +10,11 @@ Formalizes directly on finite coloring lists `Ω : List α`:
 - `song_prop32_strict_avg_8`: yields `8 * tau + 1 ≤ W8` verbatim.
 - `lemma_D3_strict_avg_32`: yields `32 * tau + 1 ≤ W32` verbatim.
 - `boundary_type2_weight3_exact` (**axiom-free `decide`!**): verifies over all `16`
-  Boolean colorings `(cu, cv, cx, cy)` that the Type-II shared-apex boundary rule
-  fires on exactly `6/16` (`3/8`) colorings, `0` times on both constant colorings,
-  and covers both dangerous boundary triangles `uxy` and `vxy`.
+  Boolean colorings `(cu, cv, cx, cy)` the weight-3 rule for two boundary triangles
+  sharing a common protected edge `xy` (`cx ≠ cy`, e.g., blue edge, distinct from
+  Theorem 3 Case (iii) where `xy` is a shared external red edge and `cx == cy`,
+  proved in `LemmaB1B2_Geometry.lean` as `weight3_case_iii_valid`): fires on `6/16`
+  (`3/8`) colorings, `0` times on constant colorings, covering `uxy` and `vxy`.
 -/
 
 namespace Tuza413
@@ -109,15 +111,19 @@ def allBool4 : List (Bool × Bool × Bool × Bool) :=
   [false, true].flatMap fun cx =>
   [false, true].map fun cy => (cu, cv, cx, cy)
 
-/-- Weight-3 boundary rule for a shared-apex pair `{uxy, vxy}`: select `xy` when
-    `cx ≠ cy` and at least one of `{cu, cv}` equals `cy` (opposite to `cx`). -/
+/-- Weight-3 boundary rule for two boundary triangles `{uxy, vxy}` sharing a common
+    protected edge `xy` (e.g., blue edge, distinct from Theorem 3 Case (iii) external red
+    edge `xy` where `cx == cy`): select `xy` when `cx ≠ cy` and at least one of `{cu, cv}`
+    equals `cy` (opposite to `cx`). -/
 def boundaryType2Rule (c : Bool × Bool × Bool × Bool) : Bool :=
   let (cu, cv, cx, cy) := c
   (cx != cy) && (cu == cy || cv == cy)
 
-/-- Axiom-free kernel verification: `boundaryType2Rule` fires on exactly `6/16`
-    (`3/8`) colorings, vanishes on both constant colorings, and covers every
-    dangerous coloring of `uxy` (`cu ≠ cx ∧ cx ≠ cy`) and `vxy` (`cv ≠ cx ∧ cx ≠ cy`). -/
+/-- Axiom-free kernel verification: `boundaryType2Rule` (common protected edge `xy`,
+    `cx ≠ cy`) fires on exactly `6/16` (`3/8`) colorings, vanishes on both constant
+    colorings, and covers every dangerous coloring of `uxy` (`cu ≠ cx ∧ cx ≠ cy`) and
+    `vxy` (`cv ≠ cx ∧ cx ≠ cy`). For Theorem 3 Case (iii) (shared external red edge `xy`,
+    `cx == cy`), see `weight3_case_iii_valid` in `LemmaB1B2_Geometry.lean`. -/
 theorem boundary_type2_weight3_exact :
     (allBool4.length == 16) &&
     (allBool4.countP boundaryType2Rule == 6) &&

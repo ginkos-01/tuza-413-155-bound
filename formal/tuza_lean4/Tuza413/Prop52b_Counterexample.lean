@@ -153,8 +153,12 @@ theorem starChainM2_Q_one_red :
 
 /-- Every free page `f ∈ starChainM2_F` shares its 1 red base with `Q` and has both blue sides in `E(O) \ E(Q)`. -/
 theorem starChainM2_F_free_pages_check :
+    let eO := starChainM2_O.flatMap TriEdges
+    let eQ := starChainM2_Q.flatMap TriEdges
     starChainM2_F.all (fun f =>
-      countSharedEdges starChainM2_O f == 2 && countSharedEdges starChainM2_Q f == 1) = true := by
+      countSharedEdges starChainM2_O f == 2 &&
+      countSharedEdges starChainM2_Q f == 1 &&
+      (TriEdges f).all (fun e => !(eO.contains e && eQ.contains e))) = true := by
   decide
 
 /-- All `55` canonical undirected edges on `Fin 11`. -/

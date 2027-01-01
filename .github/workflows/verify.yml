@@ -104,13 +104,19 @@ jobs:
           path: docs/tuza_413_155_preprint.pdf
           retention-days: 90
 
-      - name: Verify arXiv submission bundle compiles cleanly (2 passes) & runs standalone checker
+      - name: Verify arXiv submission bundle determinism, standalone checker, and 2-pass LaTeX
         run: |
-          python3 scripts/build_arxiv_bundle.py --out /tmp/arxiv_bundle.tar.gz
+          python3 scripts/build_arxiv_bundle.py --out /tmp/arxiv_bundle_a.tar.gz
+          sleep 2
+          python3 scripts/build_arxiv_bundle.py --out /tmp/arxiv_bundle_b.tar.gz
+          SHA_A=$(sha256sum /tmp/arxiv_bundle_a.tar.gz | awk '{print $1}')
+          SHA_B=$(sha256sum /tmp/arxiv_bundle_b.tar.gz | awk '{print $1}')
+          test "$SHA_A" = "$SHA_B"
+          echo "ARXIV_BUNDLE_DETERMINISTIC_OK sha256=$SHA_A"
           mkdir -p /tmp/arxiv_test
-          tar -xzf /tmp/arxiv_bundle.tar.gz -C /tmp/arxiv_test
+          tar -xzf /tmp/arxiv_bundle_a.tar.gz -C /tmp/arxiv_test
           cd /tmp/arxiv_test
-          python3 anc/verify_proof_independently.py --anc anc/unconditional_below_8_3_cert.json
+          python3 anc/verify_proof_independently.py --anc
           pdflatex -interaction=nonstopmode -halt-on-error tuza_413_155_preprint.tex
           pdflatex -interaction=nonstopmode -halt-on-error tuza_413_155_preprint.tex
           test -s tuza_413_155_preprint.pdf

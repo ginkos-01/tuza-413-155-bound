@@ -14,7 +14,7 @@
     "propext"
   ],
   "module_count": 10,
-  "audited_theorem_count": 112,
+  "audited_theorem_count": 111,
   "axiom_free_theorem_count": 13,
   "axiom_free_theorems": [
     "Tuza413.lemma_B1_unique_free_page",
@@ -31,12 +31,12 @@
     "Tuza413.starChainM2_tri_count",
     "Tuza413.boundary_type2_weight3_exact"
   ],
-  "total_theorem_declarations_in_modules": 141,
+  "total_theorem_declarations_in_modules": 140,
   "modules": {
     "ColoringAveraging.lean": {
       "theorem_count": 6,
       "def_structure_count": 3,
-      "sha256": "ce2e1e851a89d783f11915d55a9082a9e2476a00f4e28462ddcc8467240a6e0b",
+      "sha256": "1b20460ab701a0e6b5c94e1689f76f5ee7caa83431f6524a610eb6dafe4110f1",
       "theorems": [
         "list_avg_lower_bound",
         "list_avg_strict_one_witness",
@@ -127,7 +127,7 @@
     "LemmaB0C1_JointKonig.lean": {
       "theorem_count": 12,
       "def_structure_count": 2,
-      "sha256": "083d27a914932b2cf5eaa9fe50861c56b1310005e53f281edc625e2ae723d635",
+      "sha256": "102259f2989c4ca906a9b5cde2b5529dadd03ce872064472a8172ff4bd623cfb",
       "theorems": [
         "thm_B0_no_two_paired_roots",
         "thm_B0_no_cycle",
@@ -146,7 +146,7 @@
     "LemmaB1B2_Geometry.lean": {
       "theorem_count": 14,
       "def_structure_count": 5,
-      "sha256": "7485bf5708fdd216061d2b72b61035254dc9e2a2595a05dc789a0249e8e17b99",
+      "sha256": "bfe5dea84cc9f34ac0e5f038fb54937e586ee85aedc91ccc8870d06ac0d00b31",
       "theorems": [
         "edgeEq_refl",
         "edgeEq_symm_pair",
@@ -211,22 +211,21 @@
       ]
     },
     "LemmaD4_MarkingBound.lean": {
-      "theorem_count": 6,
+      "theorem_count": 5,
       "def_structure_count": 0,
-      "sha256": "ae9b5acdd1ce440a690ff1ea2882e3a70fa1bc8b41f4f0372b26ab963fe87803",
+      "sha256": "4f167e831ede24ca4cfb5627f573af0c3d283389b24f3d5c08ea3b39e397ade0",
       "theorems": [
         "triangle_only_edge_unique_mark",
         "triangle_only_edge_count_le_one",
         "lex_score_contradiction",
         "lemma_D4_triangle_only_mark_cover",
-        "lemma_D4_C_mark_ppp",
-        "lemma_D4_vs_vuong_eta_gain"
+        "lemma_D4_C_mark_ppp"
       ]
     },
     "Prop52b_Counterexample.lean": {
       "theorem_count": 14,
       "def_structure_count": 14,
-      "sha256": "d95b6e3b38bb4c84aecd7aa036fb6ab7e7e25792971b5c8f2e30f07ed3cb4ed7",
+      "sha256": "e9f34448c5895d9480b045e7b97b485ee504575452c357a45f19d926c14bc716",
       "theorems": [
         "isGraphTriB_sound",
         "edgeDisjointTriB_sound",
@@ -627,11 +626,6 @@
       "propext"
     ],
     "Tuza413.lemma_D4_C_mark_ppp": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
-    "Tuza413.lemma_D4_vs_vuong_eta_gain": [
       "Classical.choice",
       "Quot.sound",
       "propext"

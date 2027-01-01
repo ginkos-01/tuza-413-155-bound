@@ -52,7 +52,7 @@ Note: Theorem 7 strictly improves Song's headline $157/59 \approx 2.6610169492$ 
 
 ### 1. Lean 4 Formal Verification (zero Mathlib, seconds to build)
 
-Project located in [formal/tuza_lean4/](formal/tuza_lean4/), pinned to Lean `v4.37.1` / Lake `5.0.0`, built with `-DwarningAsError=true`. Contains **141 public top-level theorems** across **10 modules** (**112 audited declarations** in `AxiomAudit.lean`: **13** depend on *no axioms at all*, all others only on subsets of `{propext, Classical.choice, Quot.sound}`), with **0** `sorry`, **0** `admit`, **0** `native_decide`, and **0** custom axioms:
+Project located in [formal/tuza_lean4/](formal/tuza_lean4/), pinned to Lean `v4.37.1` / Lake `5.0.0`, built with `-DwarningAsError=true`. Contains **140 public top-level theorems** across **10 modules** (**111 audited declarations** in `AxiomAudit.lean`: **13** depend on *no axioms at all*, all others only on subsets of `{propext, Classical.choice, Quot.sound}`), with **0** `sorry`, **0** `admit`, **0** `native_decide`, and **0** custom axioms:
 
 ```bash
 cd formal/tuza_lean4
@@ -67,30 +67,30 @@ lake env lean AxiomAudit.lean
 - `LemmaD1_P2Matching.lean` (5 theorems): strong-induction proof of `|E(G)| ≤ |M| + v₂(G)` on loopless max-degree-$2$ multigraphs, yielding Lemma D1 (`p₂ ≤ b₂ + a₂`).
 - `LemmaD2_HingesAndMarks.lean` (9 theorems): exact hinge weight identity, summed bounds, faithful Vuong Definition 7.1 `ValidMarkSystem`, proof of Lemma D2(3), and the at-most-one-edge intersection corollary.
 - `LemmaD3_ExactHingeWeight.lean` (11 theorems): 4 axiom-free `decide` proofs (`6/16`, `14/32`, `30/64 = 15/32`, monochromatic zero-firing), universal-type (`∀ V`) coverage across all 4 one-gate check triangles, exact weight-32 partition & sum identities, and strict weight-32 averaging (`32*tau + 1 <= W_32`).
-- `Prop52b_Counterexample.lean` (14 theorems): kernel-checked `FinGraph 11` encoding of the 23-edge `Star-chain(2)` witness (`O`, `Q`, `F*` packings) plus exhaustive `decide` checks across all 165 canonical triples and 55 edges proving `|T| = 17` (axiom-free), zero one-blue triangles (`a = 0`), exactly 5 red edges (`p ≤ 5`), and zero all-blue triangles avoiding `E(Q)` (`m = p = 5, η = 1`). Global lex-max optimality for all `M ≥ 2` is proved analytically in the preprint (`prop:nonlift`).
-- `ColoringAveraging.lean` (6 theorems): finite-list 2-coloring strict averaging (`song_prop32_strict_avg_8`, `lemma_D3_strict_avg_32`), plus axiom-free `decide` `boundary_type2_weight3_exact` (`6/16 = 3/8`).
+- `Prop52b_Counterexample.lean` (14 theorems): kernel-checked `FinGraph 11` encoding of the 23-edge `Star-chain(2)` witness (`O`, `Q`, `F*` packings, explicitly checking zero shared blue edges between `F*` and `Q`) plus exhaustive `decide` checks across all 165 canonical triples and 55 edges proving `|T| = 17` (axiom-free), zero one-blue triangles (`a = 0`), exactly 5 red edges (`p ≤ 5`), and zero all-blue triangles avoiding `E(Q)` (`m = p = 5, η = 1`). Global lex-max optimality for all `M ≥ 2` is proved analytically in the preprint (`prop:nonlift`).
+- `ColoringAveraging.lean` (6 theorems): finite-list 2-coloring strict averaging (`song_prop32_strict_avg_8`, `lemma_D3_strict_avg_32`), plus axiom-free `decide` `boundary_type2_weight3_exact` (`6/16 = 3/8`, common protected edge `xy`, `cx ≠ cy`).
 
 **Structural edge-uniqueness and abstract counting bridges:**
-- `LemmaD4_MarkingBound.lean` (6 theorems): structural uniqueness of mark occupancy on triangle-only `ValidMarkSystem inK M []` (`triangle_only_edge_unique_mark`, `triangle_only_edge_count_le_one`), plus the algebraic lexicographic score contradiction and cover deduction (`tau - 3*eta + c1_pair + fs + fh - fpair ≤ 3*k`). The graph-level augmentation loop itself follows Vuong Lemma 7.2 with `U = ∅` in prose.
+- `LemmaD4_MarkingBound.lean` (5 theorems): structural uniqueness of mark occupancy on triangle-only `ValidMarkSystem inK M []` (`triangle_only_edge_unique_mark`, `triangle_only_edge_count_le_one`), plus the algebraic lexicographic score contradiction and cover deduction (`tau - 3*eta + c1_pair + fs + fh - fpair ≤ 3*k`). The graph-level augmentation loop itself follows Vuong Lemma 7.2 with `U = ∅` in prose.
 - `LemmaB0C1_JointKonig.lean` (12 theorems): abstract extremality and counting bridges parameterized over non-vacuous packing-size predicates `E1Maximality`/`E2Maximality` (concrete graph-level replacement packings are proved in Section 3 of the preprint and audited in `audit/uB_flip_theorem_audit.json`).
 
-Machine-readable audit record: [audit/lean4_formal_audit.json](audit/lean4_formal_audit.json) (SHA-256: `ded92ce0cf0d0d36f877be71bf57ed0f5a742f6be3d9a659c1e92cfad073779a`).
+Machine-readable audit record: [audit/lean4_formal_audit.json](audit/lean4_formal_audit.json) (SHA-256: `9708d95b151f7a01fe9f7ecb81c25d5a39ab10ea92ddc87818f84afda4ce902b`).
 
-> **Scope note:** Upstream results from Vuong (`arXiv:2612.12882`: Lemmas 2.3, 3.3, 5.2, 6.1, 7.2, Proposition 5.3, Corollary 7.3) and Song (`hexagon:2612.00916v1`: Lemma 3.1, Theorems 4.2 and 5.1, Section 5.2) are passed as explicit Lean `structure` hypotheses rather than global axioms, and are not re-formalized end-to-end here. Notably, `thm_no_song_thm51_3895_1461` eliminates even Song's computer-assisted Theorem 5.1 ($\mathrm{Bell}(8)$ six-face case analysis) at the Lean type level via `PureVuongSong52State`.
+> **Scope note:** Upstream results from Vuong (`arXiv:2612.12882`: Lemmas 2.3, 3.1–3.5, 5.2, 6.1, 7.2, Propositions 5.1 and 5.3, Corollary 7.3) and Song (`hexagon:2612.00916v1`: Lemma 3.1, Theorems 4.2 and 5.1, Section 5.2) are passed as explicit Lean `structure` hypotheses rather than global axioms, and are not re-formalized end-to-end here. Notably, `thm_no_song_thm51_3895_1461` eliminates even Song's computer-assisted Theorem 5.1 ($\mathrm{Bell}(8)$ six-face case analysis) at the Lean type level via `PureVuongSong52State`.
 
 ### 2. Zero-Dependency Exact Rational Certificate Checker (Python stdlib only)
 
-Verifies all 6 SHA-256 source/audit digests, byte-identity with `artifacts/certificates/`, both `8/3` ablations, and exact primal/dual feasibility over `fractions.Fraction` for **all 13 certified theorem blocks** (including Song-Thm-5.1-free `3895/1461`, Lemma D4 `+131*eta` slack, and `463/174 < 157/59`):
+Verifies all 6 SHA-256 source/audit digests, byte-identity with `artifacts/certificates/`, **both `8/3` ablation certificates** (primal + dual + canonical core rows over `Fraction`), and exact primal/dual/canonical-row feasibility for **all 13 certified theorem blocks** (including Song-Thm-5.1-free `3895/1461`, Lemma D4 `+131*eta` slack, and `463/174 < 157/59`):
 
 ```bash
 python3 certs/verify_proof_independently.py
-# Standalone mode inside an unpacked arXiv ancillary bundle (skips external repo hashes):
-python3 anc/verify_proof_independently.py --anc anc/unconditional_below_8_3_cert.json
+# Standalone mode inside an unpacked arXiv ancillary bundle (auto-finds sibling JSON, skips external repo hashes):
+python3 anc/verify_proof_independently.py --anc
 ```
 
 ### 3. Exhaustive C++17 Verification (`n <= 7`, `2,131,019` Labeled Graphs)
 
-Zero-dependency C++17 verifier confirming `269,995` strict `c_Δ > q` graphs (exact match to Song Sec. 6), `517,301` strict drops, `0` violations across Tuza/Song/`413/155`/`365/137`, and single-cluster `c_Δ = 1` first strict drop `364 < 365` at `ν = 137`:
+Zero-dependency C++17 verifier confirming `269,995` strict `c_Δ > q` graphs (exact match to Song Sec. 6), `517,301` strict drops, `0` violations across Tuza/Song/`3895/1461`/`413/155`/`365/137`, and single-cluster `c_Δ = 1` first strict drop `364 < 365` at `ν = 137`:
 
 ```bash
 g++ -O3 -std=c++17 -Wall -Wextra -Werror experiments/exp_06_exhaustive_n7_cpp/exhaustive_tuza_365_137.cpp -o /tmp/exhaustive_tuza
@@ -98,10 +98,10 @@ g++ -O3 -std=c++17 -Wall -Wextra -Werror experiments/exp_06_exhaustive_n7_cpp/ex
 diff -u audit/exhaustive_n7_verification.json /tmp/n7_check.json
 ```
 
-### 4. Build Deterministic arXiv Submission Bundle & Full Audit Suite
+### 4. Build Bit-for-Bit Deterministic arXiv Submission Bundle & Full Audit Suite
 
 ```bash
-python3 scripts/build_arxiv_bundle.py --out /tmp/tuza_365_137_arxiv_v2.1.0.tar.gz
+python3 scripts/build_arxiv_bundle.py --out /tmp/tuza_365_137_arxiv_v2.1.1.tar.gz
 python3 -W error -u experiments/exp_01_lemma35_u_coupling/verify_uB_geometry_bell.py
 python3 -u audit/oap_counterexample_hunter.py
 python3 -u experiments/exp_01_lemma35_u_coupling/test_uB_simultaneous_flip.py
@@ -122,11 +122,11 @@ docs/
   TUZA_BELOW_8_3_PROOF.md           # Full proof write-up, Farkas tables, SHA-256 digests
   papers/                           # Archived primary sources & VERBATIM_LP_EXTRACTION.md
 formal/tuza_lean4/                  # Self-contained Lean 4.37.1 project (zero Mathlib)
-  Tuza413/                          # 10 proof modules (141 public theorems, 0 sorry)
-  AxiomAudit.lean                   # #print axioms audit on 112 declarations (13 axiom-free)
+  Tuza413/                          # 10 proof modules (140 public theorems, 0 sorry)
+  AxiomAudit.lean                   # #print axioms audit on 111 declarations (13 axiom-free)
 certs/
-  unconditional_below_8_3_cert.json # Signed exact rational & Farkas certificate (13 blocks)
-  verify_proof_independently.py     # Zero-dependency Python stdlib verifier (--anc mode supported)
+  unconditional_below_8_3_cert.json # Signed exact rational & Farkas certificate (13 blocks + 2 ablations)
+  verify_proof_independently.py     # Zero-dependency Python stdlib verifier (--anc & canonical row guards)
 artifacts/certificates/             # Byte-identical mirror of certs/
 audit/
   lean4_formal_audit.json           # Lean 4 build & axiom audit certificate
@@ -139,7 +139,7 @@ experiments/
   exp_05_prop52b_nonliftability/    # Star-chain & Tree-glued Prop. 5.2(b) counterexamples
   exp_06_exhaustive_n7_cpp/         # Zero-dependency C++17 exhaustive n<=7 verifier
 scripts/
-  build_arxiv_bundle.py             # Deterministic arXiv submission tarball builder
+  build_arxiv_bundle.py             # Bit-for-bit deterministic arXiv submission tarball builder (mtime=0 gzip)
 lp/
   master_system.py                  # Verbatim baseline & bridge LP verifier
   certify_unconditional_breakthrough.py
@@ -161,13 +161,13 @@ AI systems assisted with literature auditing, primal–dual LP certification, ex
 Machine-readable citation metadata is provided in [CITATION.cff](CITATION.cff) (CFF 1.2.0):
 
 ```bibtex
-@misc{kwok2026tuza365,
+@misc{kwok2027tuza365,
   author       = {Kwok, Chun},
   title        = {Unconditionally Breaking the $8/3$ Barrier for Tuza's Conjecture: A $365/137$ Upper Bound and Cluster Inequality},
   year         = {2027},
   doi          = {10.5281/zenodo.25836122},
   url          = {https://doi.org/10.5281/zenodo.25836122},
   howpublished = {\url{https://github.com/ginkos-01/tuza-413-155-bound}},
-  note         = {Lean 4.37.1 formalization, exact rational Farkas certificates, and C++17 n<=7 exhaustive audit (v2.1.0: Song-Thm-5.1-free 3895/1461, 13 blocks, 141 Lean thms / 112 audited, hardened Appendix A; v2.0.0: 2,131,019 graphs; v1.1.0: 365/137; v1.0.0: 413/155)}
+  note         = {Lean 4.37.1 formalization, exact rational Farkas certificates, and C++17 n<=7 exhaustive audit (v2.1.1: Vuong Sec. 3 numbering fix, bit-for-bit deterministic arXiv bundle, ablation & core-row verification, 140 Lean thms / 111 audited; v2.1.0: Song-Thm-5.1-free 3895/1461; v2.0.0: 2,131,019 graphs; v1.1.0: 365/137; v1.0.0: 413/155)}
 }
 ```

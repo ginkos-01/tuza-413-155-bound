@@ -82,7 +82,7 @@ private theorem edge_match_second {V : Type} {p q u v : V}
 
 /-! ## Lemma B1: Unique Subcase II-b-2 Geometry of `U_B` (Universal Vertex Type `V`) -/
 
-/-- Exact hypotheses from Vuong's Lemma 3.3 (`lem:donor`) and extremality (E1) for a link
+/-- Exact hypotheses from Vuong's Lemma 3.4 (`lem:donor`) and extremality (E1) for a link
     `q1 = (a, b, z) ∈ U_B` with free page `F1 = (a, b, x)`, boundary triangle `W* = (b, z, y)`,
     paired root `R1 = (a, z, v1)`, and untouched paired root `R2 = (f1_u, f1_v, w)` with
     outer page `A2 = (s2_u, s2_v, y')`. -/
@@ -134,7 +134,7 @@ structure LemmaB1Setup (V : Type) where
   h_gates_avoid_F1 :
     ¬ edgeEq s2_u y' a x ∧ ¬ edgeEq s2_v y' a x ∧
     ¬ edgeEq s2_u y' b x ∧ ¬ edgeEq s2_v y' b x
-  -- Vuong Lemma 3.3: g(W*) ∈ {by, zy} is an outer gate of A2, and the other edge r(W*) ∉ B
+  -- Vuong Lemma 3.4 (`lem:donor`): g(W*) ∈ {by, zy} is an outer gate of A2, and the other edge r(W*) ∉ B
   h_g_is_gate :
     ((edgeEq b y s2_u y' ∨ edgeEq b y s2_v y') ∧
        ¬ inTri z y f1_u f1_v w ∧ ¬ edgeEq z y a b ∧ ¬ edgeEq z y a x ∧ ¬ edgeEq z y b x ∧

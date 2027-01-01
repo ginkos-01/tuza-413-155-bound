@@ -44,7 +44,7 @@ No candidate lemma or 6th cover inequality may enter `lp/master_system.py` until
 Following verbatim extraction of Vuong's `main.tex` (`arXiv:2612.12882`, SHA-256 `61b70f1be75a5b700586919d3542d642835c09c22ef0154fd54d23891a62b40a`) and Song's 7-page PDF (`hexagon:2612.00916v1`, SHA-256 `12d36055208cb57c2597763800e102c75dace4078ac0fb3b9a62b58dd28468e1`):
 
 ### 5.1 Primary-Source Corrections vs. Secondary Report
-- **Vuong's $6u$ boundary lemma** is **`Lemma 3.4` (`lem:boundarymatch`)** (cited by Song as `[1, Lemma 3.5, p. 10]`):
+- **Vuong's $6u$ boundary lemma** is **`Lemma 3.5` (`lem:boundarymatch`)** (matching Song's citation `[1, Lemma 3.5, p. 10]`):
   $$W_\partial \le 4\mu + 6u = 4\mu + 4 u_{\text{grp}} + 2 u_{\text{set}},$$
   where $\le 4u$ comes from one group rule (weight 4) per touched paired root with a nonempty boundary group, and $\le 2u$ comes from selecting $r(W)$ (weight 2) for set-aside boundary triangles $W$ at untouched paired roots whose donor source $q(W)$ is a paired-root link.
 - **Vuong's weight-8 truncation** is **`Lemma 5.2` (`lem:groups`)** on greedy single-page groups in the simple triangle-free graph $D_1$ (`9 + 8(d-3) + 3\cdot 4 + 3 = 8d` for $d \ge 3$, `15 = 8d - 1` for $d=2$, and `9 + b + 2j` for $d=1$), NOT uniform 2-coloring of $s=3$ star-books ($w_3(1/2) = 7.5$).
@@ -60,7 +60,7 @@ Following verbatim extraction of Vuong's `main.tex` (`arXiv:2612.12882`, SHA-256
 - **Extended Vuong Lemma 6.1 ($C_{\text{page}}(M_1)$)**: Replacing $L$ with any matching $M_1$ of $D_1$ ($|M_1| = f_s$) gives $|C_{\text{page}}(M_1)| + f_s + h \le 3\ell$.
 
 ### 5.3 Upgraded Target Priority Queue
-1. **Track A (Decisive Standalone Target)**: Break Vuong Lemma 3.4 $W_\partial \le 4\mu + 6u$ to $4\mu + (6 - \delta_u) u$ ($\delta_u > 0$) via $u = u_A + u_B$ donor-link flip and Type-1/2/3 boundary analysis at touched paired roots $R_i$ ($i \in U_B$). By the Universal $u$-Bridge Theorem, ANY $\delta_u > 0$ immediately pushes ALL finite simple graphs strictly below $8/3$.
+1. **Track A (Decisive Standalone Target)**: Break Vuong Lemma 3.5 $W_\partial \le 4\mu + 6u$ to $4\mu + (6 - \delta_u) u$ ($\delta_u > 0$) via $u = u_A + u_B$ donor-link flip and Type-1/2/3 boundary analysis at touched paired roots $R_i$ ($i \in U_B$). By the Universal $u$-Bridge Theorem, ANY $\delta_u > 0$ immediately pushes ALL finite simple graphs strictly below $8/3$.
 2. **Track B (Dimensional Reduction)**: Derive an $\eta = 0$ $u$-coupled $K$-flip inequality / cover with finite deficit penalty $-C_\eta \eta$ (lifting via $+12\eta$ and the 3-way elimination theorem).
 3. **Track C ($D_1$ Large-Group De-truncation)**: Target unbounded-degree $D_1$ single-page groups ($d \to \infty$), building on the proved $\min(5, d)$ sharpened Lemma 5.2 ($+ y_2 + 3y_3 + y_4 + 3y_{\ge 5}$) and $C_{\text{page}}(M_1)$.
 4. **Track D (Regional Extension)**: Exhaustive $\mathrm{Bell}(7)/\mathrm{Bell}(8)$ classification of $Q_{\text{pair}} \cup P_1$ hybrid regions.
