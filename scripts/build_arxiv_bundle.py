@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a clean, deterministic arXiv submission tarball for Tuza 365/137 (v2.0.0).
+"""Build a clean, deterministic arXiv submission tarball for Tuza 365/137 (v2.1.0).
 
 Uses only Python standard library modules. Excludes .lake build caches and binaries.
 """
@@ -12,7 +12,7 @@ import tarfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_OUT = Path("/tmp/tuza_365_137_arxiv_v2.0.0.tar.gz")
+DEFAULT_OUT = Path("/tmp/tuza_365_137_arxiv_v2.1.0.tar.gz")
 
 
 def sha256_bytes(data: bytes) -> str:
@@ -52,7 +52,7 @@ def collect_entries() -> list[tuple[str, Path]]:
 
 def build_manifest(entries: list[tuple[str, Path]]) -> bytes:
     lines = [
-        "Ancillary Verification Bundle — Tuza's Conjecture 365/137 Bound (v2.0.0)",
+        "Ancillary Verification Bundle — Tuza's Conjecture 365/137 Bound (v2.1.0)",
         "Author: Chun Kwok (KWOK Chun / Ginkos)",
         "Zenodo Concept DOI: 10.5281/zenodo.25836122",
         "Repository: https://github.com/ginkos-01/tuza-413-155-bound",
@@ -66,9 +66,9 @@ def build_manifest(entries: list[tuple[str, Path]]) -> bytes:
         [
             "",
             "Reproducibility Commands:",
-            "  1. Exact rational Farkas certificate check (Python 3 stdlib only):",
-            "       Note: verify_proof_independently.py expects the full repository layout",
-            "       when checking upstream source/audit digests; see the GitHub/Zenodo archive.",
+            "  1. Exact rational Farkas certificate check (Python 3 stdlib only, all 13 blocks):",
+            "       python3 anc/verify_proof_independently.py --anc anc/unconditional_below_8_3_cert.json",
+            "       (In the full GitHub/Zenodo repo, omit --anc to also check upstream source SHA-256 digests.)",
             "  2. Lean 4 formal verification (zero Mathlib, -DwarningAsError=true):",
             "       cd anc/tuza_lean4 && lake build && lake env lean AxiomAudit.lean",
             "  3. C++17 exhaustive n <= 7 verification (2,131,019 labeled graphs):",

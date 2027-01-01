@@ -4053,6 +4053,573 @@
       "cluster_inequality": "411*tau(G) + 4*c_Delta(G) <= 1095*nu(G)",
       "farkas_dual_verified_over_Q": true
     },
+    "no_song_thm51_3895_1461": {
+      "status": "PASS_STRICT_BELOW_8_3",
+      "name": "Tuza Song-Thm-5.1-Free Unconditional LP (J-K + D2(1) + D3, 0 Bell(8) -> 3895/1461)",
+      "provenance": "VERBATIM_VUONG_SONG52_PLUS_JOINT_KONIG_D2_1_D3_NO_BELL8",
+      "exact_bound": "3895/1461",
+      "exact_bound_num": 3895,
+      "exact_bound_den": 1461,
+      "exact_bound_float": 2.6659822039698837,
+      "gap_below_8_3": "1/1461",
+      "gap_below_8_3_num": 1,
+      "gap_below_8_3_den": 1461,
+      "gap_below_8_3_float": 0.0006844626967830253,
+      "farkas_dual_verified_over_Q": true,
+      "strong_duality_primal_verified_over_Q": true,
+      "exact_dual_multipliers": {
+        "ub": {
+          "b_le_lam": "10/1461",
+          "lam_le_fs": "10/1461",
+          "tpair_ge_fpair_minus_u": "16/1461",
+          "C_res": "485/1461",
+          "C_res_star_2fs3fh": "1/487",
+          "C_col_unmerged_joint": "20/487",
+          "C_reg_joint": "256/1461",
+          "C_reg_tpair": "16/1461",
+          "C_page": "5/1461",
+          "C_mark": "200/1461",
+          "C_mark_ppp": "16/1461",
+          "j3p_le_D": "5/487"
+        },
+        "eq": {
+          "k_partition": "32/1461",
+          "paired_root_touch_split": "-16/1461",
+          "a1_a2_eq_u_all": "-16/1461",
+          "residual_partition": "32/1461",
+          "wing_hit_balance": "16/1461",
+          "greedy_group_partition": "55/1461",
+          "j_split": "25/487",
+          "b_split": "-15/487"
+        }
+      },
+      "exact_primal_witness": {
+        "tau": "3895/1461",
+        "a": "1/3",
+        "m": "2/3",
+        "p": "878/1461",
+        "eta": "0",
+        "u": "1/1461",
+        "u_all": "193/1461",
+        "s": "683/1461",
+        "h": "65/487",
+        "y": "65/487",
+        "y2": "0",
+        "y3": "0",
+        "y4": "0",
+        "y5": "0",
+        "lam": "65/487",
+        "b": "65/487",
+        "j": "97/1461",
+        "c1_pair": "98/487",
+        "c1_unp": "97/1461",
+        "c2": "1070/1461",
+        "c3": "0",
+        "fs": "65/487",
+        "fh": "0",
+        "fpair": "1/1461",
+        "tpair": "0",
+        "mu": "0",
+        "p0": "0",
+        "p1": "0",
+        "p2": "32/487",
+        "a1": "193/1461",
+        "a2": "0",
+        "D_hinge": "1/1461",
+        "j1": "0",
+        "j2": "32/487",
+        "j3p": "1/1461"
+      },
+      "active_rows": [
+        "s_h_le_p",
+        "b_le_lam",
+        "lam_le_fs",
+        "tpair_ge_fpair_minus_u",
+        "C_res",
+        "C_res_star_2fs3fh",
+        "C_col_unmerged_joint",
+        "C_reg_joint",
+        "C_reg_tpair",
+        "C_page",
+        "C_mark",
+        "C_mark_ppp",
+        "j3p_le_D"
+      ],
+      "integer_proof": {
+        "P": 1461,
+        "Q": 3895,
+        "reduced_bound": "3895/1461",
+        "reduced_bound_float": 2.6659822039698837,
+        "gap_below_8_3": "1/1461",
+        "m_col_cluster_coeff": 60,
+        "col_row_scale": 4,
+        "c_delta_coeff": 15,
+        "cluster_inequality": "1461*tau(G) + 15*c_Delta(G) <= 3895*nu(G)",
+        "cluster_gcd_factor": 1,
+        "reduced_P": 1461,
+        "reduced_Q": 3895,
+        "reduced_m_col": 15,
+        "reduced_c_delta_coeff": 15,
+        "reduced_cluster_inequality": "1461*tau(G) + 15*c_Delta(G) <= 3895*nu(G)",
+        "integer_ub_multipliers": {
+          "b_le_lam": 10,
+          "lam_le_fs": 10,
+          "tpair_ge_fpair_minus_u": 16,
+          "C_res": 485,
+          "C_res_star_2fs3fh": 3,
+          "C_col_unmerged_joint": 60,
+          "C_reg_joint": 256,
+          "C_reg_tpair": 16,
+          "C_page": 5,
+          "C_mark": 200,
+          "C_mark_ppp": 16,
+          "j3p_le_D": 15
+        },
+        "integer_eq_multipliers": {
+          "k_partition": 32,
+          "paired_root_touch_split": -16,
+          "a1_a2_eq_u_all": -16,
+          "residual_partition": 32,
+          "wing_hit_balance": 16,
+          "greedy_group_partition": 55,
+          "j_split": 75,
+          "b_split": -45
+        },
+        "nonneg_slack_terms": {
+          "eta": 167,
+          "y2": 115,
+          "y3": 55,
+          "y4": 55,
+          "y5": 55,
+          "c3": 200,
+          "fh": 7,
+          "mu": 16,
+          "p0": 32,
+          "p1": 16,
+          "a2": 16,
+          "j1": 30
+        },
+        "sympy_exact_identity_diff": "0"
+      },
+      "embedded_lp_spec": {
+        "variables": [
+          "tau",
+          "a",
+          "m",
+          "p",
+          "eta",
+          "u",
+          "u_all",
+          "s",
+          "h",
+          "y",
+          "y2",
+          "y3",
+          "y4",
+          "y5",
+          "lam",
+          "b",
+          "j",
+          "c1_pair",
+          "c1_unp",
+          "c2",
+          "c3",
+          "fs",
+          "fh",
+          "fpair",
+          "tpair",
+          "mu",
+          "p0",
+          "p1",
+          "p2",
+          "a1",
+          "a2",
+          "D_hinge",
+          "j1",
+          "j2",
+          "j3p"
+        ],
+        "objective": {
+          "tau": "1"
+        },
+        "eq_rows": [
+          {
+            "name": "k_partition",
+            "coeffs": {
+              "a": "1",
+              "m": "1",
+              "eta": "1"
+            },
+            "rhs": "1",
+            "source": "Vuong Sec 1.2"
+          },
+          {
+            "name": "root_occupancy_sum",
+            "coeffs": {
+              "c1_pair": "1",
+              "c1_unp": "1",
+              "c2": "1",
+              "c3": "1"
+            },
+            "rhs": "1",
+            "source": "Song Sec 2 (c0=0)"
+          },
+          {
+            "name": "blue_edge_balance",
+            "coeffs": {
+              "c1_pair": "1",
+              "c1_unp": "1",
+              "c2": "2",
+              "c3": "3",
+              "a": "2",
+              "p": "1",
+              "eta": "3"
+            },
+            "rhs": "3",
+            "source": "Song Sec 2"
+          },
+          {
+            "name": "paired_root_touch_split",
+            "coeffs": {
+              "c1_pair": "1",
+              "u_all": "1",
+              "a": "-1"
+            },
+            "rhs": "0",
+            "source": "Definition of c1_pair, u_all"
+          },
+          {
+            "name": "a1_a2_eq_u_all",
+            "coeffs": {
+              "a1": "1",
+              "a2": "1",
+              "u_all": "-1"
+            },
+            "rhs": "0",
+            "source": "Definition of a1, a2, u_all"
+          },
+          {
+            "name": "residual_partition",
+            "coeffs": {
+              "p": "1",
+              "p0": "1",
+              "p1": "1",
+              "p2": "1",
+              "m": "-1"
+            },
+            "rhs": "0",
+            "source": "P\\Q = P0 u P1 u P2"
+          },
+          {
+            "name": "wing_hit_balance",
+            "coeffs": {
+              "a1": "1",
+              "a2": "2",
+              "u": "-1",
+              "p1": "-1",
+              "p2": "-2"
+            },
+            "rhs": "0",
+            "source": "Exact wing-hit double count"
+          },
+          {
+            "name": "greedy_group_partition",
+            "coeffs": {
+              "lam": "1",
+              "y2": "1",
+              "y3": "1",
+              "y4": "1",
+              "y5": "1",
+              "y": "-1"
+            },
+            "rhs": "0",
+            "source": "Vuong Sec 5 D1 greedy partition"
+          },
+          {
+            "name": "j_split",
+            "coeffs": {
+              "j1": "1",
+              "j2": "1",
+              "j3p": "1",
+              "j": "-1"
+            },
+            "rhs": "0",
+            "source": "Lemma D3: H_L = {n_f=1} u {n_f=2} u {n_f>=3}"
+          },
+          {
+            "name": "b_split",
+            "coeffs": {
+              "j1": "1",
+              "j2": "2",
+              "j3p": "2",
+              "D_hinge": "1",
+              "b": "-1"
+            },
+            "rhs": "0",
+            "source": "Lemma D3: b = j1 + 2*j2 + 2*j3p + sum_{n_f>=3}(n_f-2)"
+          }
+        ],
+        "ub_rows": [
+          {
+            "name": "s_h_le_p",
+            "coeffs": {
+              "s": "1",
+              "h": "1",
+              "p": "-1"
+            },
+            "rhs": "0",
+            "source": "Song Table 1"
+          },
+          {
+            "name": "b_le_lam",
+            "coeffs": {
+              "b": "1",
+              "lam": "-1"
+            },
+            "rhs": "0",
+            "source": "Song Table 1"
+          },
+          {
+            "name": "j_le_b",
+            "coeffs": {
+              "j": "1",
+              "b": "-1"
+            },
+            "rhs": "0",
+            "source": "Song Table 1"
+          },
+          {
+            "name": "group_size_sum_le_s",
+            "coeffs": {
+              "lam": "1",
+              "y2": "2",
+              "y3": "3",
+              "y4": "4",
+              "y5": "5",
+              "s": "-1"
+            },
+            "rhs": "0",
+            "source": "Vuong Sec 5"
+          },
+          {
+            "name": "y_le_s",
+            "coeffs": {
+              "y": "1",
+              "s": "-1"
+            },
+            "rhs": "0",
+            "source": "Vuong Sec 5"
+          },
+          {
+            "name": "u_le_p",
+            "coeffs": {
+              "u": "1",
+              "p": "-1"
+            },
+            "rhs": "0",
+            "source": "Each Q_pair link is in Q"
+          },
+          {
+            "name": "fs_le_s",
+            "coeffs": {
+              "fs": "1",
+              "s": "-1"
+            },
+            "rhs": "0",
+            "source": "F_s subseteq single pages"
+          },
+          {
+            "name": "fh_le_h",
+            "coeffs": {
+              "fh": "1",
+              "h": "-1"
+            },
+            "rhs": "0",
+            "source": "F_h subseteq repeated sources"
+          },
+          {
+            "name": "lam_le_fs",
+            "coeffs": {
+              "lam": "1",
+              "fs": "-1"
+            },
+            "rhs": "0",
+            "source": "Maximal F* extending matching L"
+          },
+          {
+            "name": "fpair_le_c1_pair",
+            "coeffs": {
+              "fpair": "1",
+              "c1_pair": "-1"
+            },
+            "rhs": "0",
+            "source": "E2: <=1 page of F* per untouched paired root"
+          },
+          {
+            "name": "fpair_le_fs_fh",
+            "coeffs": {
+              "fpair": "1",
+              "fs": "-1",
+              "fh": "-1"
+            },
+            "rhs": "0",
+            "source": "Definition of fpair"
+          },
+          {
+            "name": "tpair_ge_fpair_minus_u",
+            "coeffs": {
+              "fpair": "1",
+              "u": "-1",
+              "tpair": "-1"
+            },
+            "rhs": "0",
+            "source": "E2: <=1 page of F* per untouched paired root, <=u links"
+          },
+          {
+            "name": "tpair_le_fpair",
+            "coeffs": {
+              "tpair": "1",
+              "fpair": "-1"
+            },
+            "rhs": "0",
+            "source": "Definition of tpair"
+          },
+          {
+            "name": "tpair_le_c1_pair",
+            "coeffs": {
+              "tpair": "1",
+              "c1_pair": "-1"
+            },
+            "rhs": "0",
+            "source": "tpair subseteq c1_pair"
+          },
+          {
+            "name": "C_res",
+            "coeffs": {
+              "tau": "1",
+              "p": "1",
+              "eta": "3",
+              "h": "-1",
+              "y": "-1"
+            },
+            "rhs": "3",
+            "source": "Vuong Prop 5.1 / Song eq (1)"
+          },
+          {
+            "name": "C_res_star_2fs3fh",
+            "coeffs": {
+              "tau": "1",
+              "p": "1",
+              "eta": "3",
+              "fs": "-2",
+              "fh": "-3"
+            },
+            "rhs": "3",
+            "source": "Song Sec 5.2(i)"
+          },
+          {
+            "name": "C_col_unmerged_joint",
+            "coeffs": {
+              "tau": "8",
+              "h": "8",
+              "y": "9",
+              "y2": "1",
+              "a": "-12",
+              "p": "-12",
+              "mu": "-4",
+              "u": "-4",
+              "lam": "-1",
+              "b": "-1",
+              "j": "-2",
+              "D_hinge": "1",
+              "j2": "1/4"
+            },
+            "rhs": "12",
+            "source": "Vuong Prop 5.3 + Song eq (5) + Lemma C1 Joint K\u00f6nig (4*mu_all+4*u) + Lemma D2(1) hinge slack D_hinge + Lemma D3 exact 15/32 n_f=2 weight (+1/4*j2)"
+          },
+          {
+            "name": "C_reg_joint",
+            "coeffs": {
+              "tau": "1",
+              "a": "1",
+              "u": "1",
+              "mu": "1"
+            },
+            "rhs": "3",
+            "source": "Lemma C1: Joint M_all = M_0 u M_1 simultaneous flip + Vuong Lem 2.3 (mu = mu_all)"
+          },
+          {
+            "name": "C_reg_tpair",
+            "coeffs": {
+              "tau": "1",
+              "a": "1",
+              "u": "1",
+              "tpair": "1"
+            },
+            "rhs": "3",
+            "source": "Song Sec 5.2(ii)"
+          },
+          {
+            "name": "C_page",
+            "coeffs": {
+              "tau": "1",
+              "lam": "1",
+              "h": "1",
+              "b": "1",
+              "eta": "3",
+              "j": "-1"
+            },
+            "rhs": "3",
+            "source": "Vuong Lem 6.1 / Song eq (2)"
+          },
+          {
+            "name": "C_mark",
+            "coeffs": {
+              "tau": "1",
+              "a": "2",
+              "p": "1",
+              "j": "1",
+              "c3": "1",
+              "eta": "-6"
+            },
+            "rhs": "4",
+            "source": "Vuong Cor 7.3 / Song eq (3)"
+          },
+          {
+            "name": "C_mark_ppp",
+            "coeffs": {
+              "tau": "1",
+              "eta": "-9",
+              "c1_pair": "1",
+              "fs": "1",
+              "fh": "1",
+              "fpair": "-1"
+            },
+            "rhs": "3",
+            "source": "Song Sec 5.2(iii)"
+          },
+          {
+            "name": "D_hinge_le_b_minus_j",
+            "coeffs": {
+              "D_hinge": "1",
+              "b": "-1",
+              "j": "1"
+            },
+            "rhs": "0",
+            "source": "Lemma D2: max(0, n_f-2) <= n_f-1 for all n_f >= 1"
+          },
+          {
+            "name": "j3p_le_D",
+            "coeffs": {
+              "j3p": "1",
+              "D_hinge": "-1"
+            },
+            "rhs": "0",
+            "source": "Lemma D3: for every hinge with n_f >= 3, n_f - 2 >= 1"
+          }
+        ]
+      }
+    },
     "thm1_with_D4_3eta": {
       "status": "PASS_STRICT_BELOW_8_3",
       "name": "Tuza Unconditional General-Graph < 8/3 Breakthrough LP (Theorem 1: Joint-K\u00f6nig + D1 + D2 + D3)",

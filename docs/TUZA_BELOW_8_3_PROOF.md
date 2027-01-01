@@ -2,7 +2,7 @@
 
 ## The $365/137$ Theorem (and Zero-New-Rule $413/155$), Joint-König Flip, Lemma D3, Exact Integer Cluster Inequalities, and Machine-Verified Certificates
 
-**Archive DOI (Zenodo):** [`10.5281/zenodo.25836122`](https://doi.org/10.5281/zenodo.25836122) (`v1.0.0` minted; `v1.1.0` upgrades the primary bound from `413/155` to `365/137`).
+**Archive DOI (Zenodo):** [`10.5281/zenodo.25836122`](https://doi.org/10.5281/zenodo.25836122) (`v1.0.0` minted; `v1.1.0` upgrades the primary bound from `413/155` to `365/137`; `v2.1.0` adds the Song-Thm-5.1-free `3895/1461` theorem and hardens proofs & Lean 4 audit).
 
 **Main Results (Unconditional for ALL finite simple graphs $G$):**
 
@@ -12,22 +12,26 @@
    and hence
    $$\tau(G) \;\le\; \frac{365}{137}\,\nu(G) \;\approx\; 2.6642335766\,\nu(G) \;<\; \frac{8}{3}\,\nu(G), \qquad \text{gap} = \frac{8}{3} - \frac{365}{137} = \frac{1}{411} \approx 2.4331 \times 10^{-3}.$$
 
-2. **Theorem 1a (`v1.0.0` — Joint-König $M_{\mathrm{all}} +$ Lemma D1 $+$ Lemma D2, ZERO new rule templates):**
+2. **Theorem 1c (`v2.1.0` Song-Thm-5.1-Free, zero $\mathrm{Bell}(8)$ six-face dependency):**
+   Dropping Song's computer-assisted Theorem 5.1 (`C_reg_b2`), `C_reg_b2_tpair`, `C_res_star_h2fs`, `p2_le_b2_plus_a2`, and `b2` completely still yields
+   $$1461\,\tau(G) + 15\,c_\Delta(G) \;\le\; 3895\,\nu(G), \qquad \frac{\tau(G)}{\nu(G)} \le \frac{3895}{1461} \approx 2.6659822040 < \frac{8}{3} \quad \Bigl(\text{gap } \frac{1}{1461}\Bigr).$$
+
+3. **Theorem 1a (`v1.0.0` — Joint-König $M_{\mathrm{all}} +$ Lemma D1 $+$ Lemma D2, ZERO new rule templates):**
    $$155\,\tau(G) + 6\,c_\Delta(G) \;\le\; 413\,\nu(G), \qquad \frac{\tau(G)}{\nu(G)} \le \frac{413}{155} \approx 2.6645161290 < \frac{8}{3} \quad \Bigl(\text{gap } \frac{1}{465}\Bigr).$$
 
-3. **Theorem 1b (Joint-König $M_{\mathrm{all}} +$ Lemma D1 only, 0 extra variables):**
+4. **Theorem 1b (Joint-König $M_{\mathrm{all}} +$ Lemma D1 only, 0 extra variables):**
    $$182\,\tau(G) + 7\,c_\Delta(G) \;\le\; 485\,\nu(G), \qquad \frac{\tau(G)}{\nu(G)} \le \frac{485}{182} \approx 2.6648351648 < \frac{8}{3} \quad \Bigl(\text{gap } \frac{1}{546}\Bigr).$$
 
-4. **Theorem 2 (Joint-König $M_{\mathrm{all}}$ only — Lemma C1):**
+5. **Theorem 2 (Joint-König $M_{\mathrm{all}}$ only — Lemma C1):**
    $$317\,\tau(G) + 12\,c_\Delta(G) \;\le\; 845\,\nu(G), \qquad \frac{\tau(G)}{\nu(G)} \le \frac{845}{317} \approx 2.6656151420 < \frac{8}{3} \quad \Bigl(\text{gap } \frac{1}{951}\Bigr).$$
 
-5. **Independent Fallback Theorems (Separate $M_B$ Flip, Independent of $M_0 \sqcup M_1$):**
+6. **Independent Fallback Theorems (Separate $M_B$ Flip, Independent of $M_0 \sqcup M_1$):**
    - **Theorem 3 (Separate Model B: König $M_B$ + Weight-3 Boundary Rules):**
      $$1147\,\tau(G) + 43\,c_\Delta(G) \;\le\; 3058\,\nu(G), \qquad \frac{\tau(G)}{\nu(G)} \le \frac{3058}{1147} \approx 2.6660854403 < \frac{8}{3} \quad \Bigl(\text{gap } \frac{2}{3441}\Bigr).$$
    - **Theorem 4 (Separate Pure-König, Zero New Rule Templates):**
      $$830\,\tau(G) + 31\,c_\Delta(G) \;\le\; 2213\,\nu(G), \qquad \frac{\tau(G)}{\nu(G)} \le \frac{2213}{830} \approx 2.6662650602 < \frac{8}{3} \quad \Bigl(\text{gap } \frac{1}{2490}\Bigr).$$
 
-6. **Bonus Corollary (`C_reg_b2_tpair` + $u = 0$ Unrestricted Regime):**
+7. **Bonus Corollary (`C_reg_b2_tpair` + $u = 0$ Unrestricted Regime):**
    Combining Song Theorem 5.1 with $F_{\mathrm{tpair}}^*$ gives $|C_{\mathrm{reg}}| + a + u + b_2 + t_{\mathrm{pair}} \le 3k$, which together with Lemmas D1–D3 lowers the unrestricted $u = 0$ regime (arbitrary $\eta \ge 0$, $P_0, P_1, P_2$) to **`269/101`** ($101\,\tau(G) + c_\Delta(G) \le 269\,\nu(G)$, $\approx 2.6633663366$, gap `1/303`), improving `v1.0.0`'s `610/229` (`229*tau + 9*c_Delta <= 610*nu`).
 
 Here $\nu(G)$ is the maximum size of an edge-disjoint triangle packing, $\tau(G)$ is the minimum size of a triangle edge transversal, and $c_\Delta(G) \ge b_\Delta(G) \ge q(G)$ is the number of connected components (triangle clusters) of the triangle edge-intersection graph $L_\Delta(G)$.
@@ -54,14 +58,14 @@ All 6 referenced files are checked on disk by `certs/verify_proof_independently.
 1. **Zenodo unavailable (HTTP 429):** Song's companion archive `doi:10.5281/zenodo.25002372` returned `HTTP 429 Too Many Requests`. We make zero reliance on uninspected external code; every baseline row is independently proved from Vuong `main.tex` and Song `2612.00916v1.pdf`. Our own repository is permanently archived at `10.5281/zenodo.25836122`.
 2. **Lemma numbering:** Vuong's $W_\partial \le 4\mu + 6u$ boundary lemma is **`Lemma 3.4` (`lem:boundarymatch`)** (cited by Song as `[1, Lemma 3.5, p. 10]`). Vuong's weight-8 truncation on greedy groups in $D_1$ is **`Lemma 5.2` (`lem:groups`)**.
 3. **Exclusion of unproved $y \le f_s$:** False on general simple triangle-free graphs $D_1$ (3-legged spider tree: $y = 4, \lambda = 3, s = 6, f_s = 3$; Song Remark 5.4: $y = 2N > N = f_s$) and **strictly excluded**; only $\lambda \le f_s$ is used.
-4. **Refutation of linear $\eta$-lift of Song Proposition 5.2(b):** `fs + fh <= u_all + fpair + C * eta` is **false** for every finite constant $C$ (Section 4.5 below).
+4. **Refutation of linear $\eta$-lift of Song Proposition 5.2(b):** `fs + fh <= u_all + fpair + C * eta` is **false** for every finite constant $C$ (Section 4.5 below; proved analytically for all $M \ge 2$ in `tuza_413_155_preprint.tex` Proposition `prop:nonlift`).
 5. **Dual mandatory ablation:** Both (a) unmodified `verified_vuong_song_matrix.json` and (b) `verified_vuong_song_matrix.json + D1 + D2 + D3 + C_reg_b2_tpair` **without** Lemma B1–C1 stay at exact `8/3`, proving Lemma B1–C1 is indispensable.
 
 ---
 
 ## 2. Extremal Setup and Baseline Verbatim LP System
 
-Fix a finite simple graph $G = (V, E)$ with $k = \nu(G) > 0$. Choose Vuong's admissible triple $(O, A, P)$ maximizing $(|O|, |A|, |Q|, |P|) = (k, a, p, m)$ lexicographically, denoted **(E1)**–**(E4)**. All 8 exact equalities, auxiliary bounds, and 10 unmerged cover rows match `docs/tuza_413_155_preprint.tex` Section 2 and `data/verified_vuong_song_matrix.json` verbatim.
+Fix a finite simple graph $G = (V, E)$ with $k = \nu(G) > 0$. Choose Vuong's admissible triple $(O, A, P)$ maximizing $(|O|, |A|, |Q|, |P|) = (k, a, p, m)$ lexicographically, denoted **(E1)**–**(E4)**. Construct $F^* = F_s \cup F_h$ in **two stages**: first extend $L$ to a maximal matching $F_s$ in $D_1$, then extend $F_s$ to an inclusion-maximal packing $F^* = F_s \cup F_h$ of pairwise edge-disjoint free pages; this simultaneously ensures both $C_{\mathrm{res},1}^*$ (`2*fs + 3*fh`) and $C_{\mathrm{res},2}^*$ (`h + 2*fs`, used only in Theorem 8). All 8 exact equalities, auxiliary bounds, and 10 unmerged cover rows match `docs/tuza_413_155_preprint.tex` Section 2 and `data/verified_vuong_song_matrix.json` verbatim.
 
 ---
 
@@ -134,6 +138,12 @@ Exact integer identity (SymPy diff `0`):
 $$411\,\tau + 4 + 89\,\eta + 25\,y_2 + 9\,y_3 + 9\,y_4 + 9\,y_5 + 43\,c_3 + 11\,p_0 + 6\,j_{\ge 3} \;\le\; 1095\,\nu,$$
 yielding **`411*tau(G) + 4*c_Delta(G) <= 1095*nu(G)`**, i.e., **`tau(G)/nu(G) <= 365/137`** ($3 \cdot 365 = 1095 < 1096 = 8 \cdot 137$, gap `1/411`).
 
+### 5.1b Theorem 1c (`v2.1.0` Song-Thm-5.1-Free, zero $\mathrm{Bell}(8)$ — `1461*tau(G) + 15*c_Delta(G) <= 3895*nu(G)`)
+
+Omitting `C_reg_b2`, `C_reg_b2_tpair`, `C_res_star_h2fs`, `p2_le_b2_plus_a2`, `p2_minus_u_le_3b2`, and `b2` entirely, exact integer multipliers: `C_res: 485`, `C_res_star_2fs3fh: 3`, `C_col^(32): 15` (`= 60` in 8-units), `C_reg_joint: 256`, `C_reg_tpair: 16`, `C_page: 5`, `C_mark: 200`, `C_mark_ppp: 16`, `b_le_lam: 10`, `lam_le_fs: 10`, `tpair_ge_fpair_minus_u: 16`, `j3p_le_D: 15`, with equality multipliers `k_partition: 32`, `paired_root_touch_split: -16`, `a1_a2_eq_u_all: -16`, `residual_partition: 32`, `wing_hit_balance: 16`, `greedy_group_partition: 55`, `j_split: 75`, `b_split: -45`. Exact identity (SymPy diff `0`):
+$$1461\,\tau + 15 + 167\,\eta + 115\,y_2 + 55(y_3 + y_4 + y_5) + 200\,c_3 + 7\,f_h + 16\,\mu_{\mathrm{all}} + 32\,p_0 + 16\,p_1 + 16\,a_2 + 30\,j_1 \;\le\; 3895\,\nu,$$
+giving **`tau(G)/nu(G) <= 3895/1461`** ($3 \cdot 3895 + 3 = 8 \cdot 1461$, gap `1/1461`).
+
 ### 5.2 Theorem 1a (`v1.0.0`, zero new coloring rules — `155*tau(G) + 6*c_Delta(G) <= 413*nu(G)`)
 `51*C_res + C_res_star_2fs3fh + 6*C_col_unmerged_joint + 24*C_reg_joint + 5*C_reg_b2 + 3*C_reg_tpair + 3*C_page + 15*C_mark + C_mark_ppp + 4*C_mark_ppp_U + 5*p2_le_b2_plus_a2 + 2*b_pair_ge_fpair_minus_nonL + 2*b_pair_le_2jpair_plus_D + b_le_lam + lam_le_fs + 3*tpair_ge_fpair_minus_u` (eq multipliers `5, -5, -5, 5, 5, 3`) leaves slacks `35*eta + 9*y2 + 3*y3 + 3*y4 + 3*y5 + 15*c3 + 5*p0 + 4*D_hinge`.
 
@@ -144,9 +154,10 @@ yielding **`411*tau(G) + 4*c_Delta(G) <= 1095*nu(G)`**, i.e., **`tau(G)/nu(G) <=
 | Ablation 1: Baseline (no B1–C1, no D1–D3) | `8/3` | `2.6666666667` | `0` | `27*tau + c_Delta <= 72*nu` |
 | Ablation 2: Baseline + D1 + D2 + D3 + `b2tpair` (no B1–C1) | `8/3` | `2.6666666667` | `0` | `27*tau + c_Delta <= 72*nu` |
 | Legacy 4-degenerate (`\|I\| >= u_Bh/5`) | `8530/3199` | `2.6664582682` | `2/9597` | `6398*tau + 238*c_Delta <= 17060*nu` |
-| Theorem 4: Separate Pure-König | `2213/830` | `2.6662650602` | `1/2490` | `830*tau + 31*c_Delta <= 2213*nu` |
-| Theorem 3: Separate Model B | `3058/1147` | `2.6660854403` | `2/3441` | `1147*tau + 43*c_Delta <= 3058*nu` |
-| Theorem 2: Joint-König only (Lemma C1) | `845/317` | `2.6656151420` | `1/951` | `317*tau + 12*c_Delta <= 845*nu` |
+| Theorem 4: Separate Pure-König (App. A) | `2213/830` | `2.6662650602` | `1/2490` | `830*tau + 31*c_Delta <= 2213*nu` |
+| Theorem 3: Separate Model B (App. A) | `3058/1147` | `2.6660854403` | `2/3441` | `1147*tau + 43*c_Delta <= 3058*nu` |
+| **Theorem 1c (`v2.1.0`): Song-Thm-5.1-free (0 Bell(8))** | **`3895/1461`** | **`2.6659822040`** | **`1/1461`** | **`1461*tau + 15*c_Delta <= 3895*nu`** |
+| Theorem 2: Joint-König only (Lemma C1, App. A) | `845/317` | `2.6656151420` | `1/951` | `317*tau + 12*c_Delta <= 845*nu` |
 | Theorem 1b: Joint-König + Lemma D1 | `485/182` | `2.6648351648` | `1/546` | `182*tau + 7*c_Delta <= 485*nu` |
 | Theorem 1a (`v1.0.0`): J-K + D1 + D2 (no new rules) | `413/155` | `2.6645161290` | `1/465` | `155*tau + 6*c_Delta <= 413*nu` |
 | Variant: Pure `3/4*b + 9/4*j` (no `D_hinge` in `C_col`) | `1921/721` | `2.6643550624` | `1/2163` | `721*tau + 7*c_Delta <= 1921*nu` |
@@ -156,19 +167,19 @@ yielding **`411*tau(G) + 4*c_Delta(G) <= 1095*nu(G)`**, i.e., **`tau(G)/nu(G) <=
 | **Theorem 1 + D4 (`v1.2.0`): `3*eta` marking** | **`365/137`** | **`2.6642335766`** | **`1/411`** | **`411*tau + 4*c_Delta <= 1095*nu` (`+131*eta` slack)** |
 | **Theorem 5 (`v1.2.0`): `eta = 0`, all `u >= 0`, all `P0..P2`** | `269/101` | `2.6633663366` | `1/303` | `101*tau + c_Delta <= 269*nu` |
 | **Theorem 6 (`v1.2.0`): `u = 0, eta = 0`, all `P0..P2`** | `197/74` | `2.6621621622` | `1/222` | `296*tau + 3*c_Delta <= 788*nu` |
-| **Theorem 7 (`v1.2.0`): Song `P2`-regime, `eta = 0`** | **`463/174`** | **`2.6609195402`** | **`1/174`** | `696*tau + 7*c_Delta <= 1852*nu` (`< 157/59`) |
+| **Theorem 7 (`v1.2.0`): Song `P2`-regime (`u=0, p1=0, eta=0`)** | **`463/174`** | **`2.6609195402`** | **`1/174`** | `696*tau + 7*c_Delta <= 1852*nu` (`< 157/59`) |
 | **Theorem 8 (`v1.2.0`): Link-free pure-source, `eta = 0`** | `66/25` | `2.6400000000` | `2/75` | `200*tau + c_Delta <= 528*nu` |
 
 ---
 
 ## 6. Computational & Formal Audit Summary
 
-- **`certs/verify_proof_independently.py` (zero-dependency Python stdlib):** Exit `0`, `VERIFIED_OK`. Verifies all 6 SHA-256 digests, `artifacts/certificates/` byte-identity, both ablations (`8/3`), and all **12 theorem blocks** over `Fraction` (including `col_row_scale = 4`, Lemma D4 `+131*eta` slack, and `463/174 < 157/59`).
-- **`experiments/exp_05_prop52b_nonliftability/prop52b_nonliftability_cert.json`:** Global lex-max counterexamples (`Tree-glued`, `Star-chain M=2`, `Star-chain M=3`) plus `M = 2..10` canonical family checks refuting `fs + fh <= u_all + fpair + C*eta`.
-- **`experiments/exp_06_exhaustive_n7_cpp/exhaustive_tuza_365_137.cpp` (zero-dependency C++17, `-O3 -std=c++17 -Wall -Wextra -Werror`):** Exhaustively verifies all **`2,131,019`** labeled graphs on `n <= 7` (`517,301` strict drops, `269,995` strict `c_Delta > q` exact match to Song Sec. 6, `0` violations across Tuza, Song, `413/155`, and `365/137`), plus windmill benchmarks (`W_{9,1}`, `W_{100,1}`, `W_{1000,1}`) and single-cluster `c_Delta=1` first strict drop `364 < 365` at `nu = 137`. Deterministic output: `audit/exhaustive_n7_verification.json` (checked by `diff -u` in CI).
-- **`audit/baseline_audit_report.json`:** `PASS_ZERO_VIOLATIONS` across 520 global lex-max graphs (`200` exact $2^{|V|}$ colorings, 0 violations).
+- **`certs/verify_proof_independently.py` (zero-dependency Python stdlib):** Exit `0`, `VERIFIED_OK`. Verifies all 6 SHA-256 digests, `artifacts/certificates/` byte-identity, both ablations (`8/3`), and all **13 theorem blocks** over `Fraction` (including Song-Thm-5.1-free `3895/1461`, `col_row_scale = 4`, Lemma D4 `+131*eta` slack, and `463/174 < 157/59`). Supports standalone arXiv bundle verification via `--anc`.
+- **`experiments/exp_05_prop52b_nonliftability/prop52b_nonliftability_cert.json`:** Global lex-max counterexamples (`Tree-glued`, `Star-chain M=2`, `Star-chain M=3`) plus `M = 2..10` canonical family checks cross-checking the analytical all-$M \ge 2$ proof of Proposition `prop:nonlift`.
+- **`experiments/exp_06_exhaustive_n7_cpp/exhaustive_tuza_365_137.cpp` (zero-dependency C++17, `-O3 -std=c++17 -Wall -Wextra -Werror`):** Exhaustively verifies all **`2,131,019`** labeled graphs on `n <= 7` (`517,301` strict drops, `269,995` strict `c_Delta > q` exact match to Song Sec. 6, `0` violations across Tuza, Song, `413/155`, and `365/137`), plus windmill benchmarks (`W_{9,1}`, `W_{100,1}`, `W_{1000,1}`) and single-cluster `c_Delta=1` first strict drop `364 < 365` at `nu = 137`. Note that on `n <= 7`, `nu(G) <= 7` so Tuza's `tau <= 2*nu` already holds; this validates exact cluster-count and bound consistency with Song Sec. 6. Deterministic output: `audit/exhaustive_n7_verification.json` (checked by `diff -u` in CI).
+- **`audit/baseline_audit_report.json`:** `PASS_ZERO_VIOLATIONS` across 520 global lex-max graphs (`200` exact $2^{|V|}$ colorings, 0 violations). Note that the rare regimes `u_B > 0`, `j_pair > 0`, and `D_hinge > 0` received `0` random hits in those 520 samples and were explicitly exercised via constructive gadgets in `audit/uB_flip_theorem_audit.json`.
 - **`experiments/exp_01_lemma35_u_coupling/uB_geometry_bell_cert.json`:** `Bell(7) = 877` & `Bell(8) = 4,140` exhaustive checks (`0` exceptions).
 - **`audit/uB_flip_theorem_audit.json`:** `PASS_ZERO_VIOLATIONS` for joint $M_0 \sqcup M_1$, separate $M_B$, all 4 Lemma C1 refutations, and constructive Lemma D2 gadgets.
-- **`formal/tuza_lean4/` (Lean 4 `v4.37.1`, Lake `5.0.0`, zero Mathlib, `-DwarningAsError=true`):** `135` top-level theorems across **`10` modules** (`FarkasLadder`, `GraphClusterFoundations`, `LemmaB1B2_Geometry`, `LemmaD1_P2Matching`, `LemmaD2_HingesAndMarks`, `LemmaD3_ExactHingeWeight`, `LemmaD4_MarkingBound`, `LemmaB0C1_JointKonig`, `Prop52b_Counterexample`, `ColoringAveraging`); `106` audited declarations (`13` axiom-free; all others use only `propext`, `Classical.choice`, `Quot.sound`). Includes `thm_optimal_face_365_137_collapse` (1-dimensional optimal-face collapse under unconditional `C_reg_b2_tpair`), kernel-checked `Star-chain(2)` `FinGraph 11` counterexample, and finite-list 2-coloring strict averaging. Audit record: `audit/lean4_formal_audit.json` (SHA-256: `b8a0ac9c5f31f0e19dd492c2c542388dd065e93f2c308445bc8940f01474581b`).
-- **arXiv submission bundle (`scripts/build_arxiv_bundle.py`) & 4-job CI (`.github/workflows/verify.yml`):** Generates a deterministic, clean `.tar.gz` bundle (no `.lake` caches/binaries) and verifies Lean 4, Python exact rationals, C++17 exhaustive `n <= 7`, and 2-pass `pdflatex` compilation (both repo and unpacked arXiv tarball).
+- **`formal/tuza_lean4/` (Lean 4 `v4.37.1`, Lake `5.0.0`, zero Mathlib, `-DwarningAsError=true`):** `141` public top-level theorems across **`10` modules** (`112` audited declarations; `13` axiom-free; all others use only `propext`, `Classical.choice`, `Quot.sound`). Includes `PureVuongSong52State` / `thm_no_song_thm51_3895_1461` (zero `b2`/`C_reg_b2`), genuine 2-hitting `double_covered_single_edge_deletion` / `song_lemma31_a0_strict_drop`, non-circular `x ≠ v1` derivation in `LemmaB1B2_Geometry.lean`, `ValidMarkSystem inK M []` edge uniqueness in `LemmaD4_MarkingBound.lean`, `thm_optimal_face_365_137_collapse`, exhaustive `FinGraph 11` kernel checks on `Star-chain(2)` (`|T|=17`, `a=0`, `|E_red|=5`, all-blue blockage), and finite-list 2-coloring strict averaging. Abstract extremality/counting bridges (`LemmaB0C1_JointKonig.lean`) are clearly separated from graph-level formalizations. Audit record: `audit/lean4_formal_audit.json` (SHA-256: `ded92ce0cf0d0d36f877be71bf57ed0f5a742f6be3d9a659c1e92cfad073779a`).
+- **arXiv submission bundle (`scripts/build_arxiv_bundle.py`) & 4-job CI (`.github/workflows/verify.yml`):** Generates a deterministic, clean `.tar.gz` bundle (no `.lake` caches/binaries) and verifies Lean 4, Python exact rationals (including standalone `--anc` inside the unpacked arXiv bundle), C++17 exhaustive `n <= 7`, and 2-pass `pdflatex` compilation (both repo and unpacked arXiv tarball).
 - **LaTeX preprint:** [tuza_413_155_preprint.tex](tuza_413_155_preprint.tex) (compiled in CI to [tuza_413_155_preprint.pdf](tuza_413_155_preprint.pdf)).

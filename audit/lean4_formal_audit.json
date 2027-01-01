@@ -14,7 +14,7 @@
     "propext"
   ],
   "module_count": 10,
-  "audited_theorem_count": 106,
+  "audited_theorem_count": 112,
   "axiom_free_theorem_count": 13,
   "axiom_free_theorems": [
     "Tuza413.lemma_B1_unique_free_page",
@@ -27,11 +27,11 @@
     "Tuza413.hinge_n2_shared_base_count_14_of_32",
     "Tuza413.hinge_n2_disjoint_base_count_30_of_64",
     "Tuza413.hinge_n2_monochromatic_zero",
-    "Tuza413.triangle_only_owner_discard_le_3",
     "Tuza413.starChainM2_edge_count",
+    "Tuza413.starChainM2_tri_count",
     "Tuza413.boundary_type2_weight3_exact"
   ],
-  "total_theorem_declarations_in_modules": 135,
+  "total_theorem_declarations_in_modules": 141,
   "modules": {
     "ColoringAveraging.lean": {
       "theorem_count": 6,
@@ -47,13 +47,16 @@
       ]
     },
     "FarkasLadder.lean": {
-      "theorem_count": 46,
-      "def_structure_count": 13,
-      "sha256": "69c0aa5e146d59980ab883c31752be237a699442bf0ffe2a9b70e489c20fc0c2",
+      "theorem_count": 50,
+      "def_structure_count": 14,
+      "sha256": "8327441eec8e2b84bd88785114ebacd953377cc5cf2b7549cebae3d468ded892",
       "theorems": [
         "thm0_primary_365_137_exact_slacks",
         "thm0_primary_365_137",
         "gap_365_137_strictly_below_8_3",
+        "thm_no_song_thm51_3895_1461_exact_slacks",
+        "thm_no_song_thm51_3895_1461",
+        "gap_3895_1461_strictly_below_8_3",
         "thm1_main_exact_slacks",
         "thm1_main_413_155",
         "gap_413_155_strictly_below_8_3",
@@ -84,6 +87,7 @@
         "cluster_summation_core",
         "cluster_summation",
         "tuza_365_137_cluster_theorem",
+        "tuza_3895_1461_cluster_theorem",
         "tuza_269_101_cluster_theorem",
         "tuza_413_155_cluster_theorem",
         "tuza_485_182_cluster_theorem",
@@ -100,13 +104,15 @@
       ]
     },
     "GraphClusterFoundations.lean": {
-      "theorem_count": 12,
-      "def_structure_count": 13,
-      "sha256": "4f6988c535faddf53d3bd943a4bf46922e7e7d01045198979591214fca07976d",
+      "theorem_count": 14,
+      "def_structure_count": 16,
+      "sha256": "1749d972de3e503a8b260ee2e1bb717719015fab5ca0aafaa8c967a3ed15d1c8",
       "theorems": [
         "edgeDisjointTri_of_disjoint_subgraphs",
         "isGraphTri_of_subgraph",
         "edge_deletion_cover_valid",
+        "double_covered_single_edge_deletion",
+        "song_lemma31_a0_strict_drop",
         "length_flatMap_eq_sumListLengths",
         "cluster_cover_subadditivity",
         "cluster_packing_superadditivity",
@@ -121,7 +127,7 @@
     "LemmaB0C1_JointKonig.lean": {
       "theorem_count": 12,
       "def_structure_count": 2,
-      "sha256": "4163611c5f480ea17b057057e2848ea8831e9b813da9b0448f2ac2bd77fb6ec9",
+      "sha256": "083d27a914932b2cf5eaa9fe50861c56b1310005e53f281edc625e2ae723d635",
       "theorems": [
         "thm_B0_no_two_paired_roots",
         "thm_B0_no_cycle",
@@ -139,8 +145,8 @@
     },
     "LemmaB1B2_Geometry.lean": {
       "theorem_count": 14,
-      "def_structure_count": 16,
-      "sha256": "32d13c2b9e81d3b8ae354b6df01022edad65df44d574d4ad42f162e5fe883b6f",
+      "def_structure_count": 5,
+      "sha256": "7485bf5708fdd216061d2b72b61035254dc9e2a2595a05dc789a0249e8e17b99",
       "theorems": [
         "edgeEq_refl",
         "edgeEq_symm_pair",
@@ -205,15 +211,12 @@
       ]
     },
     "LemmaD4_MarkingBound.lean": {
-      "theorem_count": 9,
+      "theorem_count": 6,
       "def_structure_count": 0,
-      "sha256": "622ab703dcc5af85803c7aa4f15a338c85368e55943476b12df1a68cc63052bf",
+      "sha256": "ae9b5acdd1ce440a690ff1ea2882e3a70fa1bc8b41f4f0372b26ab963fe87803",
       "theorems": [
-        "mixed_owner_discard_le_7",
-        "mixed_J_discard_le_9",
-        "mixed_J_discard_eq_6_plus_f",
-        "triangle_only_owner_discard_le_3",
-        "triangle_only_J_discard_eq_3",
+        "triangle_only_edge_unique_mark",
+        "triangle_only_edge_count_le_one",
         "lex_score_contradiction",
         "lemma_D4_triangle_only_mark_cover",
         "lemma_D4_C_mark_ppp",
@@ -221,9 +224,9 @@
       ]
     },
     "Prop52b_Counterexample.lean": {
-      "theorem_count": 11,
-      "def_structure_count": 13,
-      "sha256": "abd5b56266c81a785c052020eeebfbaed7be49a75e9bf2c9f41fecca21dc21b0",
+      "theorem_count": 14,
+      "def_structure_count": 14,
+      "sha256": "d95b6e3b38bb4c84aecd7aa036fb6ab7e7e25792971b5c8f2e30f07ed3cb4ed7",
       "theorems": [
         "isGraphTriB_sound",
         "edgeDisjointTriB_sound",
@@ -235,210 +238,233 @@
         "starChainM2_F_is_packing",
         "starChainM2_Q_one_red",
         "starChainM2_F_free_pages_check",
-        "prop52b_no_linear_eta_lift"
+        "starChainM2_tri_count",
+        "starChainM2_no_one_blue_tri",
+        "starChainM2_red_edge_count",
+        "starChainM2_no_all_blue_avoids_Q"
       ]
     }
   },
   "audited_declarations": {
     "Tuza413.thm0_primary_365_137_exact_slacks": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.thm0_primary_365_137": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.gap_365_137_strictly_below_8_3": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
+    ],
+    "Tuza413.thm_no_song_thm51_3895_1461_exact_slacks": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tuza413.thm_no_song_thm51_3895_1461": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tuza413.gap_3895_1461_strictly_below_8_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.thm1_main_exact_slacks": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.thm1_main_413_155": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.gap_413_155_strictly_below_8_3": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.thm1b_exact_slacks": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.thm1b_485_182": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.thm2_exact_slacks": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.thm2_845_317": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.thm3_exact_slacks": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.thm3_3058_1147": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.thm4_exact_slacks": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.thm4_2213_830": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.bonus_u0_269_101": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.gap_269_101_strictly_below_8_3": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.bonus_u0_610_229": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.cluster_summation": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.tuza_365_137_cluster_theorem": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
+    ],
+    "Tuza413.tuza_3895_1461_cluster_theorem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.tuza_269_101_cluster_theorem": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.tuza_413_155_cluster_theorem": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.tuza_485_182_cluster_theorem": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.tuza_845_317_cluster_theorem": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.tuza_3058_1147_cluster_theorem": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.thm0_primary_365_137_D4_exact_slacks": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.thm5_eta0_all_u_269_101": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.thm6_u0_eta0_197_74": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.gap_197_74_strictly_below_8_3": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.thm7_song_P2_eta0_463_174": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.gap_463_174_strictly_below_8_3": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.thm7_strictly_beats_song_157_59": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.thm8_linkfree_puresource_eta0_66_25": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.gap_66_25_strictly_below_8_3": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.tuza_197_74_cluster_theorem": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.tuza_463_174_cluster_theorem": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.tuza_66_25_cluster_theorem": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.tuza_2213_830_cluster_theorem": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.ablation_song_remark54_witness": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.thm0_primal_tightness_witness": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.thm1_primal_tightness_witness": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.lemma_B1_unique_geometry": [
       "propext"
@@ -450,267 +476,275 @@
     "Tuza413.weight3_case_iii_valid": [],
     "Tuza413.weight3_case_iv_valid": [],
     "Tuza413.multigraph_maxdeg2_matching": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.lemma_D1_p2_le_b2_plus_a2": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.hinge_weight_identity": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.lemma_D2_part1_sum": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.lemma_D2_D_le_b_minus_j": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.lemma_D2_jpair_le_j": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.lemma_D2_bpair_le_b": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.lemma_D2_bpair_le_2jpair_plus_D": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.lemma_D2_bpair_ge_fpair_minus_nonL": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.lemma_D2_part3_valid_marks": [
-      "propext",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.triangle_meets_tet_at_most_one_edge": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.thm_B0_no_two_paired_roots": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.thm_B0_no_cycle": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.thm_B0_paired_root_tree": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.lemma_C1_zero_collision": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.thm_C1_M0_distinct_unpaired_roots": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.thm_C1_switch_counts_and_weight": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.lemma_at_most_one_Fstar_per_c1_pair": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.lemma_tpair_ge_fpair_minus_u": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.hinge_n1_exact_count_6_of_16": [],
     "Tuza413.hinge_n2_shared_base_count_14_of_32": [],
     "Tuza413.hinge_n2_disjoint_base_count_30_of_64": [],
     "Tuza413.hinge_n2_monochromatic_zero": [],
     "Tuza413.lemma_D3_n2_rule_covers_all_four_contacts": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.hinge_weight32_identity": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.lemma_D3_j_partition": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.lemma_D3_b_partition": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.lemma_D3_j3p_le_D": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.lemma_D3_weight32_sum": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.strict_weight32_averaging": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
-    "Tuza413.mixed_owner_discard_le_7": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
+    "Tuza413.triangle_only_edge_unique_mark": [
+      "propext"
     ],
-    "Tuza413.mixed_J_discard_le_9": [
-      "propext",
+    "Tuza413.triangle_only_edge_count_le_one": [
       "Classical.choice",
-      "Quot.sound"
-    ],
-    "Tuza413.mixed_J_discard_eq_6_plus_f": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Tuza413.triangle_only_owner_discard_le_3": [],
-    "Tuza413.triangle_only_J_discard_eq_3": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.lex_score_contradiction": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.lemma_D4_triangle_only_mark_cover": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.lemma_D4_C_mark_ppp": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.lemma_D4_vs_vuong_eta_gain": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.edge_deletion_cover_valid": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
+    ],
+    "Tuza413.double_covered_single_edge_deletion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tuza413.song_lemma31_a0_strict_drop": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.cluster_cover_subadditivity": [
-      "propext",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.cluster_packing_superadditivity": [
-      "propext",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.graph_tuza_365_137_from_clusters": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.length_ge_of_nodup_subset": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.component_le_cluster_count": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.thm_optimal_face_365_137_collapse": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.starChainM2_edge_count": [],
     "Tuza413.starChainM2_O_is_packing": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.starChainM2_Q_is_packing": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.starChainM2_F_is_packing": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.starChainM2_Q_one_red": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.starChainM2_F_free_pages_check": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
-    "Tuza413.prop52b_no_linear_eta_lift": [
-      "propext",
+    "Tuza413.starChainM2_tri_count": [],
+    "Tuza413.starChainM2_no_one_blue_tri": [
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
+    ],
+    "Tuza413.starChainM2_red_edge_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tuza413.starChainM2_no_all_blue_avoids_Q": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.list_avg_lower_bound": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.list_avg_strict_one_witness": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.strict_avg_scaled": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.song_prop32_strict_avg_8": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.lemma_D3_strict_avg_32": [
-      "propext",
       "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "propext"
     ],
     "Tuza413.boundary_type2_weight3_exact": []
   }

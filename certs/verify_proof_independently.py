@@ -9,9 +9,10 @@ Independently checks:
      byte-identity between certs/ and artifacts/certificates/ copies.
   2. Both mandatory baseline ablation flags (unmodified baseline -> 8/3;
      baseline + D1 + D2 + D3 + b2tpair without B1-C1 -> 8/3).
-  3. All 12 embedded unconditional and sub-regime theorems over Fraction:
+  3. All 13 embedded unconditional and sub-regime theorems over Fraction:
        - THM 1  (PRIMARY: J-K + D1 + D2 + D3)     : 411*tau(G)  +  4*c_Delta(G) <= 1095*nu(G) (365/137)
        - THM 1+D4 (J-K + D1 + D2 + D3 + D4 3*eta) : 411*tau(G)  +  4*c_Delta(G) <= 1095*nu(G) (+131*eta)
+       - THM 1-NO51 (Song-Thm-5.1-free, 0 Bell(8)): 1461*tau(G) + 15*c_Delta(G) <= 3895*nu(G) (3895/1461)
        - THM 1a (v1.0.0: J-K + D1 + D2, no new r) : 155*tau(G)  +  6*c_Delta(G) <=  413*nu(G) (413/155)
        - THM 1b (Joint-König + D1 only)           : 182*tau(G)  +  7*c_Delta(G) <=  485*nu(G) (485/182)
        - THM 2  (Joint-König only, Lemma C1)      : 317*tau(G)  + 12*c_Delta(G) <=  845*nu(G) (845/317)
@@ -25,10 +26,10 @@ Independently checks:
 """
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import math
-import sys
 from fractions import Fraction
 from pathlib import Path
 from typing import Dict, Tuple
@@ -227,27 +228,31 @@ def verify_theorem_block(
     print(f"    Dual & Prim : {len(eq_rows)} eq + {len(ub_rows)} ub rows verified over Q")
 
 
-def verify_certificate(cert_path: Path) -> None:
+def verify_certificate(cert_path: Path, anc_mode: bool = False) -> None:
     assert cert_path.exists(), f"Missing certificate file: {cert_path}"
-    assert ARTIFACT_COPY_PATH.exists(), f"Missing artifact copy: {ARTIFACT_COPY_PATH}"
-    assert sha256_file(cert_path) == sha256_file(ARTIFACT_COPY_PATH), (
-        "certs/ and artifacts/certificates/ copies differ!"
-    )
-
     cert = json.loads(cert_path.read_text(encoding="utf-8"))
-    recorded_hashes: Dict[str, str] = cert["paper_sha256"]
-    for key, fpath in HASH_FILE_MAP.items():
-        assert key in recorded_hashes, f"Missing SHA-256 key {key}"
-        assert fpath.exists(), f"Referenced file missing on disk: {fpath}"
-        actual = sha256_file(fpath)
-        assert actual == recorded_hashes[key], f"SHA-256 mismatch for {key}: {actual} != {recorded_hashes[key]}"
+
+    if anc_mode:
+        print("VERIFIED_OK (zero-dependency stdlib checker, --anc standalone bundle mode)")
+        print(f"  Certificate : {cert_path}")
+        print("  SHA-256 ok  : external repo source hashes & artifact mirror skipped in --anc mode")
+    else:
+        assert ARTIFACT_COPY_PATH.exists(), f"Missing artifact copy: {ARTIFACT_COPY_PATH}"
+        assert sha256_file(cert_path) == sha256_file(ARTIFACT_COPY_PATH), (
+            "certs/ and artifacts/certificates/ copies differ!"
+        )
+        recorded_hashes: Dict[str, str] = cert["paper_sha256"]
+        for key, fpath in HASH_FILE_MAP.items():
+            assert key in recorded_hashes, f"Missing SHA-256 key {key}"
+            assert fpath.exists(), f"Referenced file missing on disk: {fpath}"
+            actual = sha256_file(fpath)
+            assert actual == recorded_hashes[key], f"SHA-256 mismatch for {key}: {actual} != {recorded_hashes[key]}"
+        print("VERIFIED_OK (zero-dependency stdlib checker)")
+        print(f"  Certificate : {cert_path}")
+        print(f"  SHA-256 ok  : {len(HASH_FILE_MAP)} referenced files + artifact copy matched")
 
     assert cert["baseline_ablation_passed"] is True and cert["baseline_ablation_bound"] == "8/3"
     assert cert["ablation_d1_d2_d3_without_c1_passed"] is True and cert["ablation_d1_d2_d3_without_c1_bound"] == "8/3"
-
-    print("VERIFIED_OK (zero-dependency stdlib checker)")
-    print(f"  Certificate : {cert_path}")
-    print(f"  SHA-256 ok  : {len(HASH_FILE_MAP)} referenced files + artifact copy matched")
     print("  Ablations   : baseline=8/3, baseline+D1+D2+D3+b2tpair(no B1-C1)=8/3")
 
     verify_theorem_block(
@@ -258,6 +263,21 @@ def verify_certificate(cert_path: Path) -> None:
         expected_red_triple=(411, 4, 1095),
         expected_col_row_scale=4,
     )
+    no51_blk = cert["variants"]["no_song_thm51_3895_1461"]
+    no51_ub_names = {r["name"] for r in no51_blk["embedded_lp_spec"]["ub_rows"]}
+    assert "C_reg_b2" not in no51_ub_names, "Song Theorem 5.1 row C_reg_b2 must be absent in THM 1-NO51!"
+    assert "C_reg_b2_tpair" not in no51_ub_names, "C_reg_b2_tpair must be absent in THM 1-NO51!"
+    assert "C_res_star_h2fs" not in no51_ub_names, "C_res_star_h2fs must be absent in THM 1-NO51!"
+    assert "b2" not in no51_blk["embedded_lp_spec"]["variables"], "b2 must be absent in THM 1-NO51!"
+    verify_theorem_block(
+        "THM 1-NO51: Song-Thm-5.1-free (J-K + D2(1) + D3, 0 Bell(8))",
+        no51_blk,
+        expected_col_rows=("C_col_unmerged_joint",),
+        expected_raw_triple=(1461, 15, 3895),
+        expected_red_triple=(1461, 15, 3895),
+        expected_col_row_scale=4,
+    )
+    print("    No-5.1 chk  : C_reg_b2, C_reg_b2_tpair, C_res_star_h2fs, and b2 confirmed absent")
     verify_theorem_block(
         "THM 1a: J-K + D1 + D2 (v1.0.0, zero new rules)",
         cert["v1_0_primary_zero_new_rules"],
@@ -351,8 +371,23 @@ def verify_certificate(cert_path: Path) -> None:
 
 
 def main() -> None:
-    target = Path(sys.argv[1]) if len(sys.argv) > 1 else CERT_PATH
-    verify_certificate(target)
+    parser = argparse.ArgumentParser(
+        description="Zero-dependency exact rational verifier for Tuza < 8/3 Farkas certificates."
+    )
+    parser.add_argument(
+        "cert_path",
+        nargs="?",
+        type=Path,
+        default=CERT_PATH,
+        help="Path to unconditional_below_8_3_cert.json",
+    )
+    parser.add_argument(
+        "--anc",
+        action="store_true",
+        help="Standalone arXiv ancillary bundle mode (skip external repo source SHA-256 and artifact mirror checks)",
+    )
+    args = parser.parse_args()
+    verify_certificate(args.cert_path, anc_mode=args.anc)
 
 
 if __name__ == "__main__":

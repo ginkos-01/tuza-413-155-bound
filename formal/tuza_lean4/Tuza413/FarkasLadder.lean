@@ -7,6 +7,7 @@ is passed explicitly as a `structure` field.
 
 Certified unconditional ladder:
 - Theorem 1  (PRIMARY, J-K + D1 + D2 + D3):    `411 * tau + 4 * c_Delta <= 1095 * nu` (`365/137`; `+131*eta` with D4)
+- Theorem 1c (Song-Thm-5.1-free, 0 Bell(8)):    `1461 * tau + 15 * c_Delta <= 3895 * nu` (`3895/1461`)
 - Theorem 1a (v1.0.0, J-K + D1 + D2):          `155 * tau + 6 * c_Delta <= 413 * nu`  (`413/155`)
 - Theorem 1b (Joint-König + D1):               `182 * tau + 7 * c_Delta <= 485 * nu`  (`485/182`)
 - Theorem 2  (Joint-König only, Lemma C1):     `317 * tau + 12 * c_Delta <= 845 * nu` (`845/317`)
@@ -245,6 +246,156 @@ theorem thm0_primary_365_137
   omega
 
 theorem gap_365_137_strictly_below_8_3 : 3 * 365 = 8 * 137 - 1 := by omega
+
+/-! ## Theorem 1c (Song-Thm-5.1-Free, zero Bell(8) six-face dependency): `1461 * tau + 15 * c_Delta <= 3895 * nu` (`3895/1461`) -/
+
+/-- Dedicated state omitting **all** Song Theorem 5.1 / `b2` / `C_reg_b2` / `C_reg_b2_tpair` /
+    `C_res_star_h2fs` / `C_mark_ppp_U` hypotheses. Uses only Vuong (`arXiv:2612.12882`),
+    Song's elementary Section 5.2 covers (`C_res_star_2fs3fh`, `C_reg_tpair`, `C_mark_ppp`),
+    Joint-König (Theorem C1), Lemma D2(1) hinge slack, and Lemma D3 (`15/32` hinge weight). -/
+structure PureVuongSong52State where
+  k : Int
+  tau : Int
+  a : Int
+  m : Int
+  p : Int
+  eta : Int
+  c1_pair : Int
+  c3 : Int
+  u : Int
+  u_all : Int
+  a1 : Int
+  a2 : Int
+  p0 : Int
+  p1 : Int
+  p2 : Int
+  h : Int
+  y : Int
+  lam : Int
+  y2 : Int
+  y3 : Int
+  y4 : Int
+  y5 : Int
+  b : Int
+  j : Int
+  fs : Int
+  fh : Int
+  fpair : Int
+  tpair : Int
+  mu : Int
+  D_hinge : Int
+  j1 : Int
+  j2 : Int
+  j3p : Int
+  c_delta_unit : Int
+  hk : 0 ≤ k
+  htau : 0 ≤ tau
+  ha : 0 ≤ a
+  hm : 0 ≤ m
+  hp : 0 ≤ p
+  heta : 0 ≤ eta
+  hc1_pair : 0 ≤ c1_pair
+  hc3 : 0 ≤ c3
+  hu : 0 ≤ u
+  hu_all : 0 ≤ u_all
+  ha1 : 0 ≤ a1
+  ha2 : 0 ≤ a2
+  hp0 : 0 ≤ p0
+  hp1 : 0 ≤ p1
+  hp2 : 0 ≤ p2
+  hh : 0 ≤ h
+  hy : 0 ≤ y
+  hlam : 0 ≤ lam
+  hy2 : 0 ≤ y2
+  hy3 : 0 ≤ y3
+  hy4 : 0 ≤ y4
+  hy5 : 0 ≤ y5
+  hb : 0 ≤ b
+  hj : 0 ≤ j
+  hfs : 0 ≤ fs
+  hfh : 0 ≤ fh
+  hfpair : 0 ≤ fpair
+  htpair : 0 ≤ tpair
+  hmu : 0 ≤ mu
+  hD_hinge : 0 ≤ D_hinge
+  hj1 : 0 ≤ j1
+  hj2 : 0 ≤ j2
+  hj3p : 0 ≤ j3p
+  hc_delta_unit : 0 ≤ c_delta_unit
+  eq_k_partition : a + m + eta = k
+  eq_paired_root_touch_split : c1_pair + u_all - a = 0
+  eq_a1_a2_eq_u_all : a1 + a2 - u_all = 0
+  eq_residual_partition : p + p0 + p1 + p2 - m = 0
+  eq_wing_hit_balance : a1 + 2 * a2 - u - p1 - 2 * p2 = 0
+  eq_greedy_group_partition : lam + y2 + y3 + y4 + y5 - y = 0
+  eq_j_split : j1 + j2 + j3p - j = 0
+  eq_b_split : j1 + 2 * j2 + 2 * j3p + D_hinge - b = 0
+  ub_b_le_lam : b ≤ lam
+  ub_lam_le_fs : lam ≤ fs
+  ub_tpair_ge_fpair_minus_u : fpair - u - tpair ≤ 0
+  ub_C_res : tau + p + 3 * eta - h - y ≤ 3 * k
+  ub_C_res_star_2fs3fh : tau + p + 3 * eta - 2 * fs - 3 * fh ≤ 3 * k
+  ub_C_col_joint_D3 :
+    32 * tau + c_delta_unit + 32 * h + 36 * y + 4 * y2 + 4 * D_hinge + j2
+      - 48 * a - 48 * p - 16 * mu - 16 * u - 4 * lam - 4 * b - 8 * j ≤ 48 * k
+  ub_C_reg_joint : tau + a + u + mu ≤ 3 * k
+  ub_C_reg_tpair : tau + a + u + tpair ≤ 3 * k
+  ub_C_page : tau + lam + h + b + 3 * eta - j ≤ 3 * k
+  ub_C_mark : tau + 2 * a + p + j + c3 - 6 * eta ≤ 4 * k
+  ub_C_mark_ppp : tau - 9 * eta + c1_pair + fs + fh - fpair ≤ 3 * k
+  ub_j3p_le_D : j3p - D_hinge ≤ 0
+
+theorem thm_no_song_thm51_3895_1461_exact_slacks (s : PureVuongSong52State) :
+    1461 * s.tau + 15 * s.c_delta_unit + 167 * s.eta + 115 * s.y2 + 55 * s.y3
+      + 55 * s.y4 + 55 * s.y5 + 200 * s.c3 + 7 * s.fh + 16 * s.mu
+      + 32 * s.p0 + 16 * s.p1 + 16 * s.a2 + 30 * s.j1 ≤ 3895 * s.k := by
+  have hc1 : 485 * (s.tau + s.p + 3 * s.eta - s.h - s.y)
+      + 3 * (s.tau + s.p + 3 * s.eta - 2 * s.fs - 3 * s.fh)
+      ≤ 488 * (3 * s.k) := by
+    have := s.ub_C_res; have := s.ub_C_res_star_2fs3fh; omega
+  have hc2 : 15 * (32 * s.tau + s.c_delta_unit + 32 * s.h + 36 * s.y + 4 * s.y2
+        + 4 * s.D_hinge + s.j2 - 48 * s.a - 48 * s.p - 16 * s.mu - 16 * s.u
+        - 4 * s.lam - 4 * s.b - 8 * s.j)
+      + 256 * (s.tau + s.a + s.u + s.mu)
+      ≤ 15 * (48 * s.k) + 256 * (3 * s.k) := by
+    have := s.ub_C_col_joint_D3; have := s.ub_C_reg_joint; omega
+  have hc3 : 16 * (s.tau + s.a + s.u + s.tpair)
+      + 5 * (s.tau + s.lam + s.h + s.b + 3 * s.eta - s.j)
+      ≤ 21 * (3 * s.k) := by
+    have := s.ub_C_reg_tpair; have := s.ub_C_page; omega
+  have hc4 : 200 * (s.tau + 2 * s.a + s.p + s.j + s.c3 - 6 * s.eta)
+      + 16 * (s.tau - 9 * s.eta + s.c1_pair + s.fs + s.fh - s.fpair)
+      ≤ 200 * (4 * s.k) + 16 * (3 * s.k) := by
+    have := s.ub_C_mark; have := s.ub_C_mark_ppp; omega
+  have hc5 : 10 * (s.b - s.lam) + 10 * (s.lam - s.fs)
+      + 16 * (s.fpair - s.u - s.tpair) + 15 * (s.j3p - s.D_hinge) ≤ 0 := by
+    have := s.ub_b_le_lam; have := s.ub_lam_le_fs
+    have := s.ub_tpair_ge_fpair_minus_u; have := s.ub_j3p_le_D; omega
+  have heq : 32 * (s.a + s.m + s.eta - s.k)
+      - 16 * (s.c1_pair + s.u_all - s.a)
+      - 16 * (s.a1 + s.a2 - s.u_all)
+      + 32 * (s.p + s.p0 + s.p1 + s.p2 - s.m)
+      + 16 * (s.a1 + 2 * s.a2 - s.u - s.p1 - 2 * s.p2)
+      + 55 * (s.lam + s.y2 + s.y3 + s.y4 + s.y5 - s.y)
+      + 75 * (s.j1 + s.j2 + s.j3p - s.j)
+      - 45 * (s.j1 + 2 * s.j2 + 2 * s.j3p + s.D_hinge - s.b) = 0 := by
+    have := s.eq_k_partition; have := s.eq_paired_root_touch_split
+    have := s.eq_a1_a2_eq_u_all; have := s.eq_residual_partition
+    have := s.eq_wing_hit_balance; have := s.eq_greedy_group_partition
+    have := s.eq_j_split; have := s.eq_b_split; omega
+  omega
+
+/-- Unconditional Song-Thm-5.1-free bound: `1461 * tau + 15 * c_Delta <= 3895 * nu` (`3895/1461`,
+    gap `1/1461`), with **zero** Bell(8) six-face topology dependency. -/
+theorem thm_no_song_thm51_3895_1461 (s : PureVuongSong52State) :
+    1461 * s.tau + 15 * s.c_delta_unit ≤ 3895 * s.k := by
+  have h := thm_no_song_thm51_3895_1461_exact_slacks s
+  have _ := s.hc_delta_unit; have _ := s.heta; have _ := s.hy2; have _ := s.hy3
+  have _ := s.hy4; have _ := s.hy5; have _ := s.hc3; have _ := s.hfh; have _ := s.hmu
+  have _ := s.hp0; have _ := s.hp1; have _ := s.ha2; have _ := s.hj1
+  omega
+
+theorem gap_3895_1461_strictly_below_8_3 : 3 * 3895 + 3 = 8 * 1461 := by omega
 
 /-! ## Theorem 1a (`v1.0.0`, zero new coloring rules): `155 * tau + 6 * c_Delta <= 413 * nu` (`413/155`) -/
 
@@ -858,6 +1009,12 @@ theorem tuza_365_137_cluster_theorem (tau_G nu_G : Int) (clusters : List (Int ×
     (h : ∀ p, p ∈ clusters → 411 * p.1 + 4 ≤ 1095 * p.2) :
     411 * tau_G + 4 * (clusters.length : Int) ≤ 1095 * nu_G :=
   cluster_summation 411 4 1095 tau_G nu_G clusters htau hnu (by omega) (by omega) h
+
+theorem tuza_3895_1461_cluster_theorem (tau_G nu_G : Int) (clusters : List (Int × Int))
+    (htau : tau_G ≤ sumFst clusters) (hnu : sumSnd clusters ≤ nu_G)
+    (h : ∀ p, p ∈ clusters → 1461 * p.1 + 15 ≤ 3895 * p.2) :
+    1461 * tau_G + 15 * (clusters.length : Int) ≤ 3895 * nu_G :=
+  cluster_summation 1461 15 3895 tau_G nu_G clusters htau hnu (by omega) (by omega) h
 
 theorem tuza_269_101_cluster_theorem (tau_G nu_G : Int) (clusters : List (Int × Int))
     (htau : tau_G ≤ sumFst clusters) (hnu : sumSnd clusters ≤ nu_G)

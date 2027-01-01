@@ -14,10 +14,15 @@ and verifies directly in the Lean 4 kernel (`decide` + soundness lemmas):
   unique red base with a distinct `q ∈ Q` and having both blue sides in `E(O) \ E(Q)`,
 - `a = 0, u_all = 0, f_pair = 0`, so `f_s + f_h - u_all - f_pair = 2 > 1 = η`.
 
-Also proves the parametric refutation `prop52b_no_linear_eta_lift`: for every
-finite constant `C : Nat`, there exists `M ≥ 2` such that the canonical
-`Star-chain(M)` values (`k = 3M, a = 0, m = p = 3M - 1, η = 1, f_s = M,
-f_h = 0, u_all = 0, f_pair = 0`) strictly violate `f_s + f_h ≤ u_all + f_pair + C * η`.
+Also kernel-checks via `decide` across all `165` canonical triples and `55` canonical
+edges on `Fin 11` that:
+- `Star-chain(2)` has exactly `17` triangles (`starChainM2_tri_count`),
+- relative to `O`, there are **zero** one-blue triangles (`starChainM2_no_one_blue_tri`, forcing `a = 0`),
+- relative to `O`, there are exactly `5` red edges (`starChainM2_red_edge_count`, forcing `p ≤ 5`),
+- **zero** all-blue triangles avoid `E(Q)` (`starChainM2_no_all_blue_avoids_Q`, forcing `m = p = 5, η = 1`).
+
+The general-`M` global lexicographic optimality proof for all `M ≥ 2` is proved analytically
+in Proposition `prop:nonlift` of the accompanying preprint.
 -/
 
 namespace Tuza413
@@ -146,18 +151,51 @@ theorem starChainM2_F_is_packing : IsTriPacking starChainM2 starChainM2_F :=
 theorem starChainM2_Q_one_red :
     starChainM2_Q.all (fun q => countSharedEdges starChainM2_O q == 2) = true := by decide
 
-/-- Every free page `f ∈ starChainM2_F` has 2 blue edges in `E(O)`, 0 edges in `E(Q)`?
-    Wait: it shares its 1 red base with a source in `Q` and has its 2 blue sides in `E(O) \ E(Q)`! -/
+/-- Every free page `f ∈ starChainM2_F` shares its 1 red base with `Q` and has both blue sides in `E(O) \ E(Q)`. -/
 theorem starChainM2_F_free_pages_check :
     starChainM2_F.all (fun f =>
       countSharedEdges starChainM2_O f == 2 && countSharedEdges starChainM2_Q f == 1) = true := by
   decide
 
-/-- Parametric arithmetic witness for the `Star-chain(M)` family (`M ≥ 2`):
-    `k = 3M, a = 0, m = p = 3M - 1, η = 1, f_s = M, f_h = 0, u_all = 0, f_pair = 0`.
-    Refutes `f_s + f_h ≤ u_all + f_pair + C * η` for every finite constant `C : Nat`. -/
-theorem prop52b_no_linear_eta_lift (C : Nat) :
-    ∃ M : Nat, M ≥ 2 ∧ M > 0 + 0 + C * 1 := by
-  refine ⟨C + 2, by omega, by omega⟩
+/-- All `55` canonical undirected edges on `Fin 11`. -/
+def allStdEdge11 : List (StdEdge 11) :=
+  (List.finRange 11).flatMap fun u =>
+    (List.finRange 11).filterMap fun v =>
+      if h : u.val < v.val then some ⟨(u, v), h⟩ else none
+
+/-- All `165` canonical triangles on `Fin 11`. -/
+def allStdTri11 : List (StdTri 11) :=
+  (List.finRange 11).flatMap fun a =>
+    (List.finRange 11).flatMap fun b =>
+      (List.finRange 11).filterMap fun c =>
+        if h : a.val < b.val ∧ b.val < c.val then some ⟨(a, b, c), h⟩ else none
+
+/-- `Star-chain(2)` contains exactly `17` triangles (checked exhaustively over all `165` triples). -/
+theorem starChainM2_tri_count :
+    (allStdTri11.filter (isGraphTriB starChainM2)).length = 17 := by decide
+
+/-- Relative to `O`, `Star-chain(2)` has **zero** one-blue triangles (forcing `a = 0`). -/
+theorem starChainM2_no_one_blue_tri :
+    let eO := starChainM2_O.flatMap TriEdges
+    (allStdTri11.filter (fun t =>
+      isGraphTriB starChainM2 t && (TriEdges t).countP (fun e => eO.contains e) == 1)).length = 0 := by
+  decide
+
+/-- Relative to `O`, `Star-chain(2)` has exactly `5` red edges (forcing `p ≤ 5`). -/
+theorem starChainM2_red_edge_count :
+    let eO := starChainM2_O.flatMap TriEdges
+    (allStdEdge11.filter (fun e => hasEdgeB starChainM2 e && !(eO.contains e))).length = 5 := by
+  decide
+
+/-- Zero all-blue triangles of `(Star-chain(2), O)` are edge-disjoint from `Q`
+    (forcing `m = p = 5, η = 1` for `O`). -/
+theorem starChainM2_no_all_blue_avoids_Q :
+    let eO := starChainM2_O.flatMap TriEdges
+    let eQ := starChainM2_Q.flatMap TriEdges
+    (allStdTri11.filter (fun t =>
+      isGraphTriB starChainM2 t &&
+      (TriEdges t).countP (fun e => eO.contains e) == 3 &&
+      (TriEdges t).countP (fun e => eQ.contains e) == 0)).length = 0 := by
+  decide
 
 end Tuza413

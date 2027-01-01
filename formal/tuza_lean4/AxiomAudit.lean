@@ -4,6 +4,9 @@ import Tuza413
 #print axioms Tuza413.thm0_primary_365_137_exact_slacks
 #print axioms Tuza413.thm0_primary_365_137
 #print axioms Tuza413.gap_365_137_strictly_below_8_3
+#print axioms Tuza413.thm_no_song_thm51_3895_1461_exact_slacks
+#print axioms Tuza413.thm_no_song_thm51_3895_1461
+#print axioms Tuza413.gap_3895_1461_strictly_below_8_3
 #print axioms Tuza413.thm1_main_exact_slacks
 #print axioms Tuza413.thm1_main_413_155
 #print axioms Tuza413.gap_413_155_strictly_below_8_3
@@ -20,6 +23,7 @@ import Tuza413
 #print axioms Tuza413.bonus_u0_610_229
 #print axioms Tuza413.cluster_summation
 #print axioms Tuza413.tuza_365_137_cluster_theorem
+#print axioms Tuza413.tuza_3895_1461_cluster_theorem
 #print axioms Tuza413.tuza_269_101_cluster_theorem
 #print axioms Tuza413.tuza_413_155_cluster_theorem
 #print axioms Tuza413.tuza_485_182_cluster_theorem
@@ -66,7 +70,7 @@ import Tuza413
 #print axioms Tuza413.lemma_D2_part3_valid_marks
 #print axioms Tuza413.triangle_meets_tet_at_most_one_edge
 
--- Layer 3C: Theorem B0, Lemma C1, Theorem C1 & tpair >= fpair - u
+-- Layer 3C: Abstract Extremality & Counting Bridges (Theorem B0, Lemma C1, Theorem C1, t_pair >= f_pair - u)
 #print axioms Tuza413.thm_B0_no_two_paired_roots
 #print axioms Tuza413.thm_B0_no_cycle
 #print axioms Tuza413.thm_B0_paired_root_tree
@@ -89,12 +93,9 @@ import Tuza413
 #print axioms Tuza413.lemma_D3_weight32_sum
 #print axioms Tuza413.strict_weight32_averaging
 
--- Layer 3E: Lemma D4 (Triangle-Only Marking Strengthening 9*eta -> 3*eta)
-#print axioms Tuza413.mixed_owner_discard_le_7
-#print axioms Tuza413.mixed_J_discard_le_9
-#print axioms Tuza413.mixed_J_discard_eq_6_plus_f
-#print axioms Tuza413.triangle_only_owner_discard_le_3
-#print axioms Tuza413.triangle_only_J_discard_eq_3
+-- Layer 3E: Lemma D4 (Triangle-Only ValidMarkSystem Edge Uniqueness & Cover Deduction)
+#print axioms Tuza413.triangle_only_edge_unique_mark
+#print axioms Tuza413.triangle_only_edge_count_le_one
 #print axioms Tuza413.lex_score_contradiction
 #print axioms Tuza413.lemma_D4_triangle_only_mark_cover
 #print axioms Tuza413.lemma_D4_C_mark_ppp
@@ -102,6 +103,8 @@ import Tuza413
 
 -- Layer 4: Finite Graph & Triangle-Cluster Foundations (Zero Mathlib)
 #print axioms Tuza413.edge_deletion_cover_valid
+#print axioms Tuza413.double_covered_single_edge_deletion
+#print axioms Tuza413.song_lemma31_a0_strict_drop
 #print axioms Tuza413.cluster_cover_subadditivity
 #print axioms Tuza413.cluster_packing_superadditivity
 #print axioms Tuza413.graph_tuza_365_137_from_clusters
@@ -118,7 +121,10 @@ import Tuza413
 #print axioms Tuza413.starChainM2_F_is_packing
 #print axioms Tuza413.starChainM2_Q_one_red
 #print axioms Tuza413.starChainM2_F_free_pages_check
-#print axioms Tuza413.prop52b_no_linear_eta_lift
+#print axioms Tuza413.starChainM2_tri_count
+#print axioms Tuza413.starChainM2_no_one_blue_tri
+#print axioms Tuza413.starChainM2_red_edge_count
+#print axioms Tuza413.starChainM2_no_all_blue_avoids_Q
 
 -- Layer 6: Finite-List 2-Coloring Strict Averaging & Boundary Rule
 #print axioms Tuza413.list_avg_lower_bound

@@ -5,8 +5,9 @@ import Tuza413.FarkasLadder
 
 Pure Lean 4 formalization of finite simple graphs (`FinGraph n`), canonical
 ordered edges (`StdEdge n`) and triangles (`StdTri n`), triangle covers,
-edge-disjoint triangle packings, edge-deletion cover validity (Song Lemma 3.1
-`a = 0` branch), triangle-cluster decomposition subadditivity/superadditivity
+edge-disjoint triangle packings, subgraph-removal cover union, genuine
+2-hitting single-edge deletion (Song Lemma 3.1 `a = 0` branch),
+triangle-cluster decomposition subadditivity/superadditivity
 (Song Theorem 4.2), direct bridge to `tuza_365_137_cluster_theorem`, and
 component-to-cluster monotonicity `q(G) ≤ c_Δ(G)`.
 
@@ -91,9 +92,8 @@ theorem isGraphTri_of_subgraph {n : Nat} {H G : FinGraph n}
   intro e he
   exact hsub e.val.1 e.val.2 (ht e he)
 
-/-- Edge-deletion cover validity (used in the `a = 0` branch of Lemma 3.1):
-    if `G'` removes only edges in `D` from `G` and `C'` covers `G'`, then
-    `D ++ C'` covers `G` with length `D.length + C'.length`. -/
+/-- Subgraph-removal cover union: if `G'` removes only edges in `D` from `G` and
+    `C'` covers `G'`, then `D ++ C'` covers `G` with length `D.length + C'.length`. -/
 theorem edge_deletion_cover_valid {n : Nat} (G G' : FinGraph n)
     (D C' : List (StdEdge n))
     (hdel : ∀ e : StdEdge n, HasEdge G e → HasEdge G' e ∨ e ∈ D)
@@ -119,6 +119,41 @@ theorem edge_deletion_cover_valid {n : Nat} (G G' : FinGraph n)
     cases hdel e (ht e heT) with
     | inl hyes => exact absurd hyes hneG'
     | inr heD => exact ⟨e, heT, List.mem_append_left C' heD⟩
+
+/-- `C` is a 2-hitting triangle cover of `G`: every triangle of `G` contains at least
+    two distinct edges in `C`. In the `a = 0` branch of Song's Lemma 3.1, maximality of
+    `(|O|, |A|)` implies every triangle has at least two blue edges in `E(O) ⊆ B ⊆ C(χ*)`. -/
+def IsDoubleTriCover {n : Nat} (G : FinGraph n) (C : List (StdEdge n)) : Prop :=
+  ∀ t : StdTri n, IsGraphTri G t →
+    ∃ e1 e2 : StdEdge n, e1 ≠ e2 ∧ e1 ∈ TriEdges t ∧ e2 ∈ TriEdges t ∧ e1 ∈ C ∧ e2 ∈ C
+
+/-- Genuine Song Lemma 3.1 (`a = 0` branch): deleting any single edge `e0 ∈ C` from a
+    2-hitting triangle cover `C` leaves a valid triangle cover `C.erase e0` of size `|C| - 1`. -/
+theorem double_covered_single_edge_deletion {n : Nat} (G : FinGraph n)
+    (C : List (StdEdge n)) (e0 : StdEdge n)
+    (h2 : IsDoubleTriCover G C) (hmem : e0 ∈ C) :
+    IsTriCover G (C.erase e0) ∧ (C.erase e0).length + 1 = C.length := by
+  refine ⟨?_, ?_⟩
+  · intro t ht
+    obtain ⟨e1, e2, hne, he1T, he2T, he1C, he2C⟩ := h2 t ht
+    by_cases h1 : e1 = e0
+    · have h2ne : e2 ≠ e0 := fun h2eq => hne (h1.trans h2eq.symm)
+      exact ⟨e2, he2T, (List.mem_erase_of_ne h2ne).mpr he2C⟩
+    · exact ⟨e1, he1T, (List.mem_erase_of_ne h1).mpr he1C⟩
+  · have hlen := List.length_erase_of_mem hmem
+    have hpos := List.length_pos_of_mem hmem
+    omega
+
+/-- Corollary (`a = 0` branch of Song Lemma 3.1): if `C` is a 2-hitting triangle cover of `G`
+    containing at least one edge `e0` and `tau_G` lower-bounds every cover, then `tau_G + 1 ≤ |C|`. -/
+theorem song_lemma31_a0_strict_drop {n : Nat} (G : FinGraph n)
+    (C : List (StdEdge n)) (e0 : StdEdge n) (tau_G : Int)
+    (h2 : IsDoubleTriCover G C) (hmem : e0 ∈ C)
+    (htau : ∀ C', IsTriCover G C' → tau_G ≤ (C'.length : Int)) :
+    tau_G + 1 ≤ (C.length : Int) := by
+  obtain ⟨hcov, hlen⟩ := double_covered_single_edge_deletion G C e0 h2 hmem
+  have hle := htau (C.erase e0) hcov
+  omega
 
 /-- Sum of list lengths along a list of witness lists. -/
 def sumListLengths {α β : Type} (f : α → List β) : List α → Nat

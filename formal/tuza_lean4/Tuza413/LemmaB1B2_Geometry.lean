@@ -57,7 +57,7 @@ theorem edgeEq_mem_right {V : Type} {u₁ v₁ u₂ v₂ : V} (h : edgeEq u₁ v
   · exact Or.inr h2
   · exact Or.inl h2
 
-/-- If `x ≠ u` and `x ≠ v`, then `edgeEq x y u v` forces `x`? No: `u ∉ {x, y}` forces `y = u` and `x = v`! -/
+/-- Helper: if `p ∉ {u, v}`, then `edgeEq p q u v` is impossible. -/
 private theorem edge_pin_right {V : Type} {p q u v : V}
     (h : edgeEq p q u v) (hp : p ≠ u ∧ p ≠ v) : False := by
   rcases h with ⟨h1, _⟩ | ⟨h1, _⟩
@@ -150,9 +150,15 @@ structure LemmaB1Setup (V : Type) where
        ¬ edgeEq a b s2_u s2_v ∧ ¬ edgeEq a y s2_u s2_v ∧ ¬ edgeEq b y s2_u s2_v ∧
        ¬ edgeEq a b s2_u y' ∧ ¬ edgeEq a y s2_u y' ∧ ¬ edgeEq b y s2_u y' ∧
        ¬ edgeEq a b s2_v y' ∧ ¬ edgeEq a y s2_v y' ∧ ¬ edgeEq b y s2_v y')
-  -- (E1) 3-for-2: if `x = v1`, then `R1 = (a, z, x)` forces spine `zx` (avoiding `ax ∈ F1`),
-  -- and `{A1, A2, F1}` replaces `{R1, R2}` (violating (E1)).
-  h_E1_no_x_eq_v1 : x = v1 → False
+  -- Spine `s1` of `A1` on `R1 = (a, z, v1)`: avoids `az ∈ E(q1) ⊆ E(H)` and free edge `ax ∈ E(F1)`.
+  -- If `x = v1`, then `R1 = (a, z, x)` forces `s1 = zx`, and under Subcase II-b-2 (`f1 = bx`),
+  -- `{A1, A2, F1}` is a valid 3-for-2 replacement for `{R1, R2}`, violating (E1).
+  s1_u : V
+  s1_v : V
+  h_s1_in_R1 : inTri s1_u s1_v a z v1
+  h_s1_ne_az : ¬ edgeEq s1_u s1_v a z
+  h_s1_ne_ax : ¬ edgeEq s1_u s1_v a x
+  h_E1_no_A1_A2_F1 : edgeEq s1_u s1_v z x → edgeEq f1_u f1_v b x → False
 
 /-- Helper: in any `LemmaB1Setup`, `z` cannot equal `w`. -/
 theorem lemma_B1_z_ne_w {V : Type} (s : LemmaB1Setup V) : s.z ≠ s.w := by
@@ -180,7 +186,6 @@ theorem lemma_B1_unique_geometry {V : Type} (s : LemmaB1Setup V) :
     s.y ≠ s.b ∧ s.y ≠ s.x ∧ s.y ≠ s.w ∧
     (edgeEq s.b s.y s.s2_u s.y' ∨ edgeEq s.b s.y s.s2_v s.y') ∧
     s.x ≠ s.v1 := by
-  have hxne : s.x ≠ s.v1 := fun h => s.h_E1_no_x_eq_v1 h
   have hzw : s.z ≠ s.w := lemma_B1_z_ne_w s
   have h_z_ne_x : s.z ≠ s.x := fun h => s.h_ax_ne_az (by rw [h]; exact Or.inl ⟨rfl, rfl⟩)
   -- Extract `z ∉ {f1_u, f1_v}`
@@ -433,6 +438,14 @@ theorem lemma_B1_unique_geometry {V : Type} (s : LemmaB1Setup V) :
       rcases this with h | h
       · exact s.h_gates_avoid_F1.2.2.1 h
       · exact s.h_gates_avoid_F1.2.2.2 h
+    -- Derive `x ≠ v1` genuinely from `A1`'s spine `s1` on `R1 = (a, z, v1)` and Subcase II-b-2 (`f1 = bx`).
+    have hxne : s.x ≠ s.v1 := by
+      intro hxv
+      have hs1_R1 : inTri s.s1_u s.s1_v s.a s.z s.x := hxv.symm ▸ s.h_s1_in_R1
+      rcases hs1_R1 with h1 | h2 | h3
+      · exact s.h_s1_ne_az h1
+      · exact s.h_s1_ne_ax h2
+      · exact s.h_E1_no_A1_A2_F1 h3 hf1_eq_bx
     exact ⟨hf1_eq_bx, hs2_eq_bw, hy'_eq_y, hy_ne_b, hy_ne_x, hy_ne_w, hg, hxne⟩
   · exact False.elim (h_not_case1 hc1)
 

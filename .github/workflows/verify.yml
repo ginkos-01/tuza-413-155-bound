@@ -104,12 +104,13 @@ jobs:
           path: docs/tuza_413_155_preprint.pdf
           retention-days: 90
 
-      - name: Verify arXiv submission bundle compiles cleanly (2 passes)
+      - name: Verify arXiv submission bundle compiles cleanly (2 passes) & runs standalone checker
         run: |
           python3 scripts/build_arxiv_bundle.py --out /tmp/arxiv_bundle.tar.gz
           mkdir -p /tmp/arxiv_test
           tar -xzf /tmp/arxiv_bundle.tar.gz -C /tmp/arxiv_test
           cd /tmp/arxiv_test
+          python3 anc/verify_proof_independently.py --anc anc/unconditional_below_8_3_cert.json
           pdflatex -interaction=nonstopmode -halt-on-error tuza_413_155_preprint.tex
           pdflatex -interaction=nonstopmode -halt-on-error tuza_413_155_preprint.tex
           test -s tuza_413_155_preprint.pdf

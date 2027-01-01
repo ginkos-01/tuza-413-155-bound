@@ -23,7 +23,8 @@ Also runs:
   - TWO mandatory ablation regressions (both restore exact 8/3):
       1. Unmodified baseline matrix alone -> 8/3.
       2. Baseline + Lemma D1 + Lemma D2 + Lemma D3 + C_reg_b2_tpair WITHOUT Lemma B1-C1 -> 8/3.
-  - Extra variants: thm1_with_D4_3eta (365/137, +131*eta slack),
+  - Extra variants: no_song_thm51_3895_1461 (Song-Thm-5.1-free, 3895/1461, 0 Bell(8)),
+    thm1_with_D4_3eta (365/137, +131*eta slack),
     eta0_all_u_269_101 (269/101), u0_eta0_197_74 (197/74),
     song_P2_eta0_463_174 (463/174), linkfree_puresource_eta0_66_25 (66/25),
     u_zero_unrestricted_D1_D2_D3_b2tpair (269/101),
@@ -418,6 +419,77 @@ def build_joint_pure_34_94_dict() -> Dict:
     }
 
 
+def build_no_song_thm51_dict() -> Dict:
+    """Build Song-Theorem-5.1-free LP (J-K + D2(1) + D3, zero Bell(8) dependency -> 3895/1461)."""
+    base, sha_map = _base_with_hashes()
+    drop_rows = {
+        "C_reg_b2",
+        "C_reg_b2_tpair",
+        "p2_le_b2_plus_a2",
+        "p2_minus_u_le_3b2",
+        "b2_le_p2",
+        "two_b2_le_a_minus_u",
+        "O_prime_flip",
+        "u_plus_p2_le_u_all",
+        "C_res_star_h2fs",
+    }
+    new_vars = [v for v in base["variables"] if v != "b2"] + ["D_hinge", "j1", "j2", "j3p"]
+    new_eq = list(base["eq_constraints"]) + _lemma_d3_eq_rows()
+    new_ub = []
+    for r in base["ub_constraints"]:
+        if r["name"] in drop_rows:
+            continue
+        if r["name"] == "C_col_unmerged":
+            c = dict(r["coeffs"])
+            c["u"] = "-4"
+            c["mu"] = "-4"
+            c["D_hinge"] = "1"
+            c["j2"] = "1/4"
+            new_ub.append({
+                "name": "C_col_unmerged_joint",
+                "coeffs": c,
+                "rhs": r["rhs"],
+                "source": (
+                    "Vuong Prop 5.3 + Song eq (5) + Lemma C1 Joint König (4*mu_all+4*u) "
+                    "+ Lemma D2(1) hinge slack D_hinge + Lemma D3 exact 15/32 n_f=2 weight (+1/4*j2)"
+                ),
+            })
+        elif r["name"] == "C_reg_mu":
+            new_ub.append({
+                "name": "C_reg_joint",
+                "coeffs": dict(r["coeffs"]),
+                "rhs": r["rhs"],
+                "source": "Lemma C1: Joint M_all = M_0 u M_1 simultaneous flip + Vuong Lem 2.3 (mu = mu_all)",
+            })
+        else:
+            new_ub.append(r)
+
+    new_ub.append({
+        "name": "D_hinge_le_b_minus_j",
+        "coeffs": {"D_hinge": "1", "b": "-1", "j": "1"},
+        "rhs": "0",
+        "source": "Lemma D2: max(0, n_f-2) <= n_f-1 for all n_f >= 1",
+    })
+    new_ub.extend(_lemma_d3_ub_rows())
+    return {
+        "name": "Tuza Song-Thm-5.1-Free Unconditional LP (J-K + D2(1) + D3, 0 Bell(8) -> 3895/1461)",
+        "provenance": "VERBATIM_VUONG_SONG52_PLUS_JOINT_KONIG_D2_1_D3_NO_BELL8",
+        "paper_sha256": sha_map,
+        "variables": new_vars,
+        "objective": {"tau": "1"},
+        "sense": "max",
+        "eq_constraints": new_eq,
+        "ub_constraints": new_ub,
+        "regimes": {
+            "general": {
+                "description": "All finite simple graphs; zero Song Theorem 5.1 / b2 / Bell(8) six-face dependency",
+                "extra_eq": [],
+                "extra_ub": [],
+            }
+        },
+    }
+
+
 def build_legacy_4deg_matrix_dict() -> Dict:
     base, sha_map = _base_with_hashes()
     new_vars = list(base["variables"]) + ["u_A", "u_Bv", "u_Bh"]
@@ -764,6 +836,54 @@ def main() -> None:
     print(f"[variant thm1+b2tp+M1+sh52   ] exact={ext_cert['exact_bound']} ({ext_cert['exact_bound_float']:.10f}) cluster: {ext_int['cluster_inequality']}")
 
     # Step 9 (v1.2.0): Lemma D4 (3*eta in C_mark_ppp) + Theorems 5-8 zero-deficit/sub-regime ladder
+    # Step 9b (v2.1.0): Song-Thm-5.1-free unconditional bound (J-K + D2(1) + D3, 0 Bell(8) -> 3895/1461)
+    no51_spec = load_spec_from_dict(build_no_song_thm51_dict(), regime="general")
+    no51_cert = certify_lp(no51_spec)
+    no51_int = clear_to_integer_proof(no51_spec, no51_cert, col_row_scale=4)
+    assert no51_cert["exact_bound"] == "3895/1461", f"Expected 3895/1461, got {no51_cert['exact_bound']}"
+    assert no51_cert["gap_below_8_3"] == "1/1461"
+    assert (no51_int["reduced_P"], no51_int["reduced_c_delta_coeff"], no51_int["reduced_Q"]) == (1461, 15, 3895)
+    assert no51_int["integer_ub_multipliers"] == {
+        "b_le_lam": 10,
+        "lam_le_fs": 10,
+        "tpair_ge_fpair_minus_u": 16,
+        "C_res": 485,
+        "C_res_star_2fs3fh": 3,
+        "C_col_unmerged_joint": 60,
+        "C_reg_joint": 256,
+        "C_reg_tpair": 16,
+        "C_page": 5,
+        "C_mark": 200,
+        "C_mark_ppp": 16,
+        "j3p_le_D": 15,
+    }, f"Unexpected no51 UB multipliers: {no51_int['integer_ub_multipliers']}"
+    assert no51_int["integer_eq_multipliers"] == {
+        "k_partition": 32,
+        "paired_root_touch_split": -16,
+        "a1_a2_eq_u_all": -16,
+        "residual_partition": 32,
+        "wing_hit_balance": 16,
+        "greedy_group_partition": 55,
+        "j_split": 75,
+        "b_split": -45,
+    }, f"Unexpected no51 EQ multipliers: {no51_int['integer_eq_multipliers']}"
+    assert no51_int["nonneg_slack_terms"] == {
+        "eta": 167,
+        "y2": 115,
+        "y3": 55,
+        "y4": 55,
+        "y5": 55,
+        "c3": 200,
+        "fh": 7,
+        "mu": 16,
+        "p0": 32,
+        "p1": 16,
+        "a2": 16,
+        "j1": 30,
+    }, f"Unexpected no51 slacks: {no51_int['nonneg_slack_terms']}"
+    variants["no_song_thm51_3895_1461"] = pack_theorem_block(no51_spec, no51_cert, no51_int)
+    print(f"[v2.1.0 THM 1-NO51 (0 Bell8) ] exact={no51_cert['exact_bound']} ({no51_cert['exact_bound_float']:.10f}) gap={no51_cert['gap_below_8_3']}  cluster: {no51_int['reduced_cluster_inequality']}  (SymPy diff: {no51_int['sympy_exact_identity_diff']})")
+
     d4_spec = load_lp_spec(bt_path, regime="general")
     for r in d4_spec["ub_rows"]:
         if r["name"] == "C_mark_ppp":

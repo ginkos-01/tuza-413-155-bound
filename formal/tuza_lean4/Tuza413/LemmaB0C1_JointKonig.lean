@@ -1,10 +1,12 @@
 /-!
-# Layer 3C: Theorem B0 (Paired-Root Tree), Lemma C1 (Zero Collision), Theorem C1 (Joint-König),
-and Auxiliary Lemma `t_pair ≥ f_pair - u`
+# Layer 3C: Abstract Extremality & Counting Bridges (Theorem B0, Lemma C1, Theorem C1, `t_pair ≥ f_pair - u`)
 
 Zero Mathlib, zero `sorry`, zero global `axiom`, zero `native_decide`.
-Uses non-vacuous, satisfiable extremality predicates `E1Maximality` and `E2Maximality`
-parameterized over valid packing predicates `IsValidPacking` and `IsValidOuter`.
+This module records the **abstract extremality and counting bridges** parameterized over
+non-vacuous packing-size predicates `IsValidPacking` and `IsValidOuter` (`E1Maximality`,
+`E2Maximality`). Concrete graph-level replacement packings and edge-disjointness proofs
+are given in the manuscript (Theorem B0, Lemma B2, Lemma C1, Theorem C1) and audited
+computationally in `audit/uB_flip_theorem_audit.json`.
 -/
 
 namespace Tuza413

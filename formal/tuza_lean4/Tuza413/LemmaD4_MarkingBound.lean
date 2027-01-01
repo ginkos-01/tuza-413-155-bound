@@ -1,47 +1,81 @@
+import Tuza413.LemmaD2_HingesAndMarks
+
 /-!
 # Layer 3E: Lemma D4 — Triangle-Only Marking Strengthening (`9η → 3η`)
 
 Pure Lean 4 (zero Mathlib, zero `sorry`, zero global `axiom`, zero `native_decide`).
 
-In Vuong (`arXiv:2612.12882`, Lemma `lem:augmentation`), a mixed family of
-triangle marks `M` and tetrahedral marks `U` loses up to `9` marks under a
-`f`-for-`(f+1)` augmentation (`f + 2f + 2(3-f) = 6 + f ≤ 9`), maximizing
-`(9|R| + β', |R|)` to yield `|C_mark| + 9n + β ≤ 12|R|`.
+This module proves:
+1. Structural edge-uniqueness on Vuong Definition 7.1 triangle-only mark systems
+   (`ValidMarkSystem inK M []`, i.e., `U = ∅`): every edge `e` belongs to **at most one**
+   retained mark (`triangle_only_edge_unique_mark` and `triangle_only_edge_count_le_one`).
+2. The algebraic lexicographic score contradiction for `(d * |R| + β', |R|)` and
+   the resulting cover deduction `|C_mark'''| + β ≤ 3k + 3η` (a `3×` deficit-penalty
+   reduction vs. Vuong Lemma 7.2's `9η`).
 
-When restricted to **triangle-only marks** (`U = ∅`, as in Song's `C_mark'''`),
-marks are pairwise edge-disjoint across the entire family, so every free edge
-belongs to **at most one** retained mark (rather than two). Consequently:
-- Every owner with ≥ 2 marks discards at most `3 + 0 = 3` marks.
-- Every cover-avoiding triangle `J` sharing `f ≤ 3` occupied edges with `R`
-  discards at most `f + 0 + (3 - f) = 3` marks (exact equality!).
-- Maximizing `(3|R| + β', |R|)` lexicographically yields
-  `|C_mark'''| + 3n + β ≤ 6|R| ≤ 6k`, i.e., `|C_mark'''| + β ≤ 3k + 3η`
-  — a **3× reduction** in the deficit penalty from `9η` down to `3η`!
+Scope note: the graph-level augmentation loop itself follows Vuong (`arXiv:2612.12882`,
+Lemma `lem:augmentation`) restricted to `U = ∅` and is presented in natural language in
+the accompanying preprint.
 -/
 
 namespace Tuza413
 
-/-- Vuong's mixed-mark (`M ∪ U`) owner-multiplicity bound: ≤ 3 owned + 4 free-edge hits. -/
-theorem mixed_owner_discard_le_7 : 3 + 4 ≤ 9 := by omega
+/-- In a triangle-only Vuong Definition 7.1 mark system (`U = []`), pairwise
+    edge-disjointness guarantees that any edge `e` appearing at indices `i` and `j`
+    forces `i = j`. -/
+theorem triangle_only_edge_unique_mark {E O : Type}
+    (inK : E → Prop) (M : List (TriMark E O))
+    (hvalid : ValidMarkSystem inK M []) (e : E)
+    (i j : Nat) (hi : i < M.length) (hj : j < M.length)
+    (hmi : (M[i]'hi).hasEdge e) (hmj : (M[j]'hj).hasEdge e) : i = j := by
+  have hdisj : M.Pairwise (fun m₁ m₂ => ∀ e', m₁.hasEdge e' → m₂.hasEdge e' → False) := hvalid.M_disj
+  clear hvalid
+  induction M generalizing i j with
+  | nil => simp at hi
+  | cons hd tl ih =>
+    rw [List.pairwise_cons] at hdisj
+    cases i with
+    | zero =>
+      cases j with
+      | zero => rfl
+      | succ j' =>
+        have hj' : j' < tl.length := by simpa using hj
+        have hmem : tl[j']'hj' ∈ tl := List.getElem_mem hj'
+        exact False.elim (hdisj.1 (tl[j']'hj') hmem e hmi (by simpa using hmj))
+    | succ i' =>
+      cases j with
+      | zero =>
+        have hi' : i' < tl.length := by simpa using hi
+        have hmem : tl[i']'hi' ∈ tl := List.getElem_mem hi'
+        exact False.elim (hdisj.1 (tl[i']'hi') hmem e hmj (by simpa using hmi))
+      | succ j' =>
+        have hi' : i' < tl.length := by simpa using hi
+        have hj' : j' < tl.length := by simpa using hj
+        exact congrArg Nat.succ (ih i' j' hi' hj' (by simpa using hmi) (by simpa using hmj) hdisj.2)
 
-/-- Vuong's mixed-mark (`M ∪ U`) augmentation bound: `f + 2f + 2(3 - f) = 6 + f ≤ 9`. -/
-theorem mixed_J_discard_le_9 (f : Nat) (hf : f ≤ 3) :
-    f + 2 * f + 2 * (3 - f) ≤ 9 := by omega
-
-/-- Exact mixed-mark discard formula: `f + 2f + 2(3 - f) = 6 + f`. -/
-theorem mixed_J_discard_eq_6_plus_f (f : Nat) (hf : f ≤ 3) :
-    f + 2 * f + 2 * (3 - f) = 6 + f := by omega
-
-/-- Triangle-only (`U = ∅`) owner-multiplicity bound: pairwise edge-disjointness
-    eliminates all cross-type free-edge losses, so at most `owned ≤ 3` marks are lost. -/
-theorem triangle_only_owner_discard_le_3 (owned : Nat) (howned : owned ≤ 3) :
-    owned + 0 ≤ 3 := by omega
-
-/-- Triangle-only (`U = ∅`) augmentation bound: each of the `f` removed owners loses
-    at most 1 retained mark, each replacement's free edges hit 0 further marks, and
-    each of the `3 - f` free edges of `J` hits at most 1 mark; total = `3`! -/
-theorem triangle_only_J_discard_eq_3 (f : Nat) (hf : f ≤ 3) :
-    f + 0 + (3 - f) = 3 := by omega
+/-- Decidable counting corollary: in any triangle-only `ValidMarkSystem inK M []`,
+    every edge `e` lies in at most `1` mark of `M`. -/
+theorem triangle_only_edge_count_le_one {E O : Type} [DecidableEq E]
+    (inK : E → Prop) (M : List (TriMark E O))
+    (hvalid : ValidMarkSystem inK M []) (e : E) :
+    M.countP (fun m => decide (e = m.e1 ∨ e = m.e2 ∨ e = m.e3)) ≤ 1 := by
+  have hdisj : M.Pairwise (fun m₁ m₂ => ∀ e', m₁.hasEdge e' → m₂.hasEdge e' → False) := hvalid.M_disj
+  clear hvalid
+  induction M with
+  | nil => simp
+  | cons hd tl ih =>
+    rw [List.pairwise_cons] at hdisj
+    by_cases hhd : e = hd.e1 ∨ e = hd.e2 ∨ e = hd.e3
+    · have htail_zero : tl.countP (fun m => decide (e = m.e1 ∨ e = m.e2 ∨ e = m.e3)) = 0 := by
+        apply List.countP_eq_zero.mpr
+        intro m hm
+        simp only [decide_eq_true_eq]
+        exact fun hme => hdisj.1 m hm e hhd hme
+      rw [List.countP_cons, htail_zero]
+      simp [hhd]
+    · have hle := ih hdisj.2
+      simp only [List.countP_cons, hhd, decide_false]
+      exact hle
 
 /-- Generic lexicographic score contradiction for `(d * |R| + β', |R|)`:
     if an augmentation increases `|R|` by 1 while discarding at most `d` marks,
